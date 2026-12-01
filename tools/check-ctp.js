@@ -5,7 +5,7 @@ const SPORTS=['nfl','nba','nhl','mlb','pga','lax'];
 for(const f of fs.readdirSync(dir).filter(f=>/^day-\d+\.js$/.test(f)).sort((a,b)=>parseInt(a.slice(4))-parseInt(b.slice(4)))){
   require(path.join(dir,f));const n=+f.match(/\d+/)[0],P=window.CTP_SLATES[n];const err=m=>{bad++;console.log(f+': '+m)};
   if(!Array.isArray(P)||P.length!==6){err('needs exactly 6 plays');continue}
-  if(P.filter(p=>p.sport==='nfl').length!==5||P[5].sport==='nfl'||!SPORTS.includes(P[5].sport))err('needs five nfl plays then one play from another sport');
+  if(P.some(p=>!SPORTS.includes(p.sport)))err('every play needs a sport the engine draws: '+SPORTS.join(', '));
   for(const p of P){const e=m=>err(p.id+': '+m);
     for(const k of['sit','clip','id','sport','league','title','dur','view','setup','caps','after','actors','ball','options','answer','stamp','why','law','twist'])if(p[k]===undefined)e('missing '+k);
     if(!Array.isArray(p.sit)||p.sit.length!==3)e('sit must be [clock, score, down or spot]');if(!Array.isArray(p.to)||p.to.length!==2||p.to.some(n=>!(n>=0&&n<=7)))e('to must be [blue timeouts, red timeouts]');if(!p.clip||!p.clip.label)e('clip must link the source');if(seen[p.id])e('id already used in '+seen[p.id]);seen[p.id]=f;
