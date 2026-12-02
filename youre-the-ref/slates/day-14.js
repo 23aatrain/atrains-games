@@ -13,7 +13,13 @@
         { team: "b", n: "91", k: [[0, 21.4, 28.6], [4.8, 21.2, 29.6]] }, { team: "b", n: "95", k: [[0, 25, 28.6], [4.8, 24.8, 29.6]] },
         { team: "b", n: "97", k: [[0, 28.8, 28.6], [4.8, 28.6, 29.6]] }, { team: "b", n: "99", k: [[0, 32.4, 28.6], [4.8, 32.4, 29.6]] },
         { team: "b", n: "52", k: [[0, 36, 24], [4.8, 35, 25]] }, { team: "b", n: "24", k: [[0, 44, 26], [4.8, 42.6, 17]] },
-        { team: "b", n: "21", k: [[0, 10, 26], [4.8, 11.4, 17]] }, { team: "b", n: "31", k: [[0, 18, 14], [4.8, 19, 12]] }
+        { team: "b", n: "21", k: [[0, 10, 26], [4.8, 11.4, 17]] }, { team: "b", n: "31", k: [[0, 18, 14], [4.8, 19, 12]] },
+        { team: "a", n: "85", k: [[0, 39.7, 31.2], [4.8, 43, 28.9]] },
+        { team: "a", n: "87", k: [[0, 12.2, 31.2], [4.8, 10.4, 29.7]] },
+        { team: "a", n: "83", k: [[0, 13.5, 34.1], [4.8, 13.2, 32.6]] },
+        { team: "b", n: "98", k: [[0, 37.4, 28.6], [4.8, 37.4, 28.6]] },
+        { team: "b", n: "92", k: [[0, 15.8, 28.6], [4.8, 15.8, 28.6]] },
+        { team: "b", n: "55", k: [[0, 21.6, 23.6], [4.8, 22.3, 19.7]] }
       ],
       ball: [[0, 26.6, 31.2, 0], [0.6, 26.6, 37.2, 1, "lin"], [1.5, 26.6, 37.2, 1], [1.9, 26.6, 36.2, 0], [2.1, 26.6, 35.8, 0.4], [4.2, 26.6, -1.5, 3, "arc", 14], [4.8, 26.6, -2.6, 0]],
       marks: [{ t0: 1.8, t1: 2.8, type: "ringAt", x: 26.6, y: 36.2 }, { t0: 1.9, t1: 9, type: "label", x: 26.6, y: 45, text: "KICKED OFF THE BOUNCE" }],
@@ -39,7 +45,7 @@
       options: ["Red's fault: he shoots again", "Both at fault: jump ball", "Shooter's fault: Red's ball"], answer: 2, stamp: "RED'S BALL",
       why: "The violation is on the shooter. A free throw shooter may not purposely fake his attempt. When a defender then breaks a lane rule, no double violation is called. Blue loses the free throw and Red throws the ball in from the sideline.",
       law: "NBA Rulebook · Rule 9, Section I", twist: "Fake the first of two instead and he only loses that one. He still gets to shoot the second." },
-    { id: "nhl-penalty-shot-post-goalie", sport: "nhl", league: "NHL", title: "Post, goalie, in", good: 1, dur: 4.8, view: [-4, -5, 89, 80],
+    { id: "nhl-penalty-shot-post-goalie", short: "Penalty shot: shooter and goalie only", sport: "nhl", league: "NHL", title: "Post, goalie, in", good: 1, dur: 4.8, view: [-4, -5, 89, 80],
       setup: "Penalty shot. Blue's #9 against the goalie, one on one. Everyone else is off the ice.",
       caps: [[0, 2.2, "#9 picks up the puck and skates in on the goalie."], [2.2, 3.2, "He snaps a shot. It rings off the left post!"], [3.2, 4.9, "The puck bounces off the post, hits the goalie in the back and trickles over the line."]],
       after: "On a penalty shot, the puck went post, then goalie, then in. Does it count?",
@@ -53,7 +59,7 @@
       options: ["No goal: no rebounds allowed", "Good goal", "No goal: he shoots again"], answer: 1, stamp: "GOOD GOAL",
       why: "Goal. No goal can be scored on a rebound of any kind on a penalty shot, with one exception written into the rule: a puck that goes off the post or crossbar, then off the goalie and directly into the net.",
       law: "NHL Rulebook · Rule 24.2", twist: "If the goalie makes the save and #9 taps in his own rebound, no goal. The play ends once he shoots." },
-    { id: "mlb-dropped-ball-balk", sport: "mlb", league: "MLB", title: "Butterfingers", dur: 4.6, view: [34, 44, 178, 218],
+    { id: "mlb-dropped-ball-balk", sport: "mlb", league: "MLB", title: "Butterfingers", dur: 4.6, view: [-20, -40, 220, 234],
       setup: "Tie game, two outs, Blue's runner on third. Red's pitcher, #1, toes the rubber.",
       caps: [[0, 1.6, "The pitcher stands on the rubber and looks in for the sign."], [1.6, 3.0, "Oops! The ball slips out of his hand and plops onto the mound."], [3.0, 4.7, "He picks it right back up. Nobody ran and nobody swung."]],
       after: "The pitcher dropped the ball by accident while standing on the rubber. What's the call?",
@@ -66,7 +72,10 @@
         { team: "b", n: "5", k: [[0, 47, 122], [4.6, 46, 123]] },
         { team: "b", n: "6", k: [[0, 78, 86], [4.6, 78, 87]] },
         { team: "b", n: "4", k: [[0, 126, 90], [4.6, 126, 91]] },
-        { team: "b", n: "3", k: [[0, 150, 108], [4.6, 150, 109]] }
+        { team: "b", n: "3", k: [[0, 150, 108], [4.6, 150, 109]] },
+        { team: "b", n: "7", k: [[0, 32, 14], [4.6, 39.2, 26]] },
+        { team: "b", n: "8", k: [[0, 100, -12], [4.6, 100.2, 2]] },
+        { team: "b", n: "9", k: [[0, 168, 14], [4.6, 161.1, 26.2]] }
       ],
       ball: [[0, 101.6, 130.4, 1.5], [1.7, 101.6, 130.4, 1.5], [2.1, 103, 134, 0], [2.6, 103.6, 136, 0], [3.4, 103.6, 136, 0], [3.7, 102.6, 133.4, 1.5], [4.6, 101.6, 131, 1.5]],
       marks: [{ t0: 2.0, t1: 3.4, type: "ringAt", x: 103.4, y: 135.4 }, { t0: 2.0, t1: 9, type: "label", x: 100, y: 160, text: "DROPPED IT!" }],
@@ -99,7 +108,9 @@
         { team: "a", n: "9", k: [[0, 40, 8], [4.8, 40.6, 9]] }, { team: "b", n: "8", k: [[0, 38, 10.8], [4.8, 38.6, 11.6]] },
         { team: "a", n: "11", k: [[0, 18, 24], [4.8, 19, 23]] }, { team: "b", n: "3", k: [[0, 20, 21], [4.8, 21, 20.4]] },
         { team: "a", n: "4", k: [[0, 20, 9], [4.8, 21, 10]] }, { team: "b", n: "15", k: [[0, 22.4, 11.6], [4.8, 23.2, 12.4]] },
-        { team: "a", n: "20", k: [[0, 24, 36], [4.8, 24, 35]] }, { team: "b", n: "31", k: [[0, 25, 32.6], [4.8, 25.4, 31.8]] }
+        { team: "a", n: "20", k: [[0, 24, 36], [4.8, 24, 35]] }, { team: "b", n: "31", k: [[0, 25, 32.6], [4.8, 25.4, 31.8]] },
+        { team: "a", n: "2", k: [[0, 44, 10], [4.8, 43.3, 10.2]] },
+        { team: "b", n: "6", k: [[0, 41.4, 12], [4.8, 41.4, 12]] }
       ],
       ball: [[0, 44.6, 32.2, 1], [1.7, 39.2, 26.8, 1], [3.0, 35.6, 22.8, 1], [3.4, 35, 22.2, 1], [3.9, 28.8, 14.4, 1, "lin"], [4.8, 28.8, 14.2, 0]],
       marks: [{ t0: 2.2, t1: 9, type: "ringAt", x: 40.4, y: 30.4 }, { t0: 1.9, t1: 9, type: "label", x: 25, y: 40, text: "GLOVE OFF!" }],

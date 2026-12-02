@@ -54,7 +54,17 @@ Length limits (enforced by check.js): option 34 characters, stamp 16, law 60, wh
 - **pga** (metres): close-up of a green, hole at (1.0, 0.75). Typical view about 1.7 wide.
 - **lax** (yards): field x 0 to 60, end line y=0, goal line y=15 with the goal at x=30 (crease radius 3), restraining line y=35, midfield y=55.
 
-MLB fielders: number them by position (1 pitcher, 2 catcher, 3 first, 4 second, 5 third, 6 short, 7 left, 8 center, 9 right), at most one of each. Never put an outfielder (7, 8, 9) on the infield dirt at the start of a play, or it looks like a fifth infielder. If an outfielder has no part in the play, leave him out; if he does, start him on the grass at the edge of the view. Infielders (3, 4, 5, 6) must stay in fair territory on the infield dirt the whole play (a first baseman holding a runner stands just behind him, not out past the bag in foul ground). `check.js` and `check-ctp.js` enforce this.
+MLB fielders: number them by position (1 pitcher, 2 catcher, 3 first, 4 second, 5 third, 6 short, 7 left, 8 center, 9 right), exactly one of each. Never put an outfielder (7, 8, 9) on the infield dirt at the start of a play, or it looks like a fifth infielder. All three outfielders are always on the field: start them on the outfield grass, for example left (32, 14), center (100, -12), right (168, 14), and use a view wide enough to show them, such as `[-20, -40, 220, 234]`. Infielders (3, 4, 5, 6) must stay in fair territory on the infield dirt the whole play (a first baseman holding a runner stands just behind him, not out past the bag in foul ground). `check.js` and `check-ctp.js` enforce this.
+
+**Full teams (since 1 Dec 2026, Aidan's request).** Every team shows its correct number of players on the field. Both checkers enforce it.
+- NFL: 11 Blue and 11 Red on every play, kicks and returns included (full line, backs, receivers; full defense with line, linebackers, corners, safeties). Use a full-width view such as `[-6, -4, 59.33, 52]` or `[6, y0, 50, y0 + 52]` so everyone fits.
+- NBA: 5 and 5.
+- NHL: 5 skaters a side, plus the defending team's goalie (`gk`) at the net in view. The other goalie is at the far end, out of the picture.
+- MLB: the fielding team has all nine (see above). The batting team shows only the batter and any runners.
+- Lacrosse (half field): 6 Blue attackers, 6 Red defenders and the goalie (offside rules keep the rest in the other half).
+- Golf has no teams.
+- If the situation really is short-handed (a pulled goalie, a penalty, a penalty shot, captains at the coin toss), give the play `short: "reason"`; the count check then only stops more than 6 hockey skaters a side.
+- Players who are not in the action still stand in realistic spots and may drift a little. Keep them out of the ball's path and off the other players.
 
 Captions: the page now keeps each caption up for at least about 0.27 seconds per word plus 1 second (the play slows to match), so keep captions short; about 20 words is the most a caption should hold.
 

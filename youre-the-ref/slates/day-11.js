@@ -1,6 +1,6 @@
 /* You're the Ref: Day 11 slate. See CLAUDE.md for the format. */
 (window.YTR_SLATES = window.YTR_SLATES || {})[11] = [
-    { id: "nfl-onside-kick-no-advance", sport: "nfl", league: "NFL", title: "Scoop and go", dur: 5.6, view: [-6, -3, 59.33, 82],
+    { id: "nfl-onside-kick-no-advance", sport: "nfl", league: "NFL", title: "Scoop and go", dur: 5.6, view: [-8, -3, 61.33, 88],
       setup: "Blue trails late and tries an onside kick from its own 35-yard line.",
       caps: [[0, 1.5, "Blue kicks it short and to the right. The ball takes a big hop over Red's front line..."], [1.5, 2.8, "Blue's #18 grabs it cleanly at Red's 48, a full 17 yards downfield."], [2.8, 5.7, "Nobody touches him! #18 races all the way into the end zone."]],
       after: "Blue recovered its own onside kick and ran it in. What's the call?",
@@ -15,7 +15,18 @@
         { team: "b", n: "84", k: [[0, 29, 64], [2.0, 33, 62], [5.6, 34, 54]] },
         { team: "b", n: "81", k: [[0, 15, 64], [5.6, 12, 58]] },
         { team: "b", n: "23", k: [[0, 34, 50], [2.0, 39, 52], [2.7, 45, 50.6], [5.6, 45.4, 49.6]] },
-        { team: "b", n: "20", k: [[0, 22, 24], [2.0, 24, 30], [4.0, 36, 34], [5.6, 30, 14]] }
+        { team: "b", n: "20", k: [[0, 22, 24], [2.0, 24, 30], [4.0, 36, 34], [5.6, 30, 14]] },
+        { team: "a", n: "30", k: [[0, 4.6, 76], [5.6, 4.6, 76]] },
+        { team: "a", n: "44", k: [[0, 13, 74.6], [5.6, 14, 63]] },
+        { team: "a", n: "47", k: [[0, 21.4, 76.4], [5.6, 21.4, 76.4]] },
+        { team: "a", n: "49", k: [[0, 49.5, 76], [5.6, 49, 64]] },
+        { team: "a", n: "24", k: [[0, 0.8, 74.6], [5.6, 2, 64]] },
+        { team: "b", n: "85", k: [[0, 5, 62.2], [5.6, 6, 60.2]] },
+        { team: "b", n: "87", k: [[0, 50.6, 61.4], [5.6, 49.6, 59.4]] },
+        { team: "b", n: "41", k: [[0, 12, 50], [5.6, 13, 54]] },
+        { team: "b", n: "45", k: [[0, 22, 50], [5.6, 22, 54]] },
+        { team: "b", n: "27", k: [[0, 36, 38], [5.6, 35, 40]] },
+        { team: "b", n: "89", k: [[0, 10, 36], [5.6, 11, 39]] }
       ],
       ball: [[0, 27, 75, 0], [0.5, 27, 75, 0], [1.5, 41.4, 62, 0, "arc", 3], [2.0, 44, 58.2, 1.5, "arc", 2], [2.8, 48.4, 49.8, 1], [4.0, 43.4, 27.8, 1], [5.2, 24.4, 5.8, 1], [5.6, 24.4, 4.8, 1]],
       marks: [{ t0: 2.0, t1: 9, type: "ringAt", x: 44, y: 58.2 }, { t0: 2.0, t1: 9, type: "label", x: 19, y: 46, text: "BLUE RECOVERS AT RED'S 48" }],
@@ -40,7 +51,7 @@
       options: ["Good: three points for Blue", "Offensive foul on #34", "Violation: Red's ball"], answer: 2, stamp: "RED'S BALL",
       why: "Violation. An offensive player may not step out of bounds along the baseline in his frontcourt to set a screen. It is not a foul, but the play is dead, the basket does not count and Red gets the ball on the sideline.",
       law: "NBA Rulebook · Rule 10, Section XIV", twist: "With both of #34's feet inside the baseline, it is an ordinary screen and the three counts." },
-    { id: "nhl-delayed-penalty-own-goal", sport: "nhl", league: "NHL", title: "The empty net", good: 1, dur: 5.0, view: [-4, -5, 89, 106],
+    { id: "nhl-delayed-penalty-own-goal", short: "Blue pulled its goalie on a delayed penalty: 6 skaters", sport: "nhl", league: "NHL", title: "The empty net", good: 1, dur: 5.0, view: [-4, -5, 89, 106],
       setup: "A penalty is coming on Red, so Blue's goalie has gone to the bench for an extra skater. Blue regroups at center ice.",
       caps: [[0, 1.8, "Blue's #8 sends a pass back toward #4 at his own blue line..."], [1.8, 3.4, "It is behind him! The puck slides past #4 and on toward Blue's own empty net."], [3.4, 5.1, "Nobody can catch it, and it slides in. No Red player touched the puck."]],
       after: "Blue put the puck in its own net during a delayed penalty on Red. Does Red get a goal?",
@@ -51,14 +62,15 @@
         { team: "a", n: "44", k: [[0, 72, 63], [1.8, 72, 62], [4.5, 55, 27], [5.0, 54.6, 25.6]] },
         { team: "a", n: "22", k: [[0, 40, 99], [5.0, 40, 93]] }, { team: "b", n: "6", k: [[0, 30, 102], [5.0, 31, 98]] },
         { team: "a", n: "19", k: [[0, 75, 86], [5.0, 73, 80]] }, { team: "b", n: "27", k: [[0, 79, 99], [5.0, 78, 95]] },
-        { team: "a", n: "9", k: [[0, 14, 86], [5.0, 16, 80]] }, { team: "b", n: "14", k: [[0, 12, 100], [5.0, 14, 95]] }
+        { team: "a", n: "9", k: [[0, 14, 86], [5.0, 16, 80]] }, { team: "b", n: "14", k: [[0, 12, 100], [5.0, 14, 95]] },
+        { team: "b", n: "22", k: [[0, 46, 86], [5, 45.8, 81]] }
       ],
       ball: [[0, 58, 94], [0.8, 58, 94], [4.2, 42.6, 11.5, 0, "lin"], [4.5, 42.5, 8.6, 0, "lin"], [5.0, 42.5, 8.6]],
       marks: [{ t0: 0, t1: 9, type: "label", x: 22, y: 17, text: "EMPTY NET" }, { t0: 0, t1: 9, type: "label", x: 32, y: 50, text: "DELAYED PENALTY ON RED" }, { t0: 4.3, t1: 9, type: "ringAt", x: 42.5, y: 9 }],
       options: ["Good goal for Red", "No goal: Red can't score here", "No goal: faceoff at center ice"], answer: 0, stamp: "GOAL FOR RED",
       why: "Good goal. During a delayed penalty, the team about to be penalized cannot score, with one exception: when the other team shoots the puck into its own net. No Red player touched it, so it counts.",
       law: "NHL Rulebook · Rule 78.5(xi)", twist: "If the puck had gone in off a Red player's stick or skate, it is no goal and Red's penalty is called." },
-    { id: "mlb-running-bases-backward", sport: "mlb", league: "MLB", title: "Stealing first", dur: 5.0, view: [28, 40, 188, 222],
+    { id: "mlb-running-bases-backward", sport: "mlb", league: "MLB", title: "Stealing first", dur: 5.0, view: [-20, -40, 220, 234],
       setup: "Runners on first and third. On the last pitch, #7 stole second with no throw. Now he has a new idea.",
       caps: [[0, 1.2, "With the pitcher holding the ball, #7 suddenly takes off from second... back toward first!"], [1.2, 3.4, "He wants a throw so the runner on third can break for home. The pitcher fires to first."], [3.4, 5.1, "#7 slides back into first ahead of the tag. The runner on third stays put."]],
       after: "He stole second, then ran back to first on purpose. What's the call?",
@@ -72,7 +84,10 @@
         { team: "b", n: "3", k: [[0, 148, 110], [1.2, 148, 110], [2.6, 154, 129], [5.0, 154, 129]] },
         { team: "b", n: "4", k: [[0, 128, 88], [5.0, 120, 80]] },
         { team: "b", n: "6", k: [[0, 80, 84], [5.0, 88, 76]] },
-        { team: "b", n: "5", k: [[0, 50, 116], [5.0, 47, 121]] }
+        { team: "b", n: "5", k: [[0, 50, 116], [5.0, 47, 121]] },
+        { team: "b", n: "7", k: [[0, 32, 14], [5, 42.2, 23.6]] },
+        { team: "b", n: "8", k: [[0, 100, -12], [5, 105, 1.1]] },
+        { team: "b", n: "9", k: [[0, 168, 14], [5, 166.4, 27.9]] }
       ],
       ball: [[0, 100, 131, 1.5], [2.3, 100, 131, 1.5], [3.5, 154.6, 130, 1.5, "lin"], [5.0, 154.6, 130, 1]],
       marks: [{ t0: 0.6, t1: 9, type: "label", x: 150, y: 94, text: "BACK TO FIRST?!" }, { t0: 3.2, t1: 9, type: "ringAt", x: 161, y: 125 }],
@@ -102,7 +117,9 @@
         { team: "a", n: "7", k: [[0, 42, 30], [1.0, 40, 28], [4.8, 39, 27]] }, { team: "b", n: "22", k: [[0, 41.5, 26.5], [4.8, 39.5, 24]] },
         { team: "a", n: "11", k: [[0, 15, 25], [4.8, 16, 24]] }, { team: "b", n: "3", k: [[0, 18, 22], [4.8, 19, 21]] },
         { team: "a", n: "4", k: [[0, 21, 9], [4.8, 22, 10]] }, { team: "b", n: "15", k: [[0, 23, 12.5], [4.8, 24, 13]] },
-        { team: "a", n: "20", k: [[0, 22, 38], [4.8, 22, 37]] }, { team: "b", n: "31", k: [[0, 23.5, 33], [4.8, 24, 32]] }
+        { team: "a", n: "20", k: [[0, 22, 38], [4.8, 22, 37]] }, { team: "b", n: "31", k: [[0, 23.5, 33], [4.8, 24, 32]] },
+        { team: "a", n: "2", k: [[0, 44, 10], [4.8, 41.9, 10.6]] },
+        { team: "b", n: "6", k: [[0, 40, 12], [4.8, 38.6, 12.3]] }
       ],
       ball: [[0, 41.4, 29.6, 1], [1.0, 39.4, 27.6, 1], [1.4, 31, 17.5, 1, "lin"], [2.6, 31.2, 17.3, 1], [3.1, 30.4, 15.3, 1.5], [3.6, 30.2, 13.9, 0], [4.8, 30.2, 13.8, 0]],
       marks: [{ t0: 1.4, t1: 2.5, type: "label", x: 21, y: 18.5, text: "SAVE!" }, { t0: 3.6, t1: 9, type: "ringAt", x: 30.2, y: 13.9 }, { t0: 3.6, t1: 9, type: "label", x: 30, y: 44, text: "OUT OF HIS STICK, OVER THE LINE" }],

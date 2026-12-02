@@ -13,7 +13,17 @@
         {team: "b", n: "93", k: [[0, 34.1, 44], [4.2, 34.3, 43.7]]},
         {team: "a", n: "88", k: [[0, 40.3, 46], [4.2, 39.3, 42.5]]},
         {team: "b", n: "24", k: [[0, 41.3, 39.5], [4.2, 40.3, 40.5]]},
-        {team: "b", n: "31", k: [[0, 18.3, 35.5], [4.2, 22.3, 38.5]]}
+        {team: "b", n: "31", k: [[0, 18.3, 35.5], [4.2, 22.3, 38.5]]},
+        { team: "a", n: "61", k: [[0, 29.8, 46], [0.55, 32, 48.3], [4.2, 32, 48.3]] },
+        { team: "a", n: "64", k: [[0, 18.6, 46], [4.2, 18.6, 46]] },
+        { team: "a", n: "87", k: [[0, 11.4, 46], [4.2, 8.3, 43.4]] },
+        { team: "a", n: "11", k: [[0, 43.1, 47], [4.2, 42.4, 44.1]] },
+        { team: "a", n: "83", k: [[0, 12.5, 48.7], [4.2, 12, 45.7]] },
+        { team: "b", n: "99", k: [[0, 18.8, 44], [0.55, 16.6, 44], [4.2, 16.6, 44]] },
+        { team: "b", n: "92", k: [[0, 15, 44], [0.55, 12.8, 43.2], [4.2, 12.8, 43.2]] },
+        { team: "b", n: "52", k: [[0, 21.9, 39], [4.2, 24.4, 40.6]] },
+        { team: "b", n: "55", k: [[0, 33.1, 39], [4.2, 32.2, 40.6]] },
+        { team: "b", n: "50", k: [[0, 26.9, 38.5], [4.2, 27.9, 40.2]] }
       ],
       ball: [[0, 27.7, 48.9], [0.6, 28.7, 49.9], [1.8, 30, 44.1], [4.2, 30, 44.2]], marks: [{t0: 1.8, t1: 9, type: "ringAt", x: 30, y: 44.1}, {t0: 1.8, t1: 9, type: "label", x: 26, y: 61, text: "1 YARD SHORT"}], options: ["Go for it", "Kick the long field goal"], answer: 0, stamp: "GO FOR IT", why: "Go for it. Next Gen Stats rated it a strong go, by 2.8 points of win probability. One yard converts about 70% of the time. A field goal makes it 12, still a two-score game, while a touchdown would put Blue up 15 or 16.", law: "NFL Next Gen Stats Decision Guide", twist: "In the real game the quarterback sneaked for 2 yards and the first down." },
     { id: "nfl-up-seven-own-37-late", sport: "nfl", league: "PUNT", title: "Protect the lead", dur: 4, view: [6, 48, 50, 100], good: 1, sit: ["Q4 2:54", "Blue 20 · Red 13", "3rd & 5 · Blue 34"], to: [2, 2], clip: {url: "https://nfl.com/_amp/nfl-week-14-s-biggest-decisions-bills-right-to-kick-for-ot-49ers-bengals-miss-on", label: "Read the analysis: NFL Next Gen Stats"}, setup: "Blue leads by 7 with under three minutes left. Third and 5 at its own 34.", caps: [[0, 1.2, "#12 drops back and looks left for #81..."], [1.2, 4.1, "Caught, but he's tackled 2 yards short at the 37."]], after: "4th and 2 at your own 37, up 7 with 2:47 left. What's the call?",
@@ -29,7 +39,17 @@
         {team: "b", n: "93", k: [[0, 29.7, 75], [4, 29.6, 75.8]]},
         {team: "a", n: "88", k: [[0, 41, 76.5], [4, 40, 66]]},
         {team: "b", n: "24", k: [[0, 42, 70], [4, 41.5, 64.5]]},
-        {team: "b", n: "54", k: [[0, 30, 70], [4, 31, 69]]}
+        {team: "b", n: "54", k: [[0, 30, 70], [4, 31, 69]]},
+        { team: "a", n: "61", k: [[0, 32.7, 77], [4, 32.7, 77]] },
+        { team: "a", n: "64", k: [[0, 36.3, 77], [4, 36.3, 77]] },
+        { team: "a", n: "87", k: [[0, 10, 77], [4, 8.2, 75.3]] },
+        { team: "a", n: "22", k: [[0, 23.2, 84], [4, 21.5, 81.5]] },
+        { team: "a", n: "11", k: [[0, 42.2, 79.7], [4, 41.4, 74.7]] },
+        { team: "b", n: "97", k: [[0, 32.5, 75], [4, 32.5, 75]] },
+        { team: "b", n: "98", k: [[0, 36.3, 75], [4, 36.3, 75]] },
+        { team: "b", n: "92", k: [[0, 14.7, 75], [0.55, 16.9, 76.5], [4, 16.9, 76.5]] },
+        { team: "b", n: "52", k: [[0, 20.5, 70], [4, 19, 71]] },
+        { team: "b", n: "55", k: [[0, 32.2, 71.7], [4, 32.2, 71.7]] }
       ],
       ball: [[0, 27, 75.4], [0.5, 27.3, 80], [1.2, 26.6, 83.6, 1], [2, 15.4, 73.2, 1, "arc", 4], [4, 15.6, 73.2]], marks: [{t0: 2, t1: 9, type: "ringAt", x: 15.4, y: 73.2}, {t0: 2, t1: 9, type: "label", x: 30, y: 94, text: "2 YARDS SHORT"}], options: ["Punt", "Go for it"], answer: 1, stamp: "GO FOR IT", why: "Go for it. Next Gen Stats favored going by 2.8 points of win probability. Blue's chance to win was 90%, and a first down would push it past 96%. A punt hands the ball back with time for a tying touchdown drive.", law: "NFL Next Gen Stats Decision Guide", twist: "In the real game the team punted, gave up an 87-yard tying touchdown drive and went to overtime." },
     { id: "nfl-down-seven-early-49-yard", sport: "nfl", league: "4TH", title: "Early hole", dur: 4.2, view: [6, 16, 50, 68], good: 1, sit: ["Q1 5:54", "Blue 0 · Red 7", "3rd & 3 · Red 33"], to: [3, 3], clip: {url: "https://nfl.com/_amp/nfl-week-14-s-biggest-decisions-bills-right-to-kick-for-ot-49ers-bengals-miss-on", label: "Read the analysis: NFL Next Gen Stats"}, setup: "Blue trails by 7 midway through the first quarter. Third and 3 at Red's 33.", caps: [[0, 1.8, "Handoff to #22 off the left side..."], [1.8, 4.3, "He gets 2. A yard short at Red's 31."]], after: "4th and 1 at Red's 31, down 7 with 5:47 left in the first quarter. A field goal would be from about 49 yards. What's the call?",
@@ -45,7 +65,17 @@
         {team: "b", n: "93", k: [[0, 19.2, 42], [4.2, 19, 41.7]]},
         {team: "a", n: "88", k: [[0, 13, 44], [4.2, 14, 40.5]]},
         {team: "b", n: "24", k: [[0, 12, 37.5], [4.2, 13, 38.5]]},
-        {team: "b", n: "31", k: [[0, 35, 33.5], [4.2, 31, 36.5]]}
+        {team: "b", n: "31", k: [[0, 35, 33.5], [4.2, 31, 36.5]]},
+        { team: "a", n: "61", k: [[0, 23.5, 44], [0.55, 21.3, 46.3], [4.2, 21.3, 46.3]] },
+        { team: "a", n: "64", k: [[0, 34.7, 44], [4.2, 34.7, 44]] },
+        { team: "a", n: "85", k: [[0, 41.9, 44], [4.2, 45, 41.4]] },
+        { team: "a", n: "11", k: [[0, 44.2, 46.7], [4.2, 43.9, 45.2]] },
+        { team: "a", n: "83", k: [[0, 10.2, 45], [4.2, 10.9, 42.1]] },
+        { team: "b", n: "97", k: [[0, 34.5, 42], [0.55, 36.7, 42], [4.2, 36.7, 42]] },
+        { team: "b", n: "98", k: [[0, 38.3, 42], [0.55, 40.5, 42], [4.2, 40.5, 42]] },
+        { team: "b", n: "52", k: [[0, 20.2, 37], [4.2, 21.1, 38.3]] },
+        { team: "b", n: "55", k: [[0, 31.4, 37], [4.2, 28.9, 38.3]] },
+        { team: "b", n: "50", k: [[0, 26.4, 36.5], [4.2, 25.4, 37.9]] }
       ],
       ball: [[0, 25.6, 46.9], [0.6, 24.6, 47.9], [1.8, 23.3, 41.1], [4.2, 23.3, 41.2]], marks: [{t0: 1.8, t1: 9, type: "ringAt", x: 23.3, y: 41.1}, {t0: 1.8, t1: 9, type: "label", x: 28, y: 58, text: "1 YARD SHORT"}], options: ["Kick the 49-yard field goal", "Go for it", "Punt"], answer: 1, stamp: "GO FOR IT", why: "Go for it. Next Gen Stats said going raised the chance to win by 4.5 points. The offense gets the yard about 68% of the time, and a first down keeps a tying touchdown in play instead of a long kick for 3.", law: "NFL Next Gen Stats Decision Guide", twist: "In the real game the running back got 5 yards. The team tied it soon after and never trailed again." },
     { id: "nfl-overtime-first-touchdown-kick", sport: "nfl", league: "PAT", title: "First to score", dur: 4, view: [6, -4, 50, 48], sit: ["OT 5:12", "Blue 23 · Red 23", "2nd & goal · Red 6"], to: [2, 2], clip: {url: "https://abc7ny.com/post/new-nfl-overtime-rules-big-questions-coin-flip-strategy/17816453/", label: "Read the analysis: ESPN"}, setup: "Overtime, tied at 23. Blue got the ball first, and Red will get a possession no matter what. Second and goal at Red's 6.", caps: [[0, 1.4, "#12 drops back and looks to the left corner..."], [1.4, 4.1, "Touchdown! Blue leads by 6."]], after: "Blue leads 29-23 in overtime, and Red still gets its turn with the ball. Kick the extra point, or go for 2?",
@@ -61,10 +91,20 @@
         {team: "b", n: "93", k: [[0, 33.7, 15], [4, 33.8, 15.8]]},
         {team: "a", n: "88", k: [[0, 40, 16.5], [4, 40.8, 7.2]]},
         {team: "b", n: "24", k: [[0, 39, 11], [4, 39.5, 5.2]]},
-        {team: "b", n: "54", k: [[0, 27, 11.5], [4, 25, 9]]}
+        {team: "b", n: "54", k: [[0, 27, 11.5], [4, 25, 9]]},
+        { team: "a", n: "61", k: [[0, 36.7, 17], [4, 36.7, 17]] },
+        { team: "a", n: "64", k: [[0, 22.3, 17], [4, 22.3, 17]] },
+        { team: "a", n: "85", k: [[0, 43.9, 17], [4, 47, 14.4]] },
+        { team: "a", n: "87", k: [[0, 15.1, 17], [4, 12, 14.4]] },
+        { team: "a", n: "22", k: [[0, 29.5, 24], [4, 29.5, 24]] },
+        { team: "b", n: "97", k: [[0, 36.5, 15], [4, 36.5, 15]] },
+        { team: "b", n: "99", k: [[0, 22.5, 15], [4, 22.5, 15]] },
+        { team: "b", n: "92", k: [[0, 18.7, 15], [4, 18.7, 15]] },
+        { team: "b", n: "52", k: [[0, 24.5, 10], [4, 21.8, 8.4]] },
+        { team: "b", n: "55", k: [[0, 34.5, 10], [4, 30.6, 8.9]] }
       ],
       ball: [[0, 27, 16.4], [0.5, 26.8, 20], [1.4, 26.1, 22.6, 1], [2.3, 15.4, 5.2, 2, "arc", 9], [4, 15.4, 4.8, 1]], marks: [{t0: 2.3, t1: 9, type: "label", x: 30, y: 6, text: "TOUCHDOWN"}], options: ["Go for 2", "Kick the extra point"], answer: 1, stamp: "KICK IT", why: "Kick. ESPN's analysts say the first team to score a touchdown ought to kick. Up 7, Blue wins by stopping Red's 2-point try, roughly a 50% shot. Miss a 2 here and a Red touchdown almost always beats you. NFL team analysts polled agreed, 8 to 1.", law: "ESPN Analytics · New overtime rules, Sept 2025", twist: "Flip the roles: if Red answers with a touchdown, ESPN says Red should go for 2 and the win." },
-    { id: "nfl-overtime-coin-toss-first", sport: "nfl", league: "TOSS", title: "Win the toss", dur: 3.6, view: [6, 34, 50, 86], sit: ["OT 10:00", "Blue 20 · Red 20", "Coin toss"], to: [2, 2], clip: {url: "https://abc7ny.com/post/new-nfl-overtime-rules-big-questions-coin-flip-strategy/17816453/", label: "Read the analysis: ESPN"}, setup: "Tied at 20 after four quarters. In overtime both teams now get the ball at least once. The captains head out for the coin toss.", caps: [[0, 1.8, "The captains meet the referee at midfield..."], [1.8, 3.7, "Blue wins the toss and gets to choose."]], after: "Blue won the overtime coin toss. Take the ball first, or kick off and go second, knowing exactly what you need?",
+    { id: "nfl-overtime-coin-toss-first", short: "Coin toss: captains only", sport: "nfl", league: "TOSS", title: "Win the toss", dur: 3.6, view: [6, 34, 50, 86], sit: ["OT 10:00", "Blue 20 · Red 20", "Coin toss"], to: [2, 2], clip: {url: "https://abc7ny.com/post/new-nfl-overtime-rules-big-questions-coin-flip-strategy/17816453/", label: "Read the analysis: ESPN"}, setup: "Tied at 20 after four quarters. In overtime both teams now get the ball at least once. The captains head out for the coin toss.", caps: [[0, 1.8, "The captains meet the referee at midfield..."], [1.8, 3.7, "Blue wins the toss and gets to choose."]], after: "Blue won the overtime coin toss. Take the ball first, or kick off and go second, knowing exactly what you need?",
       actors: [
         {team: "ref", n: "R", k: [[0, 32, 60], [3.6, 32, 60]]},
         {team: "a", n: "12", k: [[0, 22, 73], [1.8, 24.5, 63], [3.6, 24.5, 63]]},
@@ -73,7 +113,7 @@
         {team: "b", n: "91", k: [[0, 29, 45], [1.8, 28.5, 56.7], [3.6, 28.5, 56.7]]}
       ],
       ball: [[0, 26.6, 60], [3.6, 26.6, 60]], marks: [{t0: 1.8, t1: 9, type: "label", x: 27, y: 78, text: "BLUE WINS THE TOSS"}], options: ["Take the ball first", "Kick off and go second"], answer: 0, stamp: "TAKE THE BALL", why: "Take the ball. ESPN's model gives the team with the first possession a 53.6% chance to win at last season's touchback rate. A long opening drive can shrink Red's turn, and if the teams match scores, Blue is the one with the ball next.", law: "ESPN Analytics · New overtime rules, Sept 2025", twist: "ESPN calls it close. If only 10% of kickoffs were touchbacks, its model has the edge shrinking to 50.9%." },
-    { id: "mlb-walk-the-star-early", sport: "mlb", league: "MLB", title: "Walk the big bat?", dur: 5, view: [26, 50, 176, 231], sit: ["Bot 3rd", "Blue 1 · Red 2", "Leading off · 0 out"], to: [0, 0], clip: {url: "https://www.mlb.com/news/effect-of-postseason-intentional-walks", label: "Read the analysis: MLB.com"}, setup: "Bottom of the third. Blue is in the field, trailing 2-1, and Red's #9 leads off.", caps: [[0, 2.2, "#9 drives one into the left-field gap..."], [2.2, 5.1, "A leadoff double. Red's best hitter, #27, steps in with first base open."]], after: "Runner on second, nobody out, and Red's most dangerous hitter is up. Walk him on purpose, or pitch to him?",
+    { id: "mlb-walk-the-star-early", sport: "mlb", league: "MLB", title: "Walk the big bat?", dur: 5, view: [-20, -40, 220, 234], sit: ["Bot 3rd", "Blue 1 · Red 2", "Leading off · 0 out"], to: [0, 0], clip: {url: "https://www.mlb.com/news/effect-of-postseason-intentional-walks", label: "Read the analysis: MLB.com"}, setup: "Bottom of the third. Blue is in the field, trailing 2-1, and Red's #9 leads off.", caps: [[0, 2.2, "#9 drives one into the left-field gap..."], [2.2, 5.1, "A leadoff double. Red's best hitter, #27, steps in with first base open."]], after: "Runner on second, nobody out, and Red's most dangerous hitter is up. Walk him on purpose, or pitch to him?",
       actors: [
         {team: "b", n: "9", k: [[0, 103.5, 189], [0.4, 104, 188], [2.2, 160, 125, 0, "lin"], [4, 103, 65.5, 0, "lin"], [5, 102.5, 65.5]]},
         {team: "b", n: "27", k: [[0, 132, 204], [3.4, 132, 204], [5, 105, 190]]},
@@ -82,7 +122,10 @@
         {team: "a", n: "3", k: [[0, 150, 114], [5, 152, 112]]},
         {team: "a", n: "4", k: [[0, 128, 90], [3.4, 96.5, 59], [5, 96.5, 59]]},
         {team: "a", n: "6", k: [[0, 84, 92], [3.2, 78.5, 85], [5, 78.5, 85]]},
-        {team: "a", n: "5", k: [[0, 44, 112], [5, 42, 118]]}
+        {team: "a", n: "5", k: [[0, 44, 112], [5, 42, 118]]},
+        { team: "a", n: "7", k: [[0, 32, 14], [5, 37.4, 22.3]] },
+        { team: "a", n: "8", k: [[0, 100, -12], [5, 97.2, -0.6]] },
+        { team: "a", n: "9", k: [[0, 168, 14], [5, 157.1, 22.3]] }
       ],
       ball: [[0, 100, 189], [0.3, 100, 187.5, 1], [2.2, 62, 62, 0.3, "lin"], [2.8, 62.5, 64, 1], [3.8, 77, 83, 1, "arc", 6], [5, 77, 83, 1]], marks: [{t0: 2.2, t1: 9, type: "label", x: 100, y: 216, text: "LEADOFF DOUBLE"}], options: ["Walk him intentionally", "Pitch to him"], answer: 1, stamp: "PITCH TO HIM", why: "Pitch to him. MLB.com tracked the 24 intentional walks of the 2025 playoffs. The next hitters batted .273, and a run scored in the inning about half the time. Overall the walks did nothing for the pitching team, and it calls an early one a big no-no.", law: "MLB.com · Postseason intentional walks, Oct 2025", twist: "In the real game the star was walked here, and three straight singles blew the inning open." }
 ];

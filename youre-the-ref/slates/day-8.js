@@ -13,7 +13,16 @@
         { team: "a", n: "70", k: [[0, 29, 14.8], [4.8, 29.2, 14.5]] }, { team: "b", n: "95", k: [[0, 29, 12.8], [4.8, 29.1, 12.7]] },
         { team: "a", n: "84", k: [[0, 44, 14.8], [2.4, 40.4, 10], [3.2, 40, 7.8], [4.8, 40.2, 7.6]] },
         { team: "b", n: "31", k: [[0, 43, 7], [2.2, 40.5, 3.6], [3.0, 38.0, 3.6], [4.8, 38.4, 2.6]] },
-        { team: "a", n: "80", k: [[0, 10, 14.8], [4.8, 11, 8.5]] }, { team: "b", n: "24", k: [[0, 10, 10.5], [4.8, 12, 6]] }
+        { team: "a", n: "80", k: [[0, 10, 14.8], [4.8, 11, 8.5]] }, { team: "b", n: "24", k: [[0, 10, 10.5], [4.8, 12, 6]] },
+        { team: "a", n: "61", k: [[0, 32.2, 14.8], [0.55, 34.4, 17.8], [4.8, 34.4, 17.8]] },
+        { team: "a", n: "64", k: [[0, 17.8, 14.8], [4.8, 17.8, 14.8]] },
+        { team: "a", n: "85", k: [[0, 39.4, 14.8], [4.8, 42.5, 12.2]] },
+        { team: "a", n: "87", k: [[0, 12.7, 14.8], [4.8, 11.7, 14.1]] },
+        { team: "b", n: "97", k: [[0, 32, 12.8], [0.55, 35, 15.1], [4.8, 35, 15.1]] },
+        { team: "b", n: "99", k: [[0, 18, 12.8], [4.8, 18, 12.8]] },
+        { team: "b", n: "98", k: [[0, 35.8, 12.8], [0.55, 38, 12.8], [4.8, 38, 12.8]] },
+        { team: "b", n: "92", k: [[0, 14.2, 12.8], [4.8, 14.2, 12.8]] },
+        { team: "b", n: "52", k: [[0, 20, 7.8], [4.8, 23.5, 5.8]] }
       ],
       ball: [[0, 27.6, 19.6, 1], [1.4, 34.2, 12.0, 1], [2.4, 36.6, 5.2, 0], [3.0, 37.0, 4.4, 0], [3.8, 39.6, -2.6, 0, "lin"], [4.8, 40.2, -3.6, 0]],
       marks: [{ t0: 1.4, t1: 3.0, type: "label", x: 18, y: 22, text: "FUMBLE!" }, { t0: 3.0, t1: 9, type: "ringAt", x: 37.0, y: 4.4 }, { t0: 3.0, t1: 9, type: "label", x: 27, y: 25, text: "BATTED OUT OF THE END ZONE" }],
@@ -55,7 +64,7 @@
       options: ["Legal: play on", "Hand pass: redo the faceoff", "2-minute minor on Blue's #9"], answer: 2, stamp: "2 MINUTES",
       why: "Minor penalty. A player taking a faceoff may not try to win it by batting the puck with his hand. It is two minutes for delay of game.",
       law: "NHL Rulebook · Rule 67.2", twist: "Once a third player has touched the puck, a center's hand on it is judged like any other hand pass." },
-    { id: "mlb-two-on-one-base", sport: "mlb", league: "MLB", title: "Two men on third", dur: 5.4, view: [14, 40, 186, 226],
+    { id: "mlb-two-on-one-base", sport: "mlb", league: "MLB", title: "Two men on third", dur: 5.4, view: [-20, -40, 220, 234],
       setup: "Runners on second and third, one out. #22 is the lead runner on third and #7 is behind him on second.",
       caps: [[0, 1.0, "Here's the pitch..."], [1.0, 3.3, "Bounced back to the pitcher. #22 is caught off third, and the throw home sends him scrambling back."], [3.3, 5.5, "But #7 has already run up from second. Both are standing on third, and the third baseman tags them both."]],
       after: "Two runners on the same base, and both were tagged. Who's out?",
@@ -69,7 +78,10 @@
         { team: "b", n: "5", k: [[0, 50, 112], [1.5, 50, 116], [3.0, 54, 134], [4.3, 54, 124], [4.9, 45, 131], [5.4, 45, 131]] },
         { team: "b", n: "3", k: [[0, 150, 112], [5.4, 152, 112]] },
         { team: "b", n: "4", k: [[0, 126, 90], [5.4, 112, 72]] },
-        { team: "b", n: "6", k: [[0, 68, 74], [5.4, 62, 84]] }
+        { team: "b", n: "6", k: [[0, 68, 74], [5.4, 62, 84]] },
+        { team: "b", n: "7", k: [[0, 32, 14], [5.4, 33.2, 27.9]] },
+        { team: "b", n: "8", k: [[0, 100, -12], [5.4, 94.8, 1]] },
+        { team: "b", n: "9", k: [[0, 168, 14], [5.4, 157.8, 23.5]] }
       ],
       ball: [[0, 100, 131, 1.5], [0.3, 100, 131, 1.5], [0.95, 100.5, 189, 1.2, "lin"], [1.0, 100.5, 188, 1], [1.5, 99.5, 134, 0, "lin"], [1.9, 99.5, 134, 1], [2.5, 95.5, 181, 1, "lin"], [2.7, 95.5, 181, 1], [3.3, 53, 133, 1, "lin"], [4.3, 51, 122, 1], [4.9, 42, 131.5, 1], [5.4, 42, 131.5, 1]],
       marks: [{ t0: 3.7, t1: 9, type: "ringAt", x: 38, y: 126 }, { t0: 3.7, t1: 9, type: "label", x: 104, y: 104, text: "TWO RUNNERS, ONE BASE" }, { t0: 4.9, t1: 9, type: "label", x: 56, y: 200, text: "BOTH TAGGED" }],
@@ -100,7 +112,9 @@
         { team: "a", n: "11", k: [[0, 15, 25], [4.6, 16, 24]] }, { team: "b", n: "3", k: [[0, 18, 22], [4.6, 19, 21]] },
         { team: "a", n: "4", k: [[0, 21, 9], [4.6, 22, 10]] }, { team: "b", n: "15", k: [[0, 23, 12.5], [4.6, 24, 13]] },
         { team: "a", n: "20", k: [[0, 24, 37], [4.6, 24, 36]] }, { team: "b", n: "31", k: [[0, 25, 32], [4.6, 25, 31]] },
-        { shape: "stick", from: 1.4, k: [[1.4, 35.2, 22.6], [2.2, 31.9, 15.6, 0, "lin"], [2.5, 31.6, 14.2]] }
+        { shape: "stick", from: 1.4, k: [[1.4, 35.2, 22.6], [2.2, 31.9, 15.6, 0, "lin"], [2.5, 31.6, 14.2]] },
+        { team: "a", n: "2", k: [[0, 44, 10], [4.6, 42.1, 10.6]] },
+        { team: "b", n: "6", k: [[0, 40, 12], [4.6, 38.8, 12.3]] }
       ],
       ball: [[0, 40.4, 29.4, 1], [1.4, 35.3, 22.6, 1], [2.2, 31.9, 15.5, 1, "lin"], [2.5, 31.6, 14.1, 0.5], [4.6, 31.6, 14.1, 0]],
       marks: [{ t0: 1.4, t1: 2.5, type: "label", x: 44, y: 38, text: "STICK KNOCKED LOOSE" }, { t0: 2.5, t1: 9, type: "label", x: 30, y: 46, text: "BALL STILL IN THE STICK" }],

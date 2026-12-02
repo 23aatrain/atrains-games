@@ -13,7 +13,17 @@
         {team: "b", n: "99", k: [[0,30.6,14],[4,30.8,14.8]]},
         {team: "a", n: "17", k: [[0,40,15.5],[4,39,8]]},
         {team: "b", n: "21", k: [[0,41,10],[4,40.5,6.5]]},
-        {team: "b", n: "52", k: [[0,29,9],[4,27,8]]}
+        {team: "b", n: "52", k: [[0,29,9],[4,27,8]]},
+        { team: "a", n: "61", k: [[0, 33.7, 16], [4, 33.7, 16]] },
+        { team: "a", n: "64", k: [[0, 19.3, 16], [4, 19.3, 16]] },
+        { team: "a", n: "85", k: [[0, 43.2, 16], [4, 45.7, 12.9]] },
+        { team: "a", n: "87", k: [[0, 14.4, 16], [4, 11, 13.9]] },
+        { team: "a", n: "22", k: [[0, 28.2, 24.7], [4, 28.2, 24.7]] },
+        { team: "b", n: "97", k: [[0, 33.5, 14], [4, 33.5, 14]] },
+        { team: "b", n: "98", k: [[0, 19.5, 14], [4, 19.5, 14]] },
+        { team: "b", n: "90", k: [[0, 37.3, 14], [4, 37.3, 14]] },
+        { team: "b", n: "94", k: [[0, 15.7, 14], [4, 15.7, 14]] },
+        { team: "b", n: "55", k: [[0, 21.5, 9], [4, 18.8, 8]] }
       ],
       ball: [[0,27,14.4],[0.5,26.8,18],[1.4,26.2,21.6,1],[2.3,12.4,5.9,2,"arc",9],[4,12.4,5.5,1]],
       marks: [{t0: 2.3, t1: 9, type: "label", x: 17, y: 2.2, text: "TOUCHDOWN"}],
@@ -64,7 +74,7 @@
       law: "Zone entry tracking · The Hockey News, Sept 2015",
       twist: "If the defensemen step up and take away the room, the dump-in is the last resort instead of a turnover."},
 
-    {id: "mlb-extras-visitors-bunt-free-runner", sport: "mlb", league: "MLB", title: "Bunt the free runner?", dur: 4.4, view: [26,50,176,231], good: 1, sit: ["Top 10th","Blue 3 · Red 3","0 out · man on 2nd"], to: [0,0], clip: {"url":"https://www.mlb.com/news/how-teams-should-strategize-extra-innings-rule-in-mlb-in-2020","label":"Read the analysis: MLB.com"}, setup: "Extra innings on the road. Blue, the visiting team, starts the tenth with a free runner on second base.", caps: [[0,2.4,"Blue's #15 jogs out to second base as the free runner..."],[2.4,4.5,"Nobody out, and #24 steps in to lead off the tenth."]], after: "Top of the tenth, tie game, free runner on second, nobody out. Bunt him to third, or let #24 swing?",
+    {id: "mlb-extras-visitors-bunt-free-runner", sport: "mlb", league: "MLB", title: "Bunt the free runner?", dur: 4.4, view: [-20, -40, 220, 234], good: 1, sit: ["Top 10th","Blue 3 · Red 3","0 out · man on 2nd"], to: [0,0], clip: {"url":"https://www.mlb.com/news/how-teams-should-strategize-extra-innings-rule-in-mlb-in-2020","label":"Read the analysis: MLB.com"}, setup: "Extra innings on the road. Blue, the visiting team, starts the tenth with a free runner on second base.", caps: [[0,2.4,"Blue's #15 jogs out to second base as the free runner..."],[2.4,4.5,"Nobody out, and #24 steps in to lead off the tenth."]], after: "Top of the tenth, tie game, free runner on second, nobody out. Bunt him to third, or let #24 swing?",
       actors: [
         {team: "a", n: "15", k: [[0,168,152],[2.4,101,66,0,"lin"],[4.4,99,65.5]]},
         {team: "a", n: "24", k: [[0,132,204],[2.4,132,204],[4.4,105,190]]},
@@ -73,7 +83,10 @@
         {team: "b", n: "3", k: [[0,150,110],[4.4,150,112]]},
         {team: "b", n: "4", k: [[0,130,86],[4.4,128,88]]},
         {team: "b", n: "6", k: [[0,78,90],[4.4,82,84]]},
-        {team: "b", n: "5", k: [[0,44,112],[4.4,45,114]]}
+        {team: "b", n: "5", k: [[0,44,112],[4.4,45,114]]},
+        { team: "b", n: "7", k: [[0, 32, 14], [4.4, 39.3, 25.9]] },
+        { team: "b", n: "8", k: [[0, 100, -12], [4.4, 100.3, 2]] },
+        { team: "b", n: "9", k: [[0, 168, 14], [4.4, 161.1, 26.2]] }
       ],
       ball: [[0,102,128,1],[4.4,103,129.5,1]],
       marks: [{t0: 2.4, t1: 9, type: "label", x: 100, y: 216, text: "TOP OF THE 10TH"}],
@@ -82,7 +95,7 @@
       law: "MLB.com · To bunt, or not? Extra-innings rule, July 2020",
       twist: "The article makes one exception: a very weak hitter who is a good bunter."},
 
-    {id: "mlb-extras-home-tied-bunt-free-runner", sport: "mlb", league: "MLB", title: "One run wins it", dur: 4.4, view: [26,50,176,231], good: 1, sit: ["Bot 10th","Blue 3 · Red 3","0 out · man on 2nd"], to: [0,0], clip: {"url":"https://blogs.fangraphs.com/so-you-want-to-bunt-in-extra-innings/","label":"Read the analysis: FanGraphs"}, setup: "Now Blue is the home team. Red did not score in the top of the tenth, so one run wins the game.", caps: [[0,2.2,"Blue's free runner, #7, takes his lead off second base..."],[2.2,4.5,"#18 steps in. Red's corner infielders creep in, expecting a bunt."]], after: "Bottom of the tenth, tie game, free runner on second, nobody out. One run wins it. Bunt, or swing away?",
+    {id: "mlb-extras-home-tied-bunt-free-runner", sport: "mlb", league: "MLB", title: "One run wins it", dur: 4.4, view: [-20, -40, 220, 234], good: 1, sit: ["Bot 10th","Blue 3 · Red 3","0 out · man on 2nd"], to: [0,0], clip: {"url":"https://blogs.fangraphs.com/so-you-want-to-bunt-in-extra-innings/","label":"Read the analysis: FanGraphs"}, setup: "Now Blue is the home team. Red did not score in the top of the tenth, so one run wins the game.", caps: [[0,2.2,"Blue's free runner, #7, takes his lead off second base..."],[2.2,4.5,"#18 steps in. Red's corner infielders creep in, expecting a bunt."]], after: "Bottom of the tenth, tie game, free runner on second, nobody out. One run wins it. Bunt, or swing away?",
       actors: [
         {team: "a", n: "7", k: [[0,99,65.5],[2.2,93,70],[4.4,92,70.5]]},
         {team: "a", n: "18", k: [[0,132,204],[1.6,132,204],[3.4,105,190],[4.4,105,190]]},
@@ -91,7 +104,10 @@
         {team: "b", n: "3", k: [[0,150,112],[2.2,150,112],[4.4,145,124]]},
         {team: "b", n: "4", k: [[0,128,90],[4.4,131,95]]},
         {team: "b", n: "6", k: [[0,80,90],[4.4,84,82]]},
-        {team: "b", n: "5", k: [[0,44,112],[2.2,44,112],[4.4,52,124]]}
+        {team: "b", n: "5", k: [[0,44,112],[2.2,44,112],[4.4,52,124]]},
+        { team: "b", n: "7", k: [[0, 32, 14], [4.4, 39.2, 26]] },
+        { team: "b", n: "8", k: [[0, 100, -12], [4.4, 100.1, 2]] },
+        { team: "b", n: "9", k: [[0, 168, 14], [4.4, 161, 26.1]] }
       ],
       ball: [[0,102,128,1],[4.4,101,129.5,1]],
       marks: [{t0: 2.2, t1: 9, type: "label", x: 100, y: 216, text: "BOTTOM OF THE 10TH"}],

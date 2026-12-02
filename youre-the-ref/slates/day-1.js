@@ -1,6 +1,6 @@
 /* You're the Ref: Day 1 slate. See CLAUDE.md for the format. */
 (window.YTR_SLATES = window.YTR_SLATES || {})[1] = [
-    { id: "nfl-fumble-touchback", clip: { url: "https://www.nfl.com/videos/justin-jefferson-s-pylon-reach-results-in-fumble-touchback-for-eagles", label: "Watch a real one: Justin Jefferson's pylon reach (NFL.com)" }, sport: "nfl", league: "NFL", title: "The pylon dive", dur: 5.0, view: [20, -4, 60, 44],
+    { id: "nfl-fumble-touchback", clip: { url: "https://www.nfl.com/videos/justin-jefferson-s-pylon-reach-results-in-fumble-touchback-for-eagles", label: "Watch a real one: Justin Jefferson's pylon reach (NFL.com)" }, sport: "nfl", league: "NFL", title: "The pylon dive", dur: 5.0, view: [0, -4, 56, 60],
       setup: "3rd and goal from the 9. Blue hands off and #22 breaks for the corner.",
       caps: [[0, 1.6, "He's racing for the pylon..."], [1.6, 3.0, "Hit at the 1! The ball pops loose."], [3.0, 5.1, "It rolls through the end zone and out of bounds."]],
       after: "Nobody recovered it. Whose ball is it?",
@@ -9,7 +9,21 @@
         { team: "b", n: "31", k: [[0, 44.5, 13], [1.6, 48.6, 12.2], [2.3, 50.9, 10.9], [5, 51.6, 10.2]] },
         { team: "a", n: "77", k: [[0, 34, 27], [2.5, 39, 19], [5, 40, 18]] }, { team: "b", n: "54", k: [[0, 35, 17], [2.5, 41, 16.5], [5, 42, 16]] },
         { team: "a", n: "11", k: [[0, 30, 6], [5, 33, 5]] }, { team: "b", n: "24", k: [[0, 28, 8], [5, 31, 6.5]] },
-        { team: "a", n: "88", k: [[0, 44, 24], [2.5, 46, 18], [5, 46, 17]] }, { team: "b", n: "59", k: [[0, 41, 12], [2.5, 45, 13.5], [5, 46, 13.5]] }
+        { team: "a", n: "88", k: [[0, 44, 24], [2.5, 46, 18], [5, 46, 17]] }, { team: "b", n: "59", k: [[0, 41, 12], [2.5, 45, 13.5], [5, 46, 13.5]] },
+        { team: "a", n: "61", k: [[0, 28, 20.4], [5, 28, 20.4]] },
+        { team: "a", n: "64", k: [[0, 24.4, 20.4], [5, 24.4, 20.4]] },
+        { team: "a", n: "72", k: [[0, 20.8, 20.4], [5, 20.8, 20.4]] },
+        { team: "a", n: "87", k: [[0, 13.6, 20.4], [5, 10.5, 17.8]] },
+        { team: "a", n: "83", k: [[0, 10.9, 23.5], [5, 11.2, 22]] },
+        { team: "a", n: "84", k: [[0, 49.9, 21.4], [5, 49.5, 20]] },
+        { team: "a", n: "13", k: [[0, 7.5, 21.4], [5, 7.5, 21.4]] },
+        { team: "b", n: "92", k: [[0, 17.2, 18.4], [5, 17.2, 18.4]] },
+        { team: "b", n: "52", k: [[0, 23, 13.4], [5, 26.9, 12.6]] },
+        { team: "b", n: "55", k: [[0, 33, 13.4], [5, 36.9, 12.3]] },
+        { team: "b", n: "50", k: [[0, 28, 12.9], [5, 31.9, 12.1]] },
+        { team: "b", n: "23", k: [[0, 9, 12.4], [5, 13, 11.9]] },
+        { team: "b", n: "20", k: [[0, 37, 5.4], [5, 40, 5.6]] },
+        { team: "b", n: "32", k: [[0, 19, 5.4], [5, 24, 5.6]] }
       ],
       ball: [[0, 38.6, 30], [1.6, 47.6, 15], [2.3, 50.5, 11.6], [2.9, 52.0, 9.0, 0, "arc", 1.6], [3.5, 54.8, 7.4, 0, "arc", 0.7], [4.1, 56.2, 6.9], [5, 56.5, 6.8]],
       marks: [{ t0: 2.3, t1: 3.4, type: "label", x: 43.5, y: 8.5, text: "FUMBLE!" }, { t0: 3.5, t1: 9, type: "ring" }, { t0: 3.6, t1: 9, type: "label", x: 55, y: 3.2, text: "OUT" }],
@@ -43,14 +57,16 @@
         { team: "gk", n: "G", k: [[0, 42.5, 14.5], [1.4, 43, 14.5], [2.0, 48.5, 17], [4.6, 47.5, 16.5]] },
         { team: "a", n: "28", k: [[0, 37, 23], [4.6, 37.5, 21]] }, { team: "b", n: "4", k: [[0, 34.5, 20.5], [4.6, 35, 19]] },
         { team: "b", n: "6", k: [[0, 53, 33], [4.6, 54, 31]] }, { team: "b", n: "22", k: [[0, 30, 46], [4.6, 31, 43]] },
-        { team: "a", n: "14", k: [[0, 21, 27], [4.6, 23, 25]] }, { team: "b", n: "17", k: [[0, 60, 58], [1.4, 63, 63], [4.6, 63, 62]] }
+        { team: "a", n: "14", k: [[0, 21, 27], [4.6, 23, 25]] }, { team: "b", n: "17", k: [[0, 60, 58], [1.4, 63, 63], [4.6, 63, 62]] },
+        { team: "a", n: "4", k: [[0, 20, 68], [4.6, 22.3, 62.5]] },
+        { team: "b", n: "2", k: [[0, 20.5, 57.5], [4.6, 23.2, 52.1]] }
       ],
       ball: [[0, 11.5, 50], [0.9, 64.6, 66.6, 0, "lin"], [1.4, 64.6, 66.6], [2.0, 61.0, 23.6, 0, "lin"], [2.45, 44.6, 10.0, 0, "lin"], [4.6, 44.3, 9.4]],
       marks: [{ t0: 2.0, t1: 3.3, type: "label", x: 70, y: 13, text: "OFF THE REF!" }, { t0: 2.0, t1: 3.0, type: "ringAt", x: 60.8, y: 22.2 }],
       options: ["Good goal", "No goal"], answer: 1, stamp: "NO GOAL",
       why: "No goal. A puck that deflects directly into the net off an official does not count.",
       law: "NHL Rulebook · Rule 78.5", twist: "Anywhere else on the ice, a puck that hits the referee stays live and play carries on." },
-    { id: "mlb-off-the-bag", clip: { url: "https://www.mlb.com/video/villar-s-odd-base-hit", label: "Watch a real one: Villar's single off the bag (MLB.com)" }, sport: "mlb", league: "MLB", title: "Off the bag", dur: 4.4, view: [72, 62, 216, 236],
+    { id: "mlb-off-the-bag", clip: { url: "https://www.mlb.com/video/villar-s-odd-base-hit", label: "Watch a real one: Villar's single off the bag (MLB.com)" }, sport: "mlb", league: "MLB", title: "Off the bag", dur: 4.4, view: [-20, -40, 220, 234],
       setup: "Bottom of the ninth, two outs. A slow chopper down the first-base line.",
       caps: [[0, 1.2, "It's hugging the line..."], [1.2, 2.7, "Still fair... and it hits the bag."], [2.7, 4.5, "It kicks off the base into foul territory."]],
       after: "It ended up foul. What's the call?",
@@ -58,7 +74,12 @@
         { team: "a", n: "9", k: [[0, 96.5, 189], [0.5, 97, 189], [3.7, 158, 133.5, 0, "lin"], [4.4, 168, 124, 0, "lin"]] },
         { team: "b", n: "3", k: [[0, 149, 106], [2.0, 153, 114], [2.5, 156.5, 119.5], [4.4, 158, 121]] },
         { team: "b", n: "4", k: [[0, 126, 86], [4.4, 138, 100]] }, { team: "b", n: "1", k: [[0, 100, 129.5], [4.4, 118, 138]] },
-        { team: "b", n: "2", k: [[0, 100, 197], [4.4, 103, 194]] }, { team: "ref", n: "U", k: [[0, 174, 111], [4.4, 174, 111]] }
+        { team: "b", n: "2", k: [[0, 100, 197], [4.4, 103, 194]] }, { team: "ref", n: "U", k: [[0, 174, 111], [4.4, 174, 111]] },
+        { team: "b", n: "5", k: [[0, 50, 114], [4.4, 54, 114.6]] },
+        { team: "b", n: "6", k: [[0, 74, 88], [4.4, 77.7, 89.4]] },
+        { team: "b", n: "7", k: [[0, 32, 14], [4.4, 43.3, 22.3]] },
+        { team: "b", n: "8", k: [[0, 100, -12], [4.4, 107.8, -0.4]] },
+        { team: "b", n: "9", k: [[0, 168, 14], [4.4, 171.4, 27.6]] }
       ],
       ball: [[0, 100, 189], [0.5, 100, 188.4, 1], [1.0, 115.2, 173.6, 0.2, "arc", 2.5], [2.55, 161.6, 127.0, 0.2, "lin"], [3.2, 181, 129, 0, "arc", 3], [3.9, 195, 134.5, 0, "arc", 0.8], [4.4, 199, 136]],
       marks: [{ t0: 2.55, t1: 3.6, type: "ringAt", x: 161.9, y: 126.4 }, { t0: 2.55, t1: 9, type: "label", x: 186, y: 108, text: "OFF THE BAG" }],

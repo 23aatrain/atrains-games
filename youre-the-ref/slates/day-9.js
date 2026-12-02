@@ -12,7 +12,17 @@
         { team: "a", n: "81", k: [[0, 44, 41], [3.2, 39.8, 19.4], [5.0, 39.9, 20]] },
         { team: "b", n: "24", k: [[0, 43, 34], [3.2, 41.4, 18.2], [5.0, 41.4, 19]] },
         { team: "a", n: "80", k: [[0, 9, 41], [5.0, 8, 27.5]] }, { team: "b", n: "21", k: [[0, 10, 35], [5.0, 11, 23]] },
-        { team: "b", n: "31", k: [[0, 24, 22], [3.2, 30, 19], [5.0, 34.5, 18.5]] }
+        { team: "b", n: "31", k: [[0, 24, 22], [3.2, 30, 19], [5.0, 34.5, 18.5]] },
+        { team: "a", n: "61", k: [[0, 27.2, 41], [5, 27.2, 40.2]] },
+        { team: "a", n: "64", k: [[0, 12.8, 41], [5, 12.8, 41]] },
+        { team: "a", n: "85", k: [[0, 34.4, 41], [5, 37.5, 38.4]] },
+        { team: "a", n: "87", k: [[0, 5.6, 41], [5, 3.8, 39.5]] },
+        { team: "a", n: "22", k: [[0, 20, 48], [5, 21.1, 46.5]] },
+        { team: "b", n: "98", k: [[0, 30.8, 39], [5, 30.8, 39]] },
+        { team: "b", n: "52", k: [[0, 13.7, 34], [5, 13.7, 34]] },
+        { team: "b", n: "55", k: [[0, 25, 32.7], [5, 28.1, 30.1]] },
+        { team: "b", n: "50", k: [[0, 20, 32.2], [5, 23.4, 30.1]] },
+        { team: "b", n: "23", k: [[0, 39, 33], [5, 39.3, 30.3]] }
       ],
       ball: [[0, 24.6, 42.6, 1], [1.2, 24.7, 47.6, 1.5], [3.2, 40.6, 18.8, 2, "arc", 9], [5.0, 40.7, 19.5, 1]],
       marks: [{ t0: 3.2, t1: 9, type: "ringAt", x: 40.6, y: 18.8 }, { t0: 3.2, t1: 9, type: "label", x: 24, y: 34, text: "BOTH HAVE THE BALL" }],
@@ -54,7 +64,7 @@
       options: ["Legal: play on", "Whistle and faceoff, no penalty", "2-minute minor on Blue's #19"], answer: 2, stamp: "2 MINUTES",
       why: "Minor penalty. A player whose helmet comes off during play must leave the ice or put it back on within a reasonable time. He was nowhere near the puck when he lost it, and he kept playing anyway.",
       law: "NHL Rulebook · Rule 9.6", twist: "If he had been making a play on the puck when it came off, he could finish that play first." },
-    { id: "mlb-bounced-pitch-hbp", sport: "mlb", league: "MLB", title: "On the bounce", good: 1, dur: 4.4, view: [14, 92, 186, 226],
+    { id: "mlb-bounced-pitch-hbp", sport: "mlb", league: "MLB", title: "On the bounce", good: 1, dur: 4.4, view: [-20, -40, 220, 234],
       setup: "Nobody on base. The count is 1 ball and 1 strike on Blue's #9.",
       caps: [[0, 1.0, "Here's the pitch. It's a breaking ball, and it dives early..."], [1.0, 2.2, "It bounces in the dirt in front of the plate and skips up into #9's shin as he tries to jump clear."], [2.2, 4.5, "He never swung. The ball rolls away, and he looks back at the umpire."]],
       after: "The pitch hit the ground before it hit the batter. What's the call?",
@@ -66,7 +76,10 @@
         { team: "b", n: "3", k: [[0, 150, 112], [4.4, 151, 113]] },
         { team: "b", n: "5", k: [[0, 54, 122], [4.4, 55, 124]] },
         { team: "b", n: "4", k: [[0, 132, 116], [4.4, 132, 118]] },
-        { team: "b", n: "6", k: [[0, 68, 112], [4.4, 68, 114]] }
+        { team: "b", n: "6", k: [[0, 68, 112], [4.4, 68, 114]] },
+        { team: "b", n: "7", k: [[0, 32, 14], [4.4, 37.9, 26.7]] },
+        { team: "b", n: "8", k: [[0, 100, -12], [4.4, 101.2, 1.9]] },
+        { team: "b", n: "9", k: [[0, 168, 14], [4.4, 164.3, 27.5]] }
       ],
       ball: [[0, 100, 131, 1.5], [0.4, 100, 131, 1.5], [1.0, 104, 177, 0, "lin"], [1.25, 106.6, 186.4, 0.6, "lin"], [2.2, 116, 197, 0], [4.4, 118, 199, 0]],
       marks: [{ t0: 1.0, t1: 9, type: "ringAt", x: 104, y: 177 }, { t0: 1.0, t1: 9, type: "label", x: 70, y: 172, text: "BOUNCED FIRST" }, { t0: 1.25, t1: 9, type: "label", x: 133, y: 173, text: "HIT ON THE SHIN" }],
@@ -96,7 +109,9 @@
         { team: "a", n: "9", k: [[0, 47, 14], [4.6, 46, 15]] }, { team: "b", n: "8", k: [[0, 43, 16], [4.6, 42, 17]] },
         { team: "a", n: "11", k: [[0, 15, 25], [4.6, 16, 24]] }, { team: "b", n: "3", k: [[0, 18, 22], [4.6, 19, 21]] },
         { team: "a", n: "4", k: [[0, 21, 9], [4.6, 22, 10]] }, { team: "b", n: "15", k: [[0, 23, 12.5], [4.6, 24, 13]] },
-        { team: "a", n: "20", k: [[0, 22, 38], [4.6, 22, 37]] }, { team: "b", n: "31", k: [[0, 23.5, 33], [4.6, 24, 32]] }
+        { team: "a", n: "20", k: [[0, 22, 38], [4.6, 22, 37]] }, { team: "b", n: "31", k: [[0, 23.5, 33], [4.6, 24, 32]] },
+        { team: "a", n: "2", k: [[0, 44, 10], [4.6, 42.4, 11.9]] },
+        { team: "b", n: "6", k: [[0, 40, 12], [4.6, 38.7, 14]] }
       ],
       ball: [[0, 40.4, 29.4, 1], [1.4, 35.3, 22.8, 1], [3.0, 32.7, 21.4, 1], [4.6, 30.9, 25.4, 1]],
       marks: [{ t0: 1.4, t1: 9, type: "ring" }, { t0: 1.4, t1: 9, type: "label", x: 30, y: 44, text: "NO SHOT: THE BALL IS STUCK" }],

@@ -13,7 +13,16 @@
         { team: "a", n: "77", k: [[0, 20.3, 30.8], [5, 20.3, 30.6]] }, { team: "b", n: "54", k: [[0, 19.9, 28.9], [5, 20.1, 29.1]] },
         { team: "a", n: "85", k: [[0, 36.5, 31.2], [0.5, 36.5, 31.2], [3.2, 34.2, 13.3], [4.6, 34.2, 7.0], [5, 34.2, 6.6]] },
         { team: "b", n: "24", k: [[0, 39.5, 28.5], [0.5, 39.5, 28.5], [3.2, 38.0, 15.5], [5, 36.6, 9.5]] },
-        { team: "b", n: "31", k: [[0, 13, 20], [3.2, 18, 14], [5, 22, 11]] }
+        { team: "b", n: "31", k: [[0, 13, 20], [3.2, 18, 14], [5, 22, 11]] },
+        { team: "a", n: "64", k: [[0, 33.1, 30.8], [5, 33.1, 30.8]] },
+        { team: "a", n: "72", k: [[0, 17.1, 30.8], [5, 17.1, 30.8]] },
+        { team: "a", n: "87", k: [[0, 13.9, 31.6], [5, 13.9, 31.6]] },
+        { team: "a", n: "89", k: [[0, 39.7, 31.8], [5, 39.7, 31.8]] },
+        { team: "b", n: "98", k: [[0, 33.4, 27.8], [5, 33.4, 28.7]] },
+        { team: "b", n: "90", k: [[0, 15.5, 28.9], [5, 15.5, 28.9]] },
+        { team: "b", n: "56", k: [[0, 12.1, 28.6], [5, 11.9, 29.6]] },
+        { team: "b", n: "99", k: [[0, 43, 28.6], [5, 42.5, 30]] },
+        { team: "b", n: "23", k: [[0, 26.7, 22], [5, 26.7, 22]] }
       ],
       ball: [[0, 27.5, 37.9], [0.5, 27.5, 37.9], [1.8, 29.9, 0.5, 3, "arc", 9], [3.2, 33.6, 13.0, 1, "arc", 5], [4.6, 33.6, 6.8, 1], [5, 33.6, 6.4, 1]],
       marks: [{ t0: 1.8, t1: 3.0, type: "ringAt", x: 29.75, y: 0.4 }, { t0: 1.8, t1: 9, type: "label", x: 15, y: 6, text: "OFF THE UPRIGHT" }],
@@ -48,14 +57,17 @@
         { team: "a", n: "9", k: [[0, 60, 113], [1.6, 57, 112], [3.6, 47.5, 106.5], [5, 50, 107]] },
         { team: "b", n: "6", k: [[0, 60, 34], [5, 58, 58]] }, { team: "a", n: "19", k: [[0, 16, 40], [5, 20, 60]] },
         { team: "b", n: "22", k: [[0, 30, 62], [5, 33, 82]] }, { team: "a", n: "28", k: [[0, 68, 52], [5, 66, 74]] },
-        { team: "b", n: "17", k: [[0, 12, 70], [5, 16, 88]] }, { team: "ref", n: "R", k: [[0, 76, 78], [5, 77, 92]] }
+        { team: "b", n: "17", k: [[0, 12, 70], [5, 16, 88]] }, { team: "ref", n: "R", k: [[0, 76, 78], [5, 77, 92]] },
+        { team: "a", n: "4", k: [[0, 20, 68], [5, 25, 71.4]] },
+        { team: "b", n: "2", k: [[0, 24, 54], [5, 28.3, 58.2]] },
+        { team: "a", n: "2", k: [[0, 71.6, 68], [5, 72.9, 73.9]] }
       ],
       ball: [[0, 23.4, 29.2], [0.3, 23.4, 29.2], [1.6, 43.6, 103.5], [3.6, 43.6, 103.5], [4.4, 80, 109, 0, "lin"], [5, 81, 109.3]],
       marks: [{ t0: 1.6, t1: 3.6, type: "ring" }, { t0: 3.6, t1: 9, type: "ringAt", x: 43.6, y: 103.5 }, { t0: 3.6, t1: 9, type: "label", x: 22, y: 108, text: "PAST CENTER" }],
       options: ["Legal: play on", "Minor penalty on the goalie", "Penalty shot for Blue"], answer: 1, stamp: "2 MINUTES",
       why: "Minor penalty. A goalie may not play the puck or check an opponent once he is beyond the center red line. A teammate serves the two minutes for him.",
       law: "NHL Rulebook · Rule 27.7", twist: "It goes by where the puck is. If he plays it on his own side of the red line, it's legal." },
-    { id: "mlb-hit-on-the-base", sport: "mlb", league: "MLB", title: "Safe on the bag?", dur: 4.4, view: [6, 62, 150, 236],
+    { id: "mlb-hit-on-the-base", sport: "mlb", league: "MLB", title: "Safe on the bag?", dur: 4.4, view: [-20, -40, 220, 234],
       setup: "Runner on third, one out. The runner is standing right on the bag, and the third baseman is playing behind it.",
       caps: [[0, 1.0, "A hard grounder down the third-base line, fair..."], [1.0, 2.4, "It hits the runner on the leg! He never left the base."], [2.4, 4.5, "The ball kicks away into foul ground. No fielder had touched it."]],
       after: "The runner was standing on third when the fair ball hit him. What's the call?",
@@ -66,7 +78,12 @@
         { team: "b", n: "6", k: [[0, 72, 86], [4.4, 62, 96]] },
         { team: "b", n: "1", k: [[0, 100, 129.5], [4.4, 96, 133]] },
         { team: "b", n: "2", k: [[0, 100, 197], [4.4, 97, 194]] },
-        { team: "ref", n: "U", k: [[0, 22, 136], [4.4, 22, 136]] }
+        { team: "ref", n: "U", k: [[0, 22, 136], [4.4, 22, 136]] },
+        { team: "b", n: "3", k: [[0, 150, 112], [4.4, 146.2, 113.3]] },
+        { team: "b", n: "4", k: [[0, 128, 90], [4.4, 124.6, 92.1]] },
+        { team: "b", n: "7", k: [[0, 32, 14], [4.4, 31.4, 28]] },
+        { team: "b", n: "8", k: [[0, 100, -12], [4.4, 94.3, 0.8]] },
+        { team: "b", n: "9", k: [[0, 168, 14], [4.4, 158, 23.8]] }
       ],
       ball: [[0, 100, 189], [0.3, 100, 187.5, 1], [1.0, 41.8, 127.6, 0.3, "lin"], [2.0, 30, 146, 0, "arc", 3], [2.8, 26, 153], [4.4, 25.5, 154]],
       marks: [{ t0: 1.0, t1: 2.4, type: "ringAt", x: 39.5, y: 126.5 }, { t0: 1.0, t1: 9, type: "label", x: 74, y: 118, text: "HITS THE RUNNER" }],
@@ -97,7 +114,9 @@
         { team: "b", n: "8", k: [[0, 41, 20.5], [2.8, 41.5, 18], [4.8, 42.5, 15]] },
         { team: "a", n: "11", k: [[0, 16, 26], [4.8, 17, 25]] }, { team: "b", n: "3", k: [[0, 19, 23], [4.8, 18, 19]] },
         { team: "a", n: "4", k: [[0, 21, 9], [4.8, 22, 9]] }, { team: "b", n: "15", k: [[0, 23, 12.5], [4.8, 21, 14]] },
-        { team: "a", n: "20", k: [[0, 25, 36], [4.8, 25, 35]] }, { team: "b", n: "31", k: [[0, 26, 31], [4.8, 26, 30]] }
+        { team: "a", n: "20", k: [[0, 25, 36], [4.8, 25, 35]] }, { team: "b", n: "31", k: [[0, 26, 31], [4.8, 26, 30]] },
+        { team: "a", n: "2", k: [[0, 46, 12], [4.8, 44.7, 12.4]] },
+        { team: "b", n: "6", k: [[0, 41.4, 12], [4.8, 40, 12.8]] }
       ],
       ball: [[0, 34.4, 30.5, 1], [0.3, 34.4, 30.5, 1], [0.9, 31.2, 17.0, 1, "lin"], [1.2, 31.4, 17.0, 1], [2.8, 34.6, 19.7, 1], [3.4, 34.6, 19.7, 1], [4.4, 31.8, 17.1, 1], [4.8, 31.8, 17.1, 1]],
       marks: [{ t0: 2.4, t1: 3.6, type: "label", x: 45, y: 9, text: "OUT OF THE CREASE" }, { t0: 4.4, t1: 9, type: "label", x: 45, y: 9, text: "BACK IN WITH IT" }, { t0: 4.4, t1: 9, type: "ringAt", x: 31.2, y: 16.6 }],

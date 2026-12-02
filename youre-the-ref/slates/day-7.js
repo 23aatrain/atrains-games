@@ -12,7 +12,17 @@
         { team: "b", n: "95", k: [[0, 30.6, 39], [1.3, 29.4, 39.4], [4.8, 29.2, 40.2]] },
         { team: "b", n: "54", k: [[0, 26, 34], [2.3, 28, 34.5], [4.4, 31.2, 32.8], [4.8, 31.3, 33.0]] },
         { team: "a", n: "88", k: [[0, 42, 41], [2.3, 44, 31], [4.8, 44.5, 27]] }, { team: "b", n: "24", k: [[0, 43, 35], [2.3, 45.6, 29], [4.8, 46, 25.5]] },
-        { team: "a", n: "80", k: [[0, 12, 41], [2.3, 11, 31], [4.8, 11, 28]] }, { team: "b", n: "31", k: [[0, 12, 35], [2.3, 12.6, 29], [4.8, 12.6, 26.5]] }
+        { team: "a", n: "80", k: [[0, 12, 41], [2.3, 11, 31], [4.8, 11, 28]] }, { team: "b", n: "31", k: [[0, 12, 35], [2.3, 12.6, 29], [4.8, 12.6, 26.5]] },
+        { team: "a", n: "61", k: [[0, 33.7, 41], [0.55, 35.9, 41], [4.8, 35.9, 41]] },
+        { team: "a", n: "64", k: [[0, 19.3, 41], [4.8, 19.3, 41]] },
+        { team: "a", n: "85", k: [[0, 38.6, 41], [4.8, 42, 38.9]] },
+        { team: "a", n: "22", k: [[0, 28.2, 49.7], [4.8, 28.4, 48.8]] },
+        { team: "a", n: "11", k: [[0, 43.2, 43.7], [4.8, 42.9, 42.2]] },
+        { team: "b", n: "97", k: [[0, 33.5, 39], [4.8, 35.5, 39]] },
+        { team: "b", n: "99", k: [[0, 19.5, 39], [0.55, 17.3, 39], [4.8, 17.3, 39]] },
+        { team: "b", n: "98", k: [[0, 37.3, 39], [4.8, 38.5, 39]] },
+        { team: "b", n: "92", k: [[0, 15.7, 39], [0.55, 13.5, 41.3], [4.8, 13.5, 41.3]] },
+        { team: "b", n: "52", k: [[0, 21.5, 34], [4.8, 25, 33.9]] }
       ],
       ball: [[0, 27.5, 43.6, 2], [0.7, 27.5, 45.6, 2], [1.3, 29.3, 40.4, 2.5, "lin"], [2.3, 32.0, 42.5, 1.5, "arc", 5], [4.4, 33.2, 34.0, 1], [4.8, 33.2, 33.8, 1]],
       marks: [{ t0: 1.3, t1: 2.3, type: "label", x: 17, y: 47, text: "TIPPED BY RED!" }, { t0: 1.3, t1: 9, type: "ringAt", x: 29.3, y: 40.4 }, { t0: 2.3, t1: 9, type: "label", x: 28, y: 53, text: "CAUGHT BY THE GUARD" }],
@@ -51,14 +61,16 @@
         { team: "a", n: "28", k: [[0, 30, 62], [5, 31, 58]] },
         { team: "b", n: "14", k: [[0, 34, 50], [5, 33, 47]] },
         { team: "ref", n: "R", k: [[0, 74, 30], [5, 73, 28]] },
-        { shape: "stick", from: 1.5, k: [[1.5, 53.6, 43.2], [2.1, 57.5, 46.5], [5, 57.5, 46.5]] }
+        { shape: "stick", from: 1.5, k: [[1.5, 53.6, 43.2], [2.1, 57.5, 46.5], [5, 57.5, 46.5]] },
+        { team: "a", n: "4", k: [[0, 20, 68], [5, 21.1, 64.4]] },
+        { team: "b", n: "2", k: [[0, 24, 54], [5, 24.5, 52.5]] }
       ],
       ball: [[0, 59.2, 63], [0.9, 59.2, 63], [1.5, 53.4, 42.8, 0, "lin"], [2.6, 21.2, 29.4, 0, "lin"], [3.0, 21.2, 29.4], [3.8, 34.8, 30.4, 0, "lin"], [5, 27, 44]],
       marks: [{ t0: 1.5, t1: 3.0, type: "label", x: 66, y: 50, text: "STICK SNAPS" }, { t0: 3.8, t1: 9, type: "ringAt", x: 34.8, y: 30.4 }, { t0: 3.8, t1: 9, type: "label", x: 42.5, y: 80, text: "PLAYED WITH A BROKEN STICK" }],
       options: ["Legal: good defensive play", "2-minute minor on Red's #5", "Penalty shot for Blue"], answer: 1, stamp: "2 MINUTES",
       why: "Minor penalty. A skater whose stick breaks may stay in the play only if he drops the broken stick. Hold on to the broken piece and join in, and it is two minutes.",
       law: "NHL Rulebook · Rule 10.3", twist: "A goalie is different. He may keep using a broken stick until play stops or a teammate hands him a new one." },
-    { id: "mlb-passed-runner", sport: "mlb", league: "MLB", title: "Passed on the bases", dur: 5.2, view: [14, 40, 186, 226],
+    { id: "mlb-passed-runner", sport: "mlb", league: "MLB", title: "Passed on the bases", dur: 5.2, view: [-20, -40, 220, 234],
       setup: "Runner on first, one out. The batter lifts a high pop fly into shallow right field.",
       caps: [[0, 1.0, "Here's the pitch..."], [1.0, 3.2, "Popped up to shallow right. The runner from first stops partway to see if it is caught."], [3.2, 5.3, "It drops in! But the batter, running hard with his head down, goes right past his teammate."]],
       after: "The ball fell for a hit, but the batter passed the runner ahead of him. What's the call?",
@@ -72,7 +84,9 @@
         { team: "b", n: "4", k: [[0, 126, 90], [1.0, 126, 90], [3.2, 138, 82], [5.2, 140, 79]] },
         { team: "b", n: "9", k: [[0, 180, 46], [1.0, 179, 47], [3.2, 160, 64], [5.2, 155, 68]] },
         { team: "b", n: "6", k: [[0, 76, 86], [5.2, 94, 68]] },
-        { team: "b", n: "5", k: [[0, 46, 116], [5.2, 48, 118]] }
+        { team: "b", n: "5", k: [[0, 46, 116], [5.2, 48, 118]] },
+        { team: "b", n: "7", k: [[0, 32, 14], [5.2, 44.5, 20.2]] },
+        { team: "b", n: "8", k: [[0, 100, -12], [5.2, 105.8, -2]] }
       ],
       ball: [[0, 100, 131, 1.5], [0.3, 100, 131, 1.5], [0.95, 100.5, 189, 1.2, "lin"], [1.0, 100.5, 188, 1], [3.2, 147, 72, 0, "arc", 60], [5.2, 148, 71.5, 0]],
       marks: [{ t0: 3.2, t1: 9, type: "ringAt", x: 147, y: 72 }, { t0: 3.2, t1: 9, type: "label", x: 100, y: 104, text: "DROPS IN" }, { t0: 4.3, t1: 9, type: "label", x: 60, y: 160, text: "BATTER PASSES #7" }],
@@ -102,7 +116,9 @@
         { team: "a", n: "9", k: [[0, 47, 14], [4.8, 46, 15]] }, { team: "b", n: "8", k: [[0, 41, 18], [2.8, 40.5, 19], [3.6, 40.4, 20.4], [4.8, 44.5, 27]] },
         { team: "a", n: "11", k: [[0, 15, 25], [4.8, 16, 24]] }, { team: "b", n: "3", k: [[0, 18, 22], [4.8, 19, 21]] },
         { team: "a", n: "4", k: [[0, 21, 9], [4.8, 22, 10]] }, { team: "b", n: "15", k: [[0, 23, 12.5], [4.8, 24, 13]] },
-        { team: "a", n: "20", k: [[0, 24, 37], [4.8, 24, 36]] }, { team: "b", n: "31", k: [[0, 25, 32], [4.8, 25, 31]] }
+        { team: "a", n: "20", k: [[0, 24, 37], [4.8, 24, 36]] }, { team: "b", n: "31", k: [[0, 25, 32], [4.8, 25, 31]] },
+        { team: "a", n: "2", k: [[0, 44, 10], [4.8, 44, 11.5]] },
+        { team: "b", n: "6", k: [[0, 40, 12], [4.8, 40.6, 14.2]] }
       ],
       ball: [[0, 36.2, 30.4, 1], [1.2, 35.2, 28.4, 1], [1.9, 31.2, 17.4, 1, "lin"], [2.8, 32.0, 17.0, 1.5, "arc", 3], [3.6, 39.8, 20.0, 0.5, "lin"], [4.8, 43.9, 26.6, 1]],
       marks: [{ t0: 2.8, t1: 9, type: "ringAt", x: 32.0, y: 17.0 }, { t0: 2.8, t1: 9, type: "label", x: 30, y: 46, text: "BATTED WITH HIS HAND" }],

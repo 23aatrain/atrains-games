@@ -25,6 +25,15 @@ for(const f of fs.readdirSync(dir).filter(f=>/^day-\d+\.js$/.test(f)).sort((a,b)
         fld[t].forEach(a=>{const [,x,y]=a.k[0];if(+a.n>=7&&Math.hypot(x-100,y-127)<97)e('outfielder #'+a.n+' starts on the infield dirt (would look like an extra infielder)')})
         fld[t].forEach(a=>{if(![3,4,5,6].includes(+a.n))return;a.k.forEach(k=>{const vx=k[1]-100,vy=190-k[2];if(vy-Math.abs(vx)*64/62<-1.5||Math.hypot(k[1]-100,k[2]-127)>92)e('infielder #'+a.n+' leaves the infield (foul ground or outfield grass) at t='+k[0])})})}}
     if(p.clip&&!/^https:\/\//.test(p.clip.url))e('clip url must be https');
+    // Full teams (Aidan, 1 Dec 2026): every team shows its correct number of players. A play that really is short-handed sets short: "reason".
+    {const cnt={};p.actors.forEach(a=>{if(!a.shape)cnt[a.team]=(cnt[a.team]||0)+1});const A=cnt.a||0,B=cnt.b||0,G=cnt.gk||0;
+      if(p.sport==='nfl'&&!p.short&&(A!==11||B!==11))e('NFL needs 11 Blue and 11 Red (has '+A+' and '+B+')');
+      if(p.sport==='nba'&&(A!==5||B!==5))e('NBA needs 5 Blue and 5 Red (has '+A+' and '+B+')');
+      if(p.sport==='nhl'&&(p.short?(A>6||B>6):(A!==5||B!==5)))e('NHL needs 5 skaters a side (has '+A+' and '+B+'); a pulled goalie, penalty or penalty shot needs short: "reason"');
+      if(p.sport==='nhl'&&G>1)e('only one goalie should be in view');
+      if(p.sport==='lax'&&!p.short&&(A!==6||B!==6||G!==1))e('lacrosse half field needs 6 Blue, 6 Red and the goalie (has '+A+', '+B+', '+G+')');
+      if(p.sport==='mlb'){const t=['a','b'].find(t=>p.actors.some(a=>a.team===t&&a.n==='1')&&p.actors.some(a=>a.team===t&&a.n==='2'));const ns=t?p.actors.filter(a=>a.team===t).map(a=>+a.n):[];
+        if(!t||[1,2,3,4,5,6,7,8,9].some(n=>!ns.includes(n)))e('MLB fielding team needs all nine fielders, numbered 1-9');}}
   }
 }
 require(path.join(dir,'latest.js'));const mx=Math.max(...Object.keys(window.CTP_SLATES).map(Number));if(window.CTP_LATEST!==mx){bad++;console.log('call-the-play/slates/latest.js says '+window.CTP_LATEST+' but the newest slate is day '+mx)}
