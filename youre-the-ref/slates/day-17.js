@@ -1,5 +1,5 @@
-/* You're the Ref: Day 18 slate. See CLAUDE.md for the format. */
-(window.YTR_SLATES = window.YTR_SLATES || {})[18] = [
+/* You're the Ref: Day 17 slate. See CLAUDE.md for the format. */
+(window.YTR_SLATES = window.YTR_SLATES || {})[17] = [
     { id: "nfl-onside-foot-on-sideline", sport: "nfl", league: "NFL", title: "Toes on the stripe", dur: 5.0, view: [-8, -3, 61.33, 88],
       setup: "Blue trails late and tries an onside kick from its own 35-yard line, aimed at the right sideline.",
       caps: [[0, 1.5, "Blue squibs it toward the right sideline. The ball hops past Red's front line..."], [1.5, 2.6, "Blue's #18 sprints up the sideline and grabs it at Blue's 49, a full 14 yards downfield."], [2.6, 5.1, "But look at his feet: one foot was on the white sideline when he touched the ball."]],
