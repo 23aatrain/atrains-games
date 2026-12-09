@@ -76,18 +76,18 @@
       law: "MLB.com · Baseball Savant Game Strategy Explorer, Apr 2026",
       twist: "The math only works if the bunter reaches base too. That is a hit, not a sacrifice."},
 
-    {id: "pga-miss-bunker-side-or-rough-side", sport: "pga", league: "PGA", title: "Pick your miss", dur: 4, view: [2.3,1.9,5.7,5.7], sit: ["Hole 14","20 handicap","Fairway · 150 yards"], to: [0,0], clip: {"url":"https://www.golfmonthly.com/features/is-it-better-to-miss-the-green-in-the-bunker-or-rough-the-data-is-clear-cut","label":"Read the analysis: Golf Monthly"}, setup: "P is a 20-handicap golfer, 150 yards out. The flag is in the middle of the green. A bunker guards the left side and there is rough on the right.", caps: [[0,2,"P walks up to his ball in the fairway and looks over the green..."],[2,4.1,"He knows he misses plenty of greens. He can favor either side of the flag."]], after: "P will probably miss this green. Should his aim favor the bunker side or the rough side, or does it not matter?",
+    {id: "pga-miss-bunker-side-or-rough-side", sport: "golf", hole: "albany-7", league: "PGA", title: "Pick your miss", dur: 4, view: [-10,20,270,339], sit: ["Hole 7","20 handicap","Fairway · 150 yards"], to: [0,0], clip: {"url":"https://www.golfmonthly.com/features/is-it-better-to-miss-the-green-in-the-bunker-or-rough-the-data-is-clear-cut","label":"Read the analysis: Golf Monthly"}, setup: "P is a 20-handicap golfer, 150 yards out. The flag is in the middle of the green. A bunker guards the left side and there is rough on the right.", caps: [[0,2,"P walks up to his ball in the fairway and looks over the green..."],[2,4.1,"He knows he misses plenty of greens. He can favor either side of the flag."]], after: "P will probably miss this green. Should his aim favor the bunker side or the rough side, or does it not matter?",
       actors: [
-        {team: "a", n: "P", k: [[0,5,3.4],[2,4.6,4.4],[4,4.55,4.45]]}
+        {team: "a", n: "P", k: [[0,105,245],[2,117,207],[4,118,206]]}
       ],
-      ball: [[0,4,4.45],[4,4,4.45]],
-      marks: [{t0: 0, t1: 9, type: "label", x: 4, y: 5.2, text: "150 YARDS OUT"},{t0: 2, t1: 9, type: "label", x: 4, y: 2.9, text: "BUNKER LEFT · ROUGH RIGHT"}],
+      ball: [[0,130,203.3],[4,130,203.3]],
+      marks: [{t0: 0, t1: 9, type: "label", x: 130, y: 255, text: "150 YARDS OUT"},{t0: 2, t1: 9, type: "label", x: 130, y: 120, text: "BUNKER LEFT · ROUGH RIGHT"}],
       options: ["Favor the bunker side","Favor the rough side","It makes no difference"], answer: 1, stamp: "ROUGH SIDE",
       why: "Rough side. Arccos data shows that from inside 20 yards, playing from a bunker costs at least 0.2 shots compared with rough. A 20-handicap gets up and down 13% of the time from sand, against 23% when he misses the sand.",
       law: "Arccos data · Golf Monthly, July 2024",
       twist: "The gap shrinks the farther the miss is from the hole, so a bunker well short of the green matters less."},
 
-    {id: "lax-initiate-from-wing-or-up-top", sport: "lax", league: "LAX", title: "Where to start?", dur: 4, view: [4,2,56,58], sit: ["Q2 5:10","Blue 4 · Red 4","Blue ball · settled"], to: [2,2], clip: {"url":"https://premierlacrosseleague.com/articles/10-man-ride-where-and-how-to-initiate-offense","label":"Read the analysis: PLL"}, setup: "A pro game, tied in the second quarter. Blue has the ball in a settled six on six, attacking the goal at the top.", caps: [[0,1.8,"#22 walks the ball in up top while the defense gets set..."],[1.8,4.1,"He can dodge from right here. #7 is also open for a pass on the wing."]], after: "Blue needs to start its offense. Should #22 dodge from up top, or swing the ball to #7 and start from the wing?",
+    {id: "lax-initiate-from-wing-or-up-top", sport: "lax", arc: "pll", league: "LAX", title: "Where to start?", dur: 4, view: [4,2,56,58], sit: ["Q2 5:10","Blue 4 · Red 4","Blue ball · settled"], to: [2,2], clip: {"url":"https://premierlacrosseleague.com/articles/10-man-ride-where-and-how-to-initiate-offense","label":"Read the analysis: PLL"}, setup: "A pro game, tied in the second quarter. Blue has the ball in a settled six on six, attacking the goal at the top.", caps: [[0,1.8,"#22 walks the ball in up top while the defense gets set..."],[1.8,4.1,"He can dodge from right here. #7 is also open for a pass on the wing."]], after: "Blue needs to start its offense. Should #22 dodge from up top, or swing the ball to #7 and start from the wing?",
       actors: [
         {team: "a", n: "22", k: [[0,31.5,37],[1.8,30,31],[4,30,30.6]]},
         {team: "a", n: "7", k: [[0,13.4,27.4],[4,13,27.8]]},
@@ -110,7 +110,7 @@
       law: "Premier Lacrosse League · Where to initiate, Sept 2020",
       twist: "Behind the goal works too, at 26.0%. Up top was the only starting spot that lagged."},
 
-    {id: "lax-two-man-game-or-dodge", sport: "lax", league: "LAX", title: "Go alone or get a pick?", dur: 4, view: [4,2,56,58], sit: ["Q2 4:55","Blue 4 · Red 4","Blue ball · on the wing"], to: [2,2], clip: {"url":"https://premierlacrosseleague.com/articles/10-man-ride-two-man-trends","label":"Read the analysis: PLL"}, setup: "Same possession. Blue swings the ball to the wing to start its offense.", caps: [[0,1.6,"#22 passes to #7 on the wing. #33 steps out to guard him..."],[1.6,4.1,"#1 slides up from the goal line. He can set a pick for #7."]], after: "#7 can dodge #33 one on one, or wait for #1's pick and run a two-man game. Which gets Blue the better shot?",
+    {id: "lax-two-man-game-or-dodge", sport: "lax", arc: "pll", league: "LAX", title: "Go alone or get a pick?", dur: 4, view: [4,2,56,58], sit: ["Q2 4:55","Blue 4 · Red 4","Blue ball · on the wing"], to: [2,2], clip: {"url":"https://premierlacrosseleague.com/articles/10-man-ride-two-man-trends","label":"Read the analysis: PLL"}, setup: "Same possession. Blue swings the ball to the wing to start its offense.", caps: [[0,1.6,"#22 passes to #7 on the wing. #33 steps out to guard him..."],[1.6,4.1,"#1 slides up from the goal line. He can set a pick for #7."]], after: "#7 can dodge #33 one on one, or wait for #1's pick and run a two-man game. Which gets Blue the better shot?",
       actors: [
         {team: "a", n: "22", k: [[0,30,30.6],[4,30.5,31.5]]},
         {team: "a", n: "7", k: [[0,13,27.8],[4,12.8,28]]},

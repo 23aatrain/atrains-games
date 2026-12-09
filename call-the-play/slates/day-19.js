@@ -93,18 +93,18 @@
       law: "MLB.com · Baseball Savant Game Strategy Explorer, Apr 2026",
       twist: "In a tie game the same bunt was a small plus: 2.8 points for the home team."},
 
-    {id: "pga-hybrid-or-long-iron-175-yards", sport: "pga", league: "PGA", title: "Iron or hybrid?", dur: 4, view: [2.3,1.9,5.7,5.7], sit: ["Hole 10","20 handicap","Fairway · 175 yards"], to: [0,0], clip: {"url":"https://www.golfmonthly.com/features/i-ditched-my-long-irons-for-hybrids-and-woods-and-2026-shot-scope-data-proves-i-was-right","label":"Read the analysis: Golf Monthly"}, setup: "P is a 20-handicap golfer in the middle of the fairway, 175 yards from the green. No trouble in front of him.", caps: [[0,2,"P walks up to his ball and checks the distance: 175 yards..."],[2,4.1,"He carries a long iron and a hybrid that both go about that far."]], after: "Same distance, two clubs. Should P hit the long iron the good players use, or the easier hybrid?",
+    {id: "pga-hybrid-or-long-iron-175-yards", sport: "golf", hole: "albany-4", league: "PGA", title: "Iron or hybrid?", dur: 4, view: [-10,20,270,339], sit: ["Hole 4","20 handicap","Fairway · 175 yards"], to: [0,0], clip: {"url":"https://www.golfmonthly.com/features/i-ditched-my-long-irons-for-hybrids-and-woods-and-2026-shot-scope-data-proves-i-was-right","label":"Read the analysis: Golf Monthly"}, setup: "P is a 20-handicap golfer in the middle of the fairway, 175 yards from the green. No trouble in front of him.", caps: [[0,2,"P walks up to his ball and checks the distance: 175 yards..."],[2,4.1,"He carries a long iron and a hybrid that both go about that far."]], after: "Same distance, two clubs. Should P hit the long iron the good players use, or the easier hybrid?",
       actors: [
-        {team: "a", n: "P", k: [[0,3,3.5],[2,3.5,4.4],[4,3.55,4.45]]}
+        {team: "a", n: "P", k: [[0,105,226],[2,117,187],[4,118,186]]}
       ],
-      ball: [[0,4.1,4.45],[4,4.1,4.45]],
-      marks: [{t0: 0, t1: 9, type: "label", x: 4, y: 5.2, text: "175 YARDS OUT"},{t0: 2, t1: 9, type: "label", x: 4, y: 2.9, text: "LONG IRON, OR HYBRID?"}],
+      ball: [[0,130,183.5],[4,130,183.5]],
+      marks: [{t0: 0, t1: 9, type: "label", x: 130, y: 236, text: "175 YARDS OUT"},{t0: 2, t1: 9, type: "label", x: 130, y: 118, text: "LONG IRON, OR HYBRID?"}],
       options: ["Long iron","Hybrid","It makes no difference"], answer: 1, stamp: "HIT THE HYBRID",
       why: "Hybrid. 2026 Shot Scope data in Golf Monthly shows a 20-handicap hits the green from 175 yards 14% of the time with a hybrid and 8% with a long iron. For a 15-handicap it is 18% against 14%.",
       law: "Shot Scope data · Golf Monthly, May 2026",
       twist: "Scratch golfers are the one exception: from 175 they hit 46% of greens with the iron, 44% with the hybrid."},
 
-    {id: "lax-goalie-quick-outlet-or-slow-clear", sport: "lax", league: "LAX", title: "Go now or slow down?", dur: 4, view: [4,2,56,58], good: 1, gkTeam: "a", sit: ["Q3 7:15","Blue 6 · Red 6","Red ball · settled"], to: [2,2], clip: {"url":"https://premierlacrosseleague.com/articles/why-clearing-matters-in-the-pll-and-how-the-run-and-gun-outlaws-are-proving-it","label":"Read the analysis: PLL"}, setup: "A pro game, tied in the third quarter. This time Blue is on defense. Red attacks Blue's goal at the top, and G is Blue's goalie.", caps: [[0,1.6,"Red's #7 steps into a shot from the wing. G sees it all the way..."],[1.6,4.1,"A clean save. Blue's #44 is already sprinting upfield."]], after: "G has the ball and #44 is breaking out. Throw the quick outlet pass, or hold it and let everyone get set?",
+    {id: "lax-goalie-quick-outlet-or-slow-clear", sport: "lax", arc: "pll", league: "LAX", title: "Go now or slow down?", dur: 4, view: [4,2,56,58], good: 1, gkTeam: "a", sit: ["Q3 7:15","Blue 6 · Red 6","Red ball · settled"], to: [2,2], clip: {"url":"https://premierlacrosseleague.com/articles/why-clearing-matters-in-the-pll-and-how-the-run-and-gun-outlaws-are-proving-it","label":"Read the analysis: PLL"}, setup: "A pro game, tied in the third quarter. This time Blue is on defense. Red attacks Blue's goal at the top, and G is Blue's goalie.", caps: [[0,1.6,"Red's #7 steps into a shot from the wing. G sees it all the way..."],[1.6,4.1,"A clean save. Blue's #44 is already sprinting upfield."]], after: "G has the ball and #44 is breaking out. Throw the quick outlet pass, or hold it and let everyone get set?",
       actors: [
         {team: "b", n: "7", k: [[0,21,29.5],[0.9,22,28],[4,22.5,28.5]]},
         {team: "b", n: "22", k: [[0,38,31],[4,38.5,31.5]]},

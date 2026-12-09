@@ -1,4 +1,4 @@
-/* You're the Ref: shared engine. Draws five playing surfaces and plays keyframed scenarios.
+/* You're the Ref: shared engine. Draws the playing surfaces (golf: a green close-up as "pga", a whole hole from golf-holes.js as "golf") and plays keyframed scenarios.
    Used by the game (index.html) and by the video renderer (video.html). World units per sport; y grows down the screen. */
 (function (root) {
   "use strict";
@@ -77,13 +77,20 @@
       c.fillStyle = "#fff"; [[161.9, 126.4], [100, 62.7], [38.1, 126.4]].forEach(function (p) { c.save(); c.translate(p[0], p[1]); c.rotate(Math.PI / 4); c.fillRect(-1.7, -1.7, 3.4, 3.4); c.restore(); });
       c.beginPath(); c.moveTo(100, 191.4); c.lineTo(98.6, 190); c.lineTo(98.6, 188.6); c.lineTo(101.4, 188.6); c.lineTo(101.4, 190); c.closePath(); c.fill(); c.fillRect(98.8, 129, 2.4, 0.7);
     },
-    lax: function (c) { // yards. end line y = 0, goal line y = 15, restraining line y = 35, midfield y = 55
+    lax: function (c, play) { // yards. end line y = 0, goal line y = 15, restraining line y = 35, midfield y = 55
       c.fillStyle = "#0f2417"; c.fillRect(-20, -20, 100, 150);
       for (var i = 0; i < 12; i++) { c.fillStyle = i % 2 ? "#2b7f45" : "#277540"; c.fillRect(0, i * 10, 60, 10); }
       c.strokeStyle = "rgba(255,255,255,.92)"; c.lineWidth = 0.3; c.strokeRect(0, 0, 60, 110);
       c.beginPath(); c.moveTo(0, 35); c.lineTo(60, 35); c.moveTo(0, 55); c.lineTo(60, 55); c.moveTo(10, 0); c.lineTo(10, 35); c.moveTo(50, 0); c.lineTo(50, 35); c.stroke();
       c.beginPath(); c.arc(30, 15, 3, 0, TAU); c.fillStyle = "rgba(255,255,255,.14)"; c.fill(); c.stroke();
       c.strokeStyle = "#ff7a1a"; c.lineWidth = 0.35; c.beginPath(); c.moveTo(29, 15); c.lineTo(30, 13); c.lineTo(31, 15); c.closePath(); c.fillStyle = "rgba(255,255,255,.35)"; c.fill(); c.stroke();
+      if (play && play.arc) twoPointArc(c, play.arc);
+    },
+    golf: function (c, play) { // a full hole from golf-holes.js: 260 x 440 diagram units, tee at the bottom, green at the top
+      c.fillStyle = "#d6c99c"; c.fillRect(-400, -400, 1060, 1240);
+      var G = root.GOLF, im = G && G.image(play.hole, redrawLast);
+      if (im && im.complete && im.naturalWidth) c.drawImage(im, 0, 0, 260, 440);
+      else { c.fillStyle = "#2f6b3a"; c.fillRect(40, 20, 180, 420); c.fillStyle = "#5cbf63"; c.beginPath(); c.ellipse(136, 64, 26, 19, 0, 0, TAU); c.fill(); }
     },
     pga: function (c) { // metres, close-up of the hole at (1.0, 0.75)
       c.fillStyle = "#3f9a52"; c.fillRect(-2, -2, 8, 8);
@@ -94,13 +101,25 @@
     }
   };
 
+  /* Pro (PLL) two-point arc, set with arc on a lax play. "pll": the full-field PLL arc (2024 PLL Rulebook, Section II.G): 13 yards
+     from the centre of the goal line at goal line extended, straight up the field until 15 yards out, then a 15-yard arc across.
+     A number (e.g. 13) draws a plain semicircle of that radius (the Championship Series arc). Both run straight back to the end line. */
+  function twoPointArc(c, arc) {
+    var gx = 30, gy = 15, r = arc === "pll" ? 15 : +arc, w = arc === "pll" ? 13 : r, dy = Math.sqrt(Math.max(0, r * r - w * w)), a0 = Math.atan2(dy, -w), a1 = Math.atan2(dy, w);
+    c.save(); c.strokeStyle = "#ffffff"; c.lineWidth = 0.42; c.lineJoin = "round"; c.beginPath();
+    c.moveTo(gx - w, 0); c.lineTo(gx - w, gy + dy); c.arc(gx, gy, r, a0, a1, true); c.lineTo(gx + w, 0); c.stroke();
+    c.restore();
+  }
+  var last = null; function redrawLast() { if (last) draw.apply(null, last); }
+
   var BALL = {
     nfl: function (c, s) { c.save(); c.rotate(-0.6); c.scale(s, s); c.fillStyle = "#7a4521"; c.beginPath(); c.ellipse(0, 0, 13, 8, 0, 0, TAU); c.fill(); c.lineWidth = 2.5; c.strokeStyle = COL.ink; c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = 2; c.beginPath(); c.moveTo(-5, 0); c.lineTo(5, 0); c.stroke(); c.restore(); },
     nba: function (c, s) { c.beginPath(); c.arc(0, 0, 10 * s, 0, TAU); c.fillStyle = "#e8792b"; c.fill(); c.lineWidth = 2.5; c.strokeStyle = COL.ink; c.stroke(); c.beginPath(); c.moveTo(-10 * s, 0); c.lineTo(10 * s, 0); c.lineWidth = 1.5; c.stroke(); },
     nhl: function (c, s) { c.beginPath(); c.arc(0, 0, 6.5 * s, 0, TAU); c.fillStyle = "#111"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#fff"; c.stroke(); },
     mlb: function (c, s) { c.beginPath(); c.arc(0, 0, 7 * s, 0, TAU); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2.5; c.strokeStyle = COL.ink; c.stroke(); c.strokeStyle = "#d8343a"; c.lineWidth = 1.5; c.beginPath(); c.arc(-9 * s, 0, 7 * s, -0.7, 0.7); c.stroke(); },
     lax: function (c, s) { c.beginPath(); c.arc(0, 0, 6.5 * s, 0, TAU); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2.5; c.strokeStyle = COL.ink; c.stroke(); },
-    pga: function (c, s) { c.beginPath(); c.arc(0, 0, 9 * s, 0, TAU); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2.5; c.strokeStyle = COL.ink; c.stroke(); }
+    pga: function (c, s) { c.beginPath(); c.arc(0, 0, 9 * s, 0, TAU); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2.5; c.strokeStyle = COL.ink; c.stroke(); },
+    golf: function (c, s) { c.beginPath(); c.arc(0, 0, 7.5 * s, 0, TAU); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2.2; c.strokeStyle = COL.ink; c.stroke(); }
   };
 
 
@@ -110,9 +129,9 @@
     return { s: s, ox: rect[0] + rect[2] / 2 - (view[0] + vw / 2) * s, oy: rect[1] + rect[3] / 2 - (view[1] + vh / 2) * s };
   }
   function draw(c, play, t, rect, opt) {
-    opt = opt || {}; var f = fit(play.view, rect), PR = rect[2] * 0.029, X = function (x) { return f.ox + x * f.s; }, Y = function (y) { return f.oy + y * f.s; };
+    last = [c, play, t, rect, opt]; opt = opt || {}; var f = fit(play.view, rect), PR = rect[2] * 0.029, X = function (x) { return f.ox + x * f.s; }, Y = function (y) { return f.oy + y * f.s; };
     c.save(); c.beginPath(); c.rect(rect[0], rect[1], rect[2], rect[3]); c.clip();
-    c.save(); c.translate(f.ox, f.oy); c.scale(f.s, f.s); SURF[play.sport](c); c.restore();
+    c.save(); c.translate(f.ox, f.oy); c.scale(f.s, f.s); SURF[play.sport](c, play); c.restore();
     var b = at(play.ball, t), bs = rect[2] / 720, lift = b[2] * f.s * (play.sport === "pga" ? 0 : 0.28);
     if (opt.trail) { c.setLineDash([10 * bs, 9 * bs]); c.strokeStyle = "rgba(244,196,48,.9)"; c.lineWidth = 4 * bs; c.beginPath();
       for (var j = 0; j <= 60; j++) { var q = at(play.ball, t * j / 60); j ? c.lineTo(X(q[0]), Y(q[1])) : c.moveTo(X(q[0]), Y(q[1])); } c.stroke(); c.setLineDash([]); }

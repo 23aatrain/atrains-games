@@ -1,7 +1,7 @@
 // Validates Call the Play slate files. Usage: node tools/check-ctp.js
-const fs=require('fs'),path=require('path');global.window={};
+const fs=require('fs'),path=require('path');global.window={};require(path.join(__dirname,'..','golf-holes.js'));
 const dir=path.join(__dirname,'..','call-the-play','slates');let bad=0;const seen={};
-const SPORTS=['nfl','nba','nhl','mlb','pga','lax'];
+const SPORTS=['nfl','nba','nhl','mlb','pga','golf','lax'];
 for(const f of fs.readdirSync(dir).filter(f=>/^day-\d+\.js$/.test(f)).sort((a,b)=>parseInt(a.slice(4))-parseInt(b.slice(4)))){
   require(path.join(dir,f));const n=+f.match(/\d+/)[0],P=window.CTP_SLATES[n];const err=m=>{bad++;console.log(f+': '+m)};
   if(!Array.isArray(P)||P.length!==6){err('needs exactly 6 plays');continue}
@@ -15,6 +15,10 @@ for(const f of fs.readdirSync(dir).filter(f=>/^day-\d+\.js$/.test(f)).sort((a,b)
     if(p.stamp.length>16)e('stamp over 16 characters');if(p.law.length>60)e('law over 60 characters');
     if(p.why.length>260)e('why over 260 characters');if(p.twist.length>120)e('twist over 120 characters');
     const keys=(k,w)=>{for(let i=1;i<k.length;i++)if(k[i][0]<k[i-1][0])e(w+' keyframe times not ascending')};
+    // Golf: "pga" is a green close-up; "golf" is a whole hole from golf-holes.js (hole: "albany-7" or {id, yds, pin}).
+    if(p.sport==='golf'&&!window.GOLF.hole(p.hole))e('golf play needs hole: a hole id from golf-holes.js (node tools/hole-spots.js lists them)');
+    if(p.sport!=='golf'&&p.hole!==undefined)e('hole is only for golf plays');
+    if(p.arc!==undefined&&(p.sport!=='lax'||!(p.arc==='pll'||(p.arc>=8&&p.arc<=20))))e('arc is for pro lacrosse plays: "pll" or a radius in yards');
     keys(p.ball,'ball');p.actors.forEach(a=>{keys(a.k,'actor '+(a.n||a.shape));if(!a.shape&&!['a','b','gk','ref'].includes(a.team))e('bad team '+a.team)});
     if(p.ball[p.ball.length-1][0]>p.dur+0.01)e('ball keyframe after dur');
     const last=p.caps[p.caps.length-1];if(p.caps[0][0]!==0||last[1]<p.dur)e('captions must cover 0..dur');

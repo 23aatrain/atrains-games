@@ -63,34 +63,34 @@
       law: "SABR Baseball Research Journal · Gantner, Spring 2016",
       twist: "With nobody out the break-even jumps to about 87%, and a coin flip becomes a bad bet."},
 
-    {id: "pga-driver-or-three-wood-tight-hole", sport: "pga", league: "PGA", title: "Driver or 3-wood?", dur: 4, view: [2.3,1.9,5.7,5.7], good: 1, sit: ["Hole 7","Par 4","On the tee"], to: [0,0], clip: {"url":"https://www.golfmonthly.com/features/the-relative-safety-of-3-wood-off-the-tee-is-a-myth-and-i-can-prove-it","label":"Read the analysis: Golf Monthly"}, setup: "P, a 15-handicap golfer, is on the tee of a par 4 with trees down both sides. He just wants to find the fairway.", caps: [[0,2,"P tees up his ball and looks down the narrow fairway..."],[2,4.1,"He has the driver in one hand and the 3-wood in the other."]], after: "No water, no sharp bend, just a tight fairway. Hit the driver, or play it safe with the 3-wood?",
+    {id: "pga-driver-or-three-wood-tight-hole", sport: "golf", hole: "albany-13", league: "PGA", title: "Driver or 3-wood?", dur: 4, view: [-63,0,323,440], good: 1, sit: ["Hole 13","Par 4","On the tee"], to: [0,0], clip: {"url":"https://www.golfmonthly.com/features/the-relative-safety-of-3-wood-off-the-tee-is-a-myth-and-i-can-prove-it","label":"Read the analysis: Golf Monthly"}, setup: "P, a 15-handicap golfer, is on the tee of a par 4 with waste areas down both sides. He just wants to find the fairway.", caps: [[0,2,"P tees up his ball and looks down the narrow fairway..."],[2,4.1,"He has the driver in one hand and the 3-wood in the other."]], after: "No water, no sharp bend, just a tight fairway. Hit the driver, or play it safe with the 3-wood?",
       actors: [
-        {team: "a", n: "P", k: [[0,5.0,3.6],[2,4.5,4.55],[4,4.45,4.6]]}
+        {team: "a", n: "P", k: [[0,150,428],[2,118,408],[4,117,407]]}
       ],
-      ball: [[0,3.9,4.6],[4,3.9,4.6]],
-      marks: [{t0: 0, t1: 9, type: "label", x: 4.0, y: 5.2, text: "ON THE TEE"},{t0: 2, t1: 9, type: "label", x: 4.0, y: 2.9, text: "TIGHT FAIRWAY"}],
+      ball: [[0,130,400],[4,130,400]],
+      marks: [{t0: 0, t1: 9, type: "label", x: 205, y: 404, text: "ON THE TEE"},{t0: 2, t1: 9, type: "label", x: 130, y: 262, text: "TIGHT FAIRWAY"}],
       options: ["Driver","3-wood"], answer: 0, stamp: "HIT DRIVER",
       why: "Driver. Shot Scope data in Golf Monthly shows golfers with a handicap of 15 or higher actually hit more fairways with driver than with 3-wood. The average amateur also hits driver 245 yards against 218 with the 3-wood, a 27-yard head start.",
       law: "Shot Scope data · Golf Monthly, July 2025",
       twist: "If danger or the shape of the hole sits right where a driver lands, the article says club down."},
 
-    {id: "pga-par5-layup-number-or-closer", sport: "pga", league: "PGA", title: "Lay up to a number?", dur: 4, view: [2.3,1.9,5.7,5.7], good: 1, sit: ["Hole 12","Par 5 · 2nd shot","Fairway · can't reach"], to: [0,0], clip: {"url":"https://mygolfspy.com/news-opinion/the-par-5-lay-up-debate-is-over-we-have-the-data/","label":"Read the analysis: MyGolfSpy"}, setup: "P is in the fairway on a par 5, too far back to reach the green. There is nothing but open fairway ahead.", caps: [[0,2,"P walks up to his ball in the middle of the fairway..."],[2,4.1,"He loves a full wedge from 100 yards. A longer club would leave him about 60."]], after: "Lay back to his favorite 100-yard number, or hit it as close to the green as he can?",
+    {id: "pga-par5-layup-number-or-closer", sport: "golf", hole: "albany-11", league: "PGA", title: "Lay up to a number?", dur: 4, view: [-63,0,323,440], good: 1, sit: ["Hole 11","Par 5 · 2nd shot","Fairway · can't reach"], to: [0,0], clip: {"url":"https://mygolfspy.com/news-opinion/the-par-5-lay-up-debate-is-over-we-have-the-data/","label":"Read the analysis: MyGolfSpy"}, setup: "P is in the fairway on a par 5, too far back to reach the green. There is nothing but open fairway ahead.", caps: [[0,2,"P walks up to his ball in the middle of the fairway..."],[2,4.1,"He loves a full wedge from 100 yards. A longer club would leave him about 60."]], after: "Lay back to his favorite 100-yard number, or hit it as close to the green as he can?",
       actors: [
-        {team: "a", n: "P", k: [[0,3.0,3.5],[2,3.55,4.4],[4,3.6,4.45]]}
+        {team: "a", n: "P", k: [[0,140,262],[2,150,236],[4,149,233]]}
       ],
-      ball: [[0,4.15,4.45],[4,4.15,4.45]],
-      marks: [{t0: 0, t1: 9, type: "label", x: 4.0, y: 5.2, text: "IN THE FAIRWAY"},{t0: 2, t1: 9, type: "label", x: 4.0, y: 2.9, text: "100 YARDS OR 60?"}],
+      ball: [[0,162,230.6],[4,162,230.6]],
+      marks: [{t0: 0, t1: 9, type: "label", x: 215, y: 262, text: "IN THE FAIRWAY"},{t0: 2, t1: 9, type: "ringAt", x: 107.8, y: 121.4},{t0: 2, t1: 9, type: "ringAt", x: 107.6, y: 98.5},{t0: 2, t1: 9, type: "label", x: 205, y: 150, text: "100 YARDS OR 60?"}],
       options: ["Lay back to 100 yards","Get it up to 60 yards"], answer: 1, stamp: "GET CLOSER",
       why: "Get closer. Arccos data from 1.34 million par 5s found no magic lay-up number: laying back from 60 yards to 100 costs about 0.22 strokes. The rule is to lay up as close to the green as you can without bringing trouble into play.",
       law: "Arccos data · MyGolfSpy par 5 lay-up study",
       twist: "Stay in the short grass: fairway beats rough by 0.09 to 0.18 strokes at every distance."},
 
-    {id: "pga-par3-one-more-club", sport: "pga", league: "PGA", title: "Which iron?", dur: 4, view: [2.3,1.9,5.7,5.7], good: 1, sit: ["Hole 15","Par 3 · 148 yards","On the tee"], to: [0,0], clip: {"url":"https://mygolfspy.com/news-opinion/youre-playing-par-3s-wrong-heres-what-the-data-says-to-do-instead/","label":"Read the analysis: MyGolfSpy"}, setup: "A par 3, 148 yards to the flag. P's very best 7-iron flies 155 yards, but his usual one goes about 140.", caps: [[0,2,"P checks the yardage: 148 to the flag..."],[2,4.1,"A perfect 7-iron gets there. A smooth 6-iron would carry about 150."]], after: "Full 7-iron and hope he catches it clean, or a smooth 6-iron?",
+    {id: "pga-par3-one-more-club", sport: "golf", hole: {id: "albany-2", yds: 148}, league: "PGA", title: "Which iron?", dur: 4, view: [-63,0,323,440], good: 1, sit: ["Hole 2","Par 3 · 148 yards","On the tee"], to: [0,0], clip: {"url":"https://mygolfspy.com/news-opinion/youre-playing-par-3s-wrong-heres-what-the-data-says-to-do-instead/","label":"Read the analysis: MyGolfSpy"}, setup: "A par 3, 148 yards to the flag. P's very best 7-iron flies 155 yards, but his usual one goes about 140.", caps: [[0,2,"P checks the yardage: 148 to the flag..."],[2,4.1,"A perfect 7-iron gets there. A smooth 6-iron would carry about 150."]], after: "Full 7-iron and hope he catches it clean, or a smooth 6-iron?",
       actors: [
-        {team: "a", n: "P", k: [[0,4.9,5.2],[2,4.5,4.5],[4,4.45,4.45]]}
+        {team: "a", n: "P", k: [[0,150,428],[2,118,408],[4,117,407]]}
       ],
-      ball: [[0,3.9,4.45],[4,3.9,4.45]],
-      marks: [{t0: 0, t1: 9, type: "label", x: 4.0, y: 2.9, text: "148 YARDS TO THE FLAG"},{t0: 2, t1: 9, type: "label", x: 4.0, y: 5.25, text: "BEST 7-IRON 155 · USUAL 140"}],
+      ball: [[0,130,400],[4,130,400]],
+      marks: [{t0: 0, t1: 9, type: "label", x: 130, y: 200, text: "148 YARDS TO THE FLAG"},{t0: 2, t1: 9, type: "label", x: 130, y: 330, text: "BEST 7-IRON 155 · USUAL 140"}],
       options: ["Full 7-iron","Smooth 6-iron"], answer: 1, stamp: "TAKE MORE CLUB",
       why: "More club. Arccos data on 668,000 par 3s shows long misses never top 10% at any handicap level, while short misses run from about 1 in 5 for scratch golfers to nearly 1 in 2 for high handicaps. Golfers pick the club for their best shot.",
       law: "Arccos data · MyGolfSpy par 3 strategy study",

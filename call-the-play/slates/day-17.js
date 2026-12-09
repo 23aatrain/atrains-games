@@ -73,12 +73,12 @@
       law: "FanGraphs · ABS challenge leverage study, June 2026",
       twist: "Late in a close game with runners on, the same borderline pitch is well worth a challenge."},
 
-    {id: "pga-punch-out-or-hero-shot-from-trees", sport: "pga", league: "PGA", title: "Hero shot?", dur: 4, view: [2.3,1.9,5.7,5.7], sit: ["Hole 6","Par 4","In the trees · 2nd shot"], to: [0,0], clip: {"url":"https://golf.com/instruction/mathematician-explains-why-its-smart-lay-up/?amp=1","label":"Read the analysis: GOLF.com"}, setup: "P has sliced his tee shot under the trees to the right of the fairway. He can see the green through a narrow gap.", caps: [[0,2,"P ducks under the branches and finds his ball..."],[2,4.1,"There is a small gap toward the green and a wide opening back to the fairway."]], after: "Thread it through the gap at the green, or punch out sideways about 100 yards down the fairway?",
+    {id: "pga-punch-out-or-hero-shot-from-trees", sport: "golf", hole: "albany-10", league: "PGA", title: "Hero shot?", dur: 4, view: [-10,20,270,339], sit: ["Hole 10","Par 4","In the trees · 2nd shot"], to: [0,0], clip: {"url":"https://golf.com/instruction/mathematician-explains-why-its-smart-lay-up/?amp=1","label":"Read the analysis: GOLF.com"}, setup: "P has sliced his tee shot under the palm trees right of the fairway. He can see the green through a narrow gap.", caps: [[0,2,"P ducks under the branches and finds his ball..."],[2,4.1,"There is a small gap toward the green and a wide opening back to the fairway."]], after: "Thread it through the gap at the green, or punch out sideways about 100 yards down the fairway?",
       actors: [
-        {team: "a", n: "P", k: [[0,2.9,2.7],[2,3.5,3.7],[4,3.55,3.75]]}
+        {team: "a", n: "P", k: [[0,205,242],[2,188,200],[4,187,198]]}
       ],
-      ball: [[0,4.1,3.8],[4,4.1,3.8]],
-      marks: [{t0: 0, t1: 9, type: "label", x: 4.0, y: 4.6, text: "UNDER THE TREES"},{t0: 2, t1: 9, type: "label", x: 4.0, y: 2.8, text: "NARROW GAP TO THE GREEN"}],
+      ball: [[0,176.4,195.4],[4,176.4,195.4]],
+      marks: [{t0: 0, t1: 9, type: "label", x: 200, y: 250, text: "UNDER THE PALMS"},{t0: 2, t1: 9, type: "label", x: 140, y: 120, text: "NARROW GAP TO THE GREEN"}],
       options: ["Go for the green through the gap","Punch out to the fairway"], answer: 1, stamp: "PUNCH OUT",
       why: "Punch out. A course strategist working from strokes gained data says a player averages 4 more strokes from that spot in the trees. From 100 yards down the fairway the average is 2.9, so the safe punch gains ground in one swing.",
       law: "Broadie strokes gained data · GOLF.com, May 2020",

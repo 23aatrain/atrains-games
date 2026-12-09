@@ -93,18 +93,18 @@
       law: "MLB.com · 3-0 swings rising, Aug 2020",
       twist: "For a weaker hitter, or one with a poor eye, the article says a 3-0 take still makes plenty of sense."},
 
-    {id: "pga-tucked-flag-aim-middle-of-green", sport: "pga", league: "PGA", title: "Flag or fat of the green?", dur: 4, view: [2.3,1.9,5.7,5.7], sit: ["Hole 9","Shoots in the 90s","Fairway · 150 yards"], to: [0,0], clip: {"url":"https://golf.com/instruction/chart-tells-when-you-should-go-pin-seeking/","label":"Read the analysis: GOLF.com"}, setup: "P usually shoots in the 90s. He is in the fairway, 150 yards from a flag cut close to the right edge of the green.", caps: [[0,2,"P walks up to his ball in the middle of the fairway..."],[2,4.1,"He has a clean lie and a clear look at the flag on the right edge."]], after: "From 150 yards, should P aim right at the flag or at the middle of the green?",
+    {id: "pga-tucked-flag-aim-middle-of-green", sport: "golf", hole: {id: "albany-1", pin: "R"}, league: "PGA", title: "Flag or fat of the green?", dur: 4, view: [-10,20,270,339], sit: ["Hole 1","Shoots in the 90s","Fairway · 150 yards"], to: [0,0], clip: {"url":"https://golf.com/instruction/chart-tells-when-you-should-go-pin-seeking/","label":"Read the analysis: GOLF.com"}, setup: "P usually shoots in the 90s. He is in the fairway, 150 yards from a flag cut close to the right edge of the green.", caps: [[0,2,"P walks up to his ball in the middle of the fairway..."],[2,4.1,"He has a clean lie and a clear look at the flag on the right edge."]], after: "From 150 yards, should P aim right at the flag or at the middle of the green?",
       actors: [
-        {team: "a", n: "P", k: [[0,5.0,3.4],[2,4.6,4.4],[4,4.55,4.45]]}
+        {team: "a", n: "P", k: [[0,160,222],[2,143,184],[4,142,183]]}
       ],
-      ball: [[0,4.0,4.45],[4,4.0,4.45]],
-      marks: [{t0: 0, t1: 9, type: "label", x: 4.0, y: 5.2, text: "150 YARDS OUT"},{t0: 2, t1: 9, type: "label", x: 4.0, y: 2.9, text: "FLAG ON THE RIGHT EDGE"}],
+      ball: [[0,130,180.4],[4,130,180.4]],
+      marks: [{t0: 0, t1: 9, type: "label", x: 130, y: 232, text: "150 YARDS OUT"},{t0: 2, t1: 9, type: "ringAt", x: 148, y: 68},{t0: 2, t1: 9, type: "label", x: 130, y: 118, text: "FLAG ON THE RIGHT EDGE"}],
       options: ["Aim at the flag","Aim for the middle of the green"], answer: 1, stamp: "AIM FOR MIDDLE",
       why: "Middle. GOLFTEC studied approach shots from thousands of rounds. For a golfer who shoots in the 90s, the middle of the green is the best target until he is within 100 yards of the flag. The average green is only about 25 yards wide.",
       law: "GOLFTEC data · GOLF.com, Mar 2021",
       twist: "A golfer who shoots in the 80s can aim at the flag from 135 yards and in. Tour pros can from 172."},
 
-    {id: "lax-two-pointer-from-thirteen-yards", sport: "lax", league: "LAX", title: "Let it fly?", dur: 4, view: [4,2,56,58], good: 1, sit: ["Q3 6:30","Blue 8 · Red 9","Blue ball · settled"], to: [1,1], clip: {"url":"https://premierlacrosseleague.com/articles/analyzing-the-13-yard-2-point-arc","label":"Read the analysis: PLL"}, setup: "Blue trails by one in a pro tournament where the two-point arc is 13 yards from the goal. Blue attacks the goal at the top.", caps: [[0,1.4,"#7 holds the ball on the wing while the defense packs in tight."],[1.4,4.1,"He swings it up top to #22, who is standing just behind the two-point arc."]], after: "#22 has room to shoot from 13 yards. Fire the two-pointer, or work the ball in for a closer shot?",
+    {id: "lax-two-pointer-from-thirteen-yards", sport: "lax", arc: 13, league: "LAX", title: "Let it fly?", dur: 4, view: [4,2,56,58], good: 1, sit: ["Q3 6:30","Blue 8 · Red 9","Blue ball · settled"], to: [1,1], clip: {"url":"https://premierlacrosseleague.com/articles/analyzing-the-13-yard-2-point-arc","label":"Read the analysis: PLL"}, setup: "Blue trails by one in a pro tournament where the two-point arc is 13 yards from the goal. Blue attacks the goal at the top.", caps: [[0,1.4,"#7 holds the ball on the wing while the defense packs in tight."],[1.4,4.1,"He swings it up top to #22, who is standing just behind the two-point arc."]], after: "#22 has room to shoot from 13 yards. Fire the two-pointer, or work the ball in for a closer shot?",
       actors: [
         {team: "a", n: "7", k: [[0,14,27],[4,13.5,27.5]]},
         {team: "a", n: "22", k: [[0,31.5,30.5],[2.2,30,28.6],[4,30,28.6]]},
