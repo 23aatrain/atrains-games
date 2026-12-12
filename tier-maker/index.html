@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tier Maker · Atrain's Games</title>
+<meta name="description" content="Make a tier list of anything, rank it S to F, and share it with a link. Starts with Las Vegas casinos.">
+<meta property="og:title" content="Tier Maker">
+<meta name="claude:search" content="A tier list maker: drag or tap items into S, A, B, C, D and F rows to rank them. It starts with a list of Las Vegas casinos on the Strip, Downtown and off-Strip, and you can make new lists of anything by pasting items. Colored tier rows sit above a pool of name tiles, like the popular tier-list ranking sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#16121c,#f3eef6);--soft:light-dark(#f3f0f5,#1d1923);--line:light-dark(#e2dce6,#2d2734);--mut:light-dark(#625a6c,#aaa1b3);--red:#a3162b;--gold:#f5c542}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding:18px 16px 16px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,7vw,52px)/1.05 "Big Shoulders Display",Impact,sans-serif;margin:0}
+h1 span{color:var(--gold)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.bar select,.bar button{min-height:44px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff1a;color:#fff;padding:0 12px}
+.bar select{font-weight:600;max-width:100%}
+.bar select option{color:#16121c}
+.bar button:disabled{opacity:.45;cursor:default}
+.bar .pri{background:var(--gold);color:#1a1606;border-color:var(--gold);font-weight:700}
+.back{color:#fff;opacity:.85;font-size:14px;text-decoration:none;display:inline-block;margin-bottom:4px}
+.back:hover{opacity:1;text-decoration:underline}
+.lead{margin:6px 0 0;max-width:60ch;opacity:.9}
+</style>
+<header><div class="wrap">
+<a class="back" href="../">&larr; Atrain's Games</a>
+<h1>Tier <span>maker</span></h1>
+<p class="lead">Rank anything from S to F. Make your own list, then share it with a link.</p>
+<div class="bar">
+<select id="listSel" aria-label="Choose list"></select>
+<button id="newBtn" class="pri">+ New list</button>
+<button id="undoBtn" disabled>Undo</button>
+<button id="addTierBtn">Add tier</button>
+<button id="shareBtn">Share link</button>
+<button id="imgBtn">Save image</button>
+<button id="copyBtn">Copy as text</button>
+<button id="resetBtn">Reset</button>
+<button id="delListBtn">Delete list</button>
+</div>
+</div></header>
+
+<style>
+main{padding:16px}
+.lt{font:800 clamp(26px,5vw,36px)/1.05 "Big Shoulders Display",Impact,sans-serif;margin:0 0 10px}
+#shot{background:var(--bg);padding:2px}
+.note{background:var(--gold);color:#1a1606;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-weight:500}
+.board{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.row{display:grid;grid-template-columns:clamp(64px,14vw,104px) minmax(0,1fr);border-top:1px solid var(--line);min-height:76px}
+.row:first-child{border-top:0}
+.lbl{border:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font:800 clamp(20px,4vw,30px)/1.05 "Big Shoulders Display",Impact,sans-serif;color:#16121c;overflow-wrap:anywhere}
+.zone{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start;min-height:76px}
+.row.hot .zone,.pool.hot{background:light-dark(#fff4d0,#2b2410)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;border-radius:9px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:500;user-select:none;-webkit-user-select:none;cursor:grab;max-width:100%;line-height:1.2}
+.chip i{width:9px;height:9px;border-radius:50%;flex:none}
+.chip.sel{outline:3px solid var(--gold);outline-offset:1px}
+.chip.lift{opacity:.3}
+.ghost{position:fixed;pointer-events:none;z-index:50;transform:translate(-50%,-50%) rotate(-2deg);box-shadow:0 10px 24px #0005}
+.hint{min-height:24px;margin:10px 2px 0;font-size:14px;color:var(--mut)}
+.hint b{color:var(--ink)}
+</style>
+<main><div class="wrap">
+<p class="note" id="note" hidden></p>
+<div id="shot"><h2 class="lt" id="lt"></h2><div class="board" id="board"></div></div>
+<p class="hint" id="hint">Drag a tile into a tier, or tap a tile and then tap where it goes.</p>
+
+<style>
+.poolHead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px}
+.poolHead h2{font:800 28px/1.05 "Big Shoulders Display",Impact,sans-serif;margin:0 8px 0 0}
+.filt{display:flex;flex-wrap:wrap;gap:6px}
+.filt button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filt i{width:9px;height:9px;border-radius:50%}
+#search{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;flex:1 1 180px}
+.pool{border:2px dashed var(--line);border-radius:12px;min-height:96px}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.add button,.dlg .acts button{min-height:44px;border-radius:10px;border:0;background:var(--red);color:#fff;padding:0 16px;font-weight:600}
+.count{font-size:14px;color:var(--mut)}
+</style>
+<div class="poolHead">
+<h2>Unranked</h2><span class="count" id="count"></span>
+<div class="filt" id="filt"></div>
+<input id="search" type="search" placeholder="Search tiles" aria-label="Search tiles">
+</div>
+<div class="zone pool" id="pool" data-zone="pool"></div>
+<form class="add" id="addForm"><input id="addIn" placeholder="Add a tile to this list" aria-label="New tile name"><button>Add</button></form>
+</div></main>
+
+<style>
+.dlg{border:0;border-radius:14px;padding:0;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+.dlg::backdrop{background:#0008}
+.dlg form{padding:18px;display:grid;gap:12px}
+.dlg h3{margin:0;font:800 26px/1.05 "Big Shoulders Display",Impact,sans-serif}
+.dlg label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.dlg input,.dlg textarea{border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:10px;font-size:16px;font-weight:400}
+.dlg textarea{min-height:160px;resize:vertical}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.dlg .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.dlg .acts .ghostBtn{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.dlg .acts .danger{background:transparent;color:#d23048;border:1px solid #d23048;margin-right:auto}
+.dlg p{margin:0;color:var(--mut);font-size:14px}
+</style>
+<dialog class="dlg" id="tierDlg"><form method="dialog" id="tierForm">
+<h3>Edit tier</h3>
+<label>Label<input id="tierName" maxlength="40"></label>
+<div class="sw" id="sw"></div>
+<div class="acts"><button type="button" class="danger" id="tierDel">Delete tier</button><button type="button" class="ghostBtn" data-close>Cancel</button><button value="ok">Save</button></div>
+</form></dialog>
+
+<dialog class="dlg" id="listDlg"><form method="dialog" id="listForm">
+<h3>New tier list</h3>
+<label>Name<input id="listName" maxlength="60" placeholder="e.g. Fast food burgers"></label>
+<label>Items, one per line<textarea id="listItems" placeholder="In-N-Out&#10;Five Guys&#10;Shake Shack"></textarea></label>
+<p>Tip: add a group after a bar, like “Five Guys | Chain”, to get filter buttons.</p>
+<div class="acts"><button type="button" class="ghostBtn" data-close>Cancel</button><button value="ok">Create</button></div>
+</form></dialog>
+
+<dialog class="dlg" id="askDlg"><form method="dialog">
+<h3 id="askT"></h3><p id="askP"></p>
+<div class="acts"><button type="button" class="ghostBtn" data-close>Cancel</button><button value="ok" id="askOk">OK</button></div>
+</form></dialog>
+
+<dialog class="dlg" id="copyDlg"><form method="dialog">
+<h3 id="copyH">Your tier list</h3><p id="copyMsg"></p>
+<textarea id="copyTxt" readonly></textarea>
+<div class="acts"><button value="ok">Done</button></div>
+</form></dialog>
+
+<script>
+{
+const COLORS=['#ef4d5a','#f7944a','#f6c945','#8fd16a','#5bb8e8','#a98be0','#f07fc0','#c9c2cf'];
+const GCOL={'Strip':'#f5c542','Downtown':'#ef4d5a','Off-Strip':'#5bb8e8'};
+const VEGAS={
+ 'Strip':['Bellagio','Caesars Palace','Wynn','Encore','The Venetian','The Palazzo','The Cosmopolitan','ARIA','MGM Grand','Mandalay Bay','Luxor','Excalibur','New York-New York','Park MGM','Planet Hollywood','Paris','Horseshoe','Flamingo','The LINQ',"Harrah's",'The Cromwell','Treasure Island','Resorts World','Fontainebleau','Sahara','The STRAT','Circus Circus'],
+ 'Downtown':['Circa','Golden Nugget','The D','Downtown Grand','Plaza','Golden Gate','Four Queens','Fremont',"Binion's",'El Cortez','California','Main Street Station'],
+ 'Off-Strip':['Palms','Rio','Virgin Hotels','Westgate','Durango','Red Rock','Green Valley Ranch','South Point','The Orleans','Gold Coast','Palace Station','Boulder Station','Sunset Station','Santa Fe Station',"Sam's Town",'Suncoast','M Resort','Aliante','Silverton','Ellis Island','Cadence Crossing','Tuscany']
+};
+const defTiers=()=>['S','A','B','C','D','F'].map((l,i)=>({id:'t'+i+Date.now().toString(36),label:l,color:COLORS[i],items:[]}));
+function mkList(name,entries){const items={},pool=[];entries.forEach(([t,g],i)=>{const id='i'+i;items[id]={t,g:g||''};pool.push(id)});return{name,tiers:defTiers(),pool,items,seq:entries.length}}
+const vegas=()=>mkList('Las Vegas casinos',Object.entries(VEGAS).flatMap(([g,a])=>a.map(t=>[t,g])));
+
+const KEY='tiermaker.v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.lists||!S.lists[S.cur]){S={cur:'vegas',lists:{vegas:vegas()}}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const L=()=>S.lists[S.cur];
+const undo=[];
+const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>60)undo.shift();$('undoBtn').disabled=false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel=null,filt='All',q='';
+
+function gcol(g){if(!g)return'';if(GCOL[g])return GCOL[g];let h=0;for(const c of g)h=(h*31+c.charCodeAt(0))%360;return`hsl(${h} 65% 55%)`}
+function chip(id){const it=L().items[id];if(!it)return'';const c=gcol(it.g);return`<div class="chip${sel===id?' sel':''}" data-id="${esc(id)}" tabindex="0" role="button" aria-label="${esc(it.t)}">${c?`<i style="background:${c}"></i>`:''}${esc(it.t)}</div>`}
+
+function render(){
+ const l=L();
+ $('listSel').innerHTML=Object.entries(S.lists).map(([k,v])=>`<option value="${esc(k)}"${k===S.cur?' selected':''}>${esc(v.name)}</option>`).join('');
+ $('board').innerHTML=l.tiers.map(t=>`<div class="row" data-zone="${esc(t.id)}"><button class="lbl" data-tier="${esc(t.id)}" style="background:${esc(t.color)}" aria-label="Edit tier ${esc(t.label)}">${esc(t.label)}</button><div class="zone">${t.items.map(chip).join('')}</div></div>`).join('');
+ const groups=[...new Set(Object.values(l.items).map(i=>i.g).filter(Boolean))];
+ if(!groups.includes(filt))filt='All';
+ $('filt').innerHTML=groups.length?['All',...groups].map(g=>`<button data-f="${esc(g)}" aria-pressed="${g===filt}">${g!=='All'?`<i style="background:${gcol(g)}"></i>`:''}${esc(g)}</button>`).join(''):'';
+ const ql=q.toLowerCase();
+ const shown=l.pool.filter(id=>{const it=l.items[id];return it&&(filt==='All'||it.g===filt)&&(!ql||it.t.toLowerCase().includes(ql))});
+ $('pool').innerHTML=shown.map(chip).join('')||`<span class="count" style="padding:8px">${l.pool.length?'No tiles match.':'Everything is ranked.'}</span>`;
+ $('lt').textContent=l.name;
+ $('count').textContent=`${l.pool.length} left`;
+ $('delListBtn').disabled=Object.keys(S.lists).length<2;
+ hint();save();
+}
+function hint(){const it=sel&&L().items[sel];$('hint').innerHTML=it?`Tap a tier, a tile, or the unranked area to place <b>${esc(it.t)}</b>. Tap it again to cancel.`:'Drag a tile into a tier, or tap a tile and then tap where it goes. Tap a tier label to rename or recolor it.'}
+
+function arr(z){const l=L();return z==='pool'?l.pool:(l.tiers.find(t=>t.id===z)||{}).items}
+function move(id,zone,before){
+ const l=L(),dest=arr(zone);if(!dest)return;
+ snap();
+ for(const a of[l.pool,...l.tiers.map(t=>t.items)]){const i=a.indexOf(id);if(i>-1)a.splice(i,1)}
+ const bi=before?dest.indexOf(before):-1;
+ bi>-1?dest.splice(bi,0,id):dest.push(id);
+ sel=null;render();
+}
+
+/* drag */
+let P=null,ghost=null,hot=null;
+function begin(p){p.active=true;p.el.classList.add('lift');ghost=p.el.cloneNode(true);ghost.classList.add('ghost');ghost.classList.remove('lift','sel');document.body.appendChild(ghost);place(p.x,p.y)}
+function zoneAt(x,y){const e=document.elementFromPoint(x,y);return e&&e.closest('[data-zone]')}
+function place(x,y){ghost.style.left=x+'px';ghost.style.top=y+'px';const z=zoneAt(x,y);if(z!==hot){hot&&hot.classList.remove('hot');hot=z;hot&&hot.classList.add('hot')}}
+function beforeAt(z,x,y,id){for(const c of z.querySelectorAll('.chip')){if(c.dataset.id===id)continue;const r=c.getBoundingClientRect();if(y<r.top||(y<=r.bottom&&x<r.left+r.width/2))return c.dataset.id}return null}
+function end(){if(P){clearTimeout(P.tm);P.el.classList.remove('lift')}ghost&&ghost.remove();ghost=null;hot&&hot.classList.remove('hot');hot=null;P=null}
+document.addEventListener('pointerdown',e=>{
+ const c=e.target.closest('.chip');if(!c||e.button>0)return;
+ P={id:c.dataset.id,el:c,x:e.clientX,y:e.clientY,active:false,touch:e.pointerType!=='mouse'};
+ if(P.touch){const p=P;p.tm=setTimeout(()=>{if(P===p)begin(p)},220)}
+});
+document.addEventListener('pointermove',e=>{
+ if(!P)return;const d=Math.hypot(e.clientX-P.x,e.clientY-P.y);
+ if(!P.active){if(d<7)return;if(P.touch){end();return}P.x=e.clientX;P.y=e.clientY;begin(P)}
+ P.x=e.clientX;P.y=e.clientY;place(P.x,P.y);
+});
+document.addEventListener('touchmove',e=>{if(P&&P.active)e.preventDefault()},{passive:false});
+document.addEventListener('pointerup',e=>{
+ if(!P)return;const p=P;
+ if(p.active){const z=zoneAt(e.clientX,e.clientY);end();if(z)move(p.id,z.dataset.zone,beforeAt(z,e.clientX,e.clientY,p.id));return}
+ end();tapChip(p.id);
+});
+document.addEventListener('pointercancel',end);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.chip'))e.preventDefault()});
+
+function tapChip(id){
+ if(sel===id){sel=null;render();return}
+ if(sel){const z=document.querySelector(`.chip[data-id="${CSS.escape(id)}"]`)?.closest('[data-zone]');if(z){move(sel,z.dataset.zone,id);return}}
+ sel=id;render();
+}
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.chip');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapChip(c.dataset.id)}if(e.key==='Escape'&&sel){sel=null;render()}});
+document.addEventListener('click',e=>{
+ if(e.target.closest('.chip'))return;
+ const lb=e.target.closest('.lbl');
+ if(lb){if(sel){move(sel,lb.dataset.tier);return}editTier(lb.dataset.tier);return}
+ const z=e.target.closest('[data-zone]');if(z&&sel){move(sel,z.dataset.zone)}
+});
+
+/* pool controls */
+$('filt').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;render()}};
+$('search').oninput=e=>{q=e.target.value;render()};
+$('addForm').onsubmit=e=>{e.preventDefault();const v=$('addIn').value.trim();if(!v)return;snap();const l=L(),id='i'+(l.seq++)+'x';l.items[id]={t:v,g:filt!=='All'?filt:''};l.pool.unshift(id);$('addIn').value='';render()};
+
+/* dialogs */
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function ask(t,p,ok,fn){$('askT').textContent=t;$('askP').textContent=p;$('askOk').textContent=ok;const d=$('askDlg');d.returnValue='';d.onclose=()=>{if(d.returnValue==='ok')fn()};d.showModal()}
+
+let editing=null,pick=null;
+function editTier(id){
+ const t=L().tiers.find(x=>x.id===id);if(!t)return;editing=id;pick=t.color;
+ $('tierName').value=t.label;
+ const sw=()=>$('sw').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Color ${c}" aria-pressed="${c===pick}"></button>`).join('');
+ sw();$('sw').onclick=e=>{const b=e.target.closest('button');if(b){pick=b.dataset.c;sw()}};
+ const d=$('tierDlg');d.returnValue='';d.showModal();$('tierName').select();
+}
+$('tierDlg').onclose=()=>{
+ if($('tierDlg').returnValue!=='ok')return;const t=L().tiers.find(x=>x.id===editing);if(!t)return;
+ snap();t.label=$('tierName').value.trim()||t.label;t.color=pick;render();
+};
+$('tierDel').onclick=()=>{
+ const l=L(),i=l.tiers.findIndex(x=>x.id===editing);$('tierDlg').close();
+ if(i<0)return;if(l.tiers.length<2)return;
+ snap();const [t]=l.tiers.splice(i,1);l.pool.unshift(...t.items);render();
+};
+$('addTierBtn').onclick=()=>{const l=L();snap();const n=l.tiers.length;l.tiers.push({id:'t'+Date.now().toString(36),label:'New',color:COLORS[n%COLORS.length],items:[]});render()};
+
+$('newBtn').onclick=()=>{$('listName').value='';$('listItems').value='';const d=$('listDlg');d.returnValue='';d.showModal();$('listName').focus()};
+$('listDlg').onclose=()=>{
+ if($('listDlg').returnValue!=='ok')return;
+ const lines=$('listItems').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const name=$('listName').value.trim()||'Untitled list';
+ snap();const k='l'+Date.now().toString(36);
+ S.lists[k]=mkList(name,lines.map(s=>{const [t,g]=s.split('|').map(x=>x.trim());return[t,g]}));
+ S.cur=k;sel=null;filt='All';q='';$('search').value='';render();
+};
+$('listSel').onchange=e=>{S.cur=e.target.value;sel=null;filt='All';q='';$('search').value='';render()};
+$('undoBtn').onclick=()=>{const s=undo.pop();if(!s)return;S=JSON.parse(s);sel=null;$('undoBtn').disabled=!undo.length;render()};
+$('resetBtn').onclick=()=>ask('Reset this list?','Every tile goes back to Unranked and the tiers return to S through F. You can undo this.','Reset',()=>{
+ snap();const l=L();const all=[...l.tiers.flatMap(t=>t.items),...l.pool];l.tiers=defTiers();l.pool=Object.keys(l.items).filter(id=>all.includes(id)).sort((a,b)=>+a.slice(1).replace('x','')-+b.slice(1).replace('x',''));sel=null;render()});
+$('delListBtn').onclick=()=>{if(Object.keys(S.lists).length<2)return;ask(`Delete “${L().name}”?`,'The list and its rankings are removed. You can undo this.','Delete',()=>{snap();delete S.lists[S.cur];S.cur=Object.keys(S.lists)[0];sel=null;render()})};
+$('copyBtn').onclick=async()=>{
+ const l=L(),txt=l.name+'\n'+l.tiers.map(t=>`${t.label}: ${t.items.map(id=>l.items[id].t).join(', ')||'—'}`).join('\n');
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ $('copyH').textContent='Your tier list';$('copyMsg').textContent=ok?'Copied to your clipboard.':'Select the text below and copy it.';
+ $('copyTxt').value=txt;$('copyDlg').showModal();
+};
+
+
+/* share links: ?list=... holds the whole list (names, tiers, placements) */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function pipe(u,stream){return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(stream)).arrayBuffer())}
+async function encode(l){
+ const ids=Object.keys(l.items),ix=Object.fromEntries(ids.map((id,i)=>[id,i]));
+ const o={n:l.name,i:ids.map(id=>l.items[id].g?[l.items[id].t,l.items[id].g]:[l.items[id].t]),t:l.tiers.map(t=>[t.label,t.color,t.items.map(id=>ix[id])])};
+ const raw=new TextEncoder().encode(JSON.stringify(o));
+ try{return'z'+b64(await pipe(raw,new CompressionStream('deflate-raw')))}catch(e){return'u'+b64(raw)}
+}
+async function decode(s){
+ const u=unb64(s.slice(1));
+ const raw=s[0]==='z'?await pipe(u,new DecompressionStream('deflate-raw')):u;
+ const o=JSON.parse(new TextDecoder().decode(raw));
+ const l=mkList(String(o.n||'Shared list').slice(0,80),(o.i||[]).slice(0,500).map(a=>[String(a[0]).slice(0,80),a[1]?String(a[1]).slice(0,40):'']));
+ const used=new Set();
+ l.tiers=(o.t||[]).slice(0,20).map((t,k)=>({id:'t'+k+Date.now().toString(36),label:String(t[0]).slice(0,40),color:/^#[0-9a-f]{3,8}$/i.test(t[1])?t[1]:COLORS[k%COLORS.length],items:(t[2]||[]).map(n=>'i'+n).filter(id=>l.items[id]&&!used.has(id)&&used.add(id))}));
+ if(!l.tiers.length)l.tiers=defTiers();
+ l.pool=l.pool.filter(id=>!used.has(id));
+ return l;
+}
+function note(t){const n=$('note');n.textContent=t;n.hidden=false}
+(async()=>{
+ const p=new URLSearchParams(location.search).get('list');if(!p)return;
+ try{const l=await decode(p);const k='s'+Date.now().toString(36);S.lists[k]=l;S.cur=k;render();note(`Opened “${l.name}” from a shared link. It's your copy now, so rank it however you like.`)}
+ catch(e){note('That shared link could not be opened. It may have been cut off when it was copied.')}
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+})();
+$('shareBtn').onclick=async()=>{
+ const l=L(),url=location.origin+location.pathname+'?list='+await encode(l);
+ let how='';
+ try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:l.name+' tier list',url});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);how='Link copied. Anyone who opens it gets their own copy of this list, with your rankings, to change however they like.'}catch(e){how='Copy this link. Anyone who opens it gets their own copy of this list.'}
+ $('copyH').textContent='Share this list';$('copyMsg').textContent=how;$('copyTxt').value=url;$('copyDlg').showModal();
+};
+$('imgBtn').onclick=async()=>{
+ const b=$('imgBtn');b.disabled=true;b.textContent='Saving…';
+ try{
+  if(!window.html2canvas)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  const prev=sel;sel=null;render();
+  const bg=getComputedStyle(document.body).backgroundColor;
+  const cv=await html2canvas($('shot'),{backgroundColor:bg,scale:2});
+  sel=prev;render();
+  const a=document.createElement('a');a.download=(L().name.replace(/[^\w\- ]+/g,'').trim()||'tier list')+'.png';a.href=cv.toDataURL('image/png');a.click();
+ }catch(e){note('Could not make the image. Try again, or use Copy as text.')}
+ b.disabled=false;b.textContent='Save image';
+};
+
+render();
+}
+</script>
+</body>
+</html>
