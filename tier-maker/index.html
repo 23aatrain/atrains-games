@@ -42,7 +42,7 @@ h1 span{color:var(--gold)}
 <header><div class="wrap">
 <a class="back" href="../">&larr; Atrain's Games</a>
 <h1>Tier <span>maker</span></h1>
-<p class="lead">Rank anything from S to F. Make your own list, then share it with a link.</p>
+<p class="lead">Rank anything from S to F. Pick any topic, rank it, then share it with a link.</p>
 <div class="bar">
 <select id="listSel" aria-label="Choose list"></select>
 <button id="newBtn" class="pri">+ New list</button>
@@ -104,7 +104,7 @@ main{padding:16px}
 </div></main>
 
 <style>
-.dlg{border:0;border-radius:14px;padding:0;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+.dlg{border:0;border-radius:14px;padding:0;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
 .dlg::backdrop{background:#0008}
 .dlg form{padding:18px;display:grid;gap:12px}
 .dlg h3{margin:0;font:800 26px/1.05 "Big Shoulders Display",Impact,sans-serif}
@@ -118,6 +118,13 @@ main{padding:16px}
 .dlg .acts .ghostBtn{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .dlg .acts .danger{background:transparent;color:#d23048;border:1px solid #d23048;margin-right:auto}
 .dlg p{margin:0;color:var(--mut);font-size:14px}
+.tq{display:flex;gap:8px}.tq input{flex:1}
+.tq button,.chips button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-weight:600}
+.tq button{background:var(--red);color:#fff;border:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;font-size:13px;font-weight:500;border-radius:999px}
+.chips:empty{display:none}
+#findMsg a{color:inherit}
+.or{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 </style>
 <dialog class="dlg" id="tierDlg"><form method="dialog" id="tierForm">
 <h3>Edit tier</h3>
@@ -128,6 +135,12 @@ main{padding:16px}
 
 <dialog class="dlg" id="listDlg"><form method="dialog" id="listForm">
 <h3>New tier list</h3>
+<label>Topic<span class="tq"><input id="topicIn" maxlength="80" placeholder="e.g. pizza chains, Pixar films" enterkeyhint="search"><button type="button" id="findBtn">Find items</button></span></label>
+<p id="findMsg">Type any topic and the items are pulled from Wikipedia. You can edit them before you create the list.</p>
+<div class="chips" id="alts"></div>
+<p>Quick picks:</p>
+<div class="chips" id="presets"></div>
+<p class="or">or type your own</p>
 <label>Name<input id="listName" maxlength="60" placeholder="e.g. Fast food burgers"></label>
 <label>Items, one per line<textarea id="listItems" placeholder="In-N-Out&#10;Five Guys&#10;Shake Shack"></textarea></label>
 <p>Tip: add a group after a bar, like “Five Guys | Chain”, to get filter buttons.</p>
@@ -267,7 +280,7 @@ $('tierDel').onclick=()=>{
 };
 $('addTierBtn').onclick=()=>{const l=L();snap();const n=l.tiers.length;l.tiers.push({id:'t'+Date.now().toString(36),label:'New',color:COLORS[n%COLORS.length],items:[]});render()};
 
-$('newBtn').onclick=()=>{$('listName').value='';$('listItems').value='';const d=$('listDlg');d.returnValue='';d.showModal();$('listName').focus()};
+$('newBtn').onclick=()=>{$('listName').value='';delete $('listName').dataset.auto;$('listItems').value='';$('topicIn').value='';$('alts').innerHTML='';$('findMsg').textContent='Type any topic and the items are pulled from Wikipedia. You can edit them before you create the list.';const d=$('listDlg');d.returnValue='';d.showModal();$('topicIn').focus()};
 $('listDlg').onclose=()=>{
  if($('listDlg').returnValue!=='ok')return;
  const lines=$('listItems').value.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -336,6 +349,83 @@ $('imgBtn').onclick=async()=>{
  }catch(e){note('Could not make the image. Try again, or use Copy as text.')}
  b.disabled=false;b.textContent='Save image';
 };
+
+
+/* topics: built-in starters plus anything from Wikipedia */
+const PRESETS={
+ 'NFL teams':{'AFC':['Bills','Dolphins','Patriots','Jets','Ravens','Bengals','Browns','Steelers','Texans','Colts','Jaguars','Titans','Broncos','Chiefs','Raiders','Chargers'],'NFC':['Cowboys','Giants','Eagles','Commanders','Bears','Lions','Packers','Vikings','Falcons','Panthers','Saints','Buccaneers','Cardinals','Rams','49ers','Seahawks']},
+ 'NBA teams':{'East':['Celtics','Nets','Knicks','76ers','Raptors','Bulls','Cavaliers','Pistons','Pacers','Bucks','Hawks','Hornets','Heat','Magic','Wizards'],'West':['Nuggets','Timberwolves','Thunder','Trail Blazers','Jazz','Warriors','Clippers','Lakers','Suns','Kings','Mavericks','Rockets','Grizzlies','Pelicans','Spurs']},
+ 'MLB teams':{'AL':['Orioles','Red Sox','Yankees','Rays','Blue Jays','White Sox','Guardians','Tigers','Royals','Twins','Astros','Angels','Athletics','Mariners','Rangers'],'NL':['Braves','Marlins','Mets','Phillies','Nationals','Cubs','Reds','Brewers','Pirates','Cardinals','Diamondbacks','Rockies','Dodgers','Padres','Giants']},
+ 'NHL teams':{'East':['Bruins','Sabres','Red Wings','Panthers','Canadiens','Senators','Lightning','Maple Leafs','Hurricanes','Blue Jackets','Devils','Islanders','Rangers','Flyers','Penguins','Capitals'],'West':['Blackhawks','Avalanche','Stars','Wild','Predators','Blues','Jets','Utah Mammoth','Ducks','Flames','Oilers','Kings','Sharks','Kraken','Canucks','Golden Knights']},
+ 'Fast food chains':{'':["McDonald's",'Burger King',"Wendy's",'Taco Bell','Chick-fil-A','Subway','KFC','Popeyes','Chipotle','Five Guys','In-N-Out','Shake Shack','Sonic','Arby\'s','Jack in the Box','Whataburger','Culver\'s','Panda Express','Raising Cane\'s','Wingstop','Dairy Queen','Panera Bread','Jersey Mike\'s','Del Taco']},
+ 'Pizza toppings':{'':['Pepperoni','Sausage','Mushrooms','Onions','Green peppers','Black olives','Bacon','Ham','Pineapple','Extra cheese','Jalapeños','Spinach','Anchovies','Chicken','Meatball','Banana peppers','Tomatoes','Garlic','Basil','Hot honey']}
+};
+$('presets').innerHTML=Object.keys(PRESETS).map(k=>`<button type="button" data-p="${esc(k)}">${esc(k)}</button>`).join('');
+$('presets').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.p;
+ fill(k,Object.entries(PRESETS[k]).flatMap(([g,a])=>a.map(t=>g?`${t} | ${g}`:t)));$('alts').innerHTML='';$('findMsg').textContent=`${k}: ready. Edit below if you like, then Create.`};
+function fill(name,lines){if(!$('listName').value.trim()||$('listName').dataset.auto)$('listName').value=name,$('listName').dataset.auto='1';$('listItems').value=lines.join('\n')}
+$('listName').oninput=()=>delete $('listName').dataset.auto;
+
+const WP='https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
+const wp=async q=>{const r=await fetch(WP+q);if(!r.ok)throw Error(r.status);return r.json()};
+const clean=t=>t.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').replace(/^[\s"“]+|[\s"”*†‡§#]+$/g,'').trim();
+function extract(html){
+ const d=new DOMParser().parseFromString(html,'text/html');
+ d.querySelectorAll('.navbox,.navbox-styles,.reflist,.references,.mw-references-wrap,.sidebar,.infobox,.metadata,.hatnote,.toc,#toc,sup,.mw-editsection,style,.thumb,figure,.gallery,.mbox-small,.ambox,.portalbox,.noprint,.vertical-navbox').forEach(e=>e.remove());
+ const heads=[...d.querySelectorAll('h2')];
+ const stop=heads.find(h=>/^(see also|references|notes|external links|further reading|bibliography|sources|footnotes|citations)\b/i.test(clean(h.textContent)));
+ const before=el=>!stop||(stop.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_PRECEDING);
+ const sec=el=>{let s='';for(const h of heads){if(h===stop)break;if(h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)s=clean(h.textContent);else break}return s};
+ const name=(cell)=>{const a=cell.querySelector('a:not(.image):not(.mw-file-description)');let t=clean(cell.textContent);if((t.length>50||!t)&&a)t=clean(a.textContent);return t.split(/ [–—-] /)[0].trim()};
+ const tab=[],lst=[];
+ for(const t of d.querySelectorAll('table.wikitable')){if(!before(t))continue;const g=sec(t);
+  let col=-1;
+  for(const tr of t.querySelectorAll('tr')){
+   if(tr.closest('table')!==t)continue;
+   const cells=[...tr.children];if(!cells.length||cells.every(c=>c.tagName==='TH')&&!tr.querySelector('th[scope=row]'))continue;
+   let c=tr.querySelector(':scope > th[scope=row]');
+   if(!c){if(col<0)col=cells.findIndex(x=>x.tagName==='TD'&&x.querySelector('a')&&!/^\s*[\d.,\s]+\s*$/.test(x.textContent));c=cells[col<0?0:col]}
+   const n=c&&name(c);if(n)tab.push([n,g]);
+  }}
+ for(const li of d.querySelectorAll('ul > li')){if(li.closest('table')||!before(li)||li.parentElement.closest('li'))continue;
+  const a=li.querySelector(':scope > a, :scope > i > a, :scope > b > a');let t=clean(li.childNodes.length?li.firstChild.textContent+'':'');
+  t=a&&li.textContent.trim().indexOf(a.textContent.trim())<3?clean(a.textContent):clean(li.textContent).split(/ [–—-] |, | \(|: /)[0];
+  if(t)lst.push([t,sec(li)])}
+ let pick=tab.length>=5?tab:lst.length>=5?lst:(tab.length>lst.length?tab:lst);
+ const seen=new Set();pick=pick.filter(([t])=>t.length>1&&t.length<=70&&!/^\d+$/.test(t)&&!seen.has(t.toLowerCase())&&seen.add(t.toLowerCase()));
+ const groups=[...new Set(pick.map(x=>x[1]))];
+ const useG=groups.length>=2&&groups.length<=8&&groups.every(g=>g&&g.length<=30);
+ return pick.map(([t,g])=>useG?`${t} | ${g}`:t);
+}
+async function loadArticle(title){
+ $('findMsg').textContent=`Reading “${title}”…`;
+ const j=await wp('action=parse&redirects=1&prop=text&page='+encodeURIComponent(title));
+ if(!j.parse)throw Error('none');
+ let items=extract(j.parse.text);const total=items.length;items=items.slice(0,150);
+ if(items.length<3){$('findMsg').textContent=`Couldn't find a clear list in “${title}”. Try one of the other articles, a different wording, or type your own.`;return}
+ fill(clean(title.replace(/^List of /i,'')).replace(/^./,c=>c.toUpperCase()),items);
+ const m=$('findMsg');m.textContent='';m.append(`Found ${total} items${total>150?' (kept the first 150)':''} in `);
+ const a=document.createElement('a');a.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'));a.target='_blank';a.rel='noopener';a.textContent=title;m.append(a,'. Edit below, then Create.');
+}
+async function findTopic(){
+ const q=$('topicIn').value.trim();if(!q)return $('topicIn').focus();
+ const b=$('findBtn');b.disabled=true;$('findMsg').textContent='Searching Wikipedia…';$('alts').innerHTML='';
+ try{
+  const j=await wp('action=query&list=search&srlimit=8&srnamespace=0&srsearch='+encodeURIComponent(/^list of/i.test(q)?q:'list of '+q));
+  let res=(j.query&&j.query.search||[]).map(x=>x.title);
+  if(!res.length){const k=await wp('action=query&list=search&srlimit=8&srnamespace=0&srsearch='+encodeURIComponent(q));res=(k.query&&k.query.search||[]).map(x=>x.title)}
+  if(!res.length){$('findMsg').textContent='Nothing found on Wikipedia for that. Try other words, or type your own items below.';return}
+  res.sort((a,c)=>/^list of/i.test(c)-/^list of/i.test(a));
+  $('alts').innerHTML=res.slice(1,6).map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  if($('alts').innerHTML)$('alts').insertAdjacentHTML('afterbegin','<p style="width:100%">Not the right list? Try:</p>');
+  await loadArticle(res[0]);
+ }catch(e){$('findMsg').textContent="Couldn't reach Wikipedia just now. Check your connection, or type your own items below."}
+ finally{b.disabled=false}
+}
+$('findBtn').onclick=findTopic;
+$('topicIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findTopic()}});
+$('alts').onclick=async e=>{const b=e.target.closest('button');if(!b)return;try{await loadArticle(b.dataset.t)}catch(x){$('findMsg').textContent="Couldn't load that article."}};
+window.__tmExtract=extract;
 
 render();
 }
