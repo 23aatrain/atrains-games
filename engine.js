@@ -22,19 +22,21 @@
   /* ---------- surfaces (drawn in world units; u = world units per pixel for hairlines) ---------- */
   var SURF = {
     nfl: function (c) { // yards. y: 0 end line, 10 goal line, then yards upfield
-      c.fillStyle = "#0f2417"; c.fillRect(-20, -20, 100, 140);
-      c.fillStyle = "#e9ece6"; c.fillRect(-2, -2, 57.33, 110);
+      c.fillStyle = "#0f2417"; c.fillRect(-20, -20, 100, 160);
+      c.fillStyle = "#e9ece6"; c.fillRect(-2, -2, 57.33, 124);
       for (var i = 0; i < 20; i++) { c.fillStyle = i % 2 ? "#23763f" : "#1f6c39"; c.fillRect(0, 10 + i * 5, 53.33, 5); }
-      c.fillStyle = "#1c4f9c"; c.fillRect(0, 0, 53.33, 10);
-      c.fillStyle = "rgba(255,255,255,.35)"; c.font = "800 5.4px 'Barlow Condensed', Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("END ZONE", 26.66, 5.2);
+      c.fillStyle = "#1c4f9c"; c.fillRect(0, 0, 53.33, 10); c.fillStyle = "#9c2a2a"; c.fillRect(0, 110, 53.33, 10);
+      c.fillStyle = "rgba(255,255,255,.35)"; c.font = "800 5.4px 'Barlow Condensed', Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("END ZONE", 26.66, 5.2); c.fillText("END ZONE", 26.66, 115.2);
       c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 0.22;
-      for (var y = 15; y <= 100; y += 5) { c.beginPath(); c.moveTo(0, y); c.lineTo(53.33, y); c.stroke(); }
-      for (var yy = 11; yy < 100; yy++) { if ((yy - 10) % 5) { [0.6, 23.4, 29.3, 52.1].forEach(function (x) { c.beginPath(); c.moveTo(x, yy); c.lineTo(x + 0.66, yy); c.stroke(); }); } }
-      c.lineWidth = 0.5; c.beginPath(); c.moveTo(0, 10); c.lineTo(53.33, 10); c.stroke();
+      for (var y = 15; y <= 105; y += 5) { c.beginPath(); c.moveTo(0, y); c.lineTo(53.33, y); c.stroke(); }
+      for (var yy = 11; yy < 110; yy++) { if ((yy - 10) % 5) { [0.6, 23.4, 29.3, 52.1].forEach(function (x) { c.beginPath(); c.moveTo(x, yy); c.lineTo(x + 0.66, yy); c.stroke(); }); } }
+      c.lineWidth = 0.5; c.beginPath(); c.moveTo(0, 10); c.lineTo(53.33, 10); c.moveTo(0, 110); c.lineTo(53.33, 110); c.stroke();
       c.fillStyle = "rgba(255,255,255,.85)"; c.font = "700 3.4px 'Barlow Condensed', Arial, sans-serif";
-      [10, 20, 30].forEach(function (n) { [8, 45.3].forEach(function (x) { c.fillText(String(n), x, 10 + n); }); });
+      for (var d = 10; d <= 90; d += 10) { var lbl = String(d <= 50 ? d : 100 - d), dir = d < 50 ? -1 : d > 50 ? 1 : 0;
+        [8, 45.3].forEach(function (x) { c.fillText(lbl, x, 10 + d);
+          if (dir) { var ax = x < 26 ? x - 2.6 : x + 2.6, ay = 10 + d - dir * 0.45; c.beginPath(); c.moveTo(ax - 0.55, ay); c.lineTo(ax + 0.55, ay); c.lineTo(ax, ay + dir * 0.9); c.closePath(); c.fill(); } }); }
       c.strokeStyle = "#f4c430"; c.lineWidth = 0.45; c.beginPath(); c.moveTo(23.58, -0.6); c.lineTo(29.75, -0.6); c.moveTo(26.66, -0.6); c.lineTo(26.66, -2.6); c.stroke(); c.fillStyle = "#f4c430"; c.beginPath(); c.arc(23.58, -0.6, 0.5, 0, TAU); c.arc(29.75, -0.6, 0.5, 0, TAU); c.fill();
-      c.fillStyle = "#ff7a1a"; [[0, 10], [53.33, 10], [0, 0], [53.33, 0]].forEach(function (p) { c.fillRect(p[0] - 0.45, p[1] - 0.45, 0.9, 0.9); });
+      c.fillStyle = "#ff7a1a"; [[0, 10], [53.33, 10], [0, 0], [53.33, 0], [0, 110], [53.33, 110], [0, 120], [53.33, 120]].forEach(function (p) { c.fillRect(p[0] - 0.45, p[1] - 0.45, 0.9, 0.9); });
     },
     nba: function (c) { // feet. baseline y = 0, basket at (25, 5.25)
       c.fillStyle = "#17120c"; c.fillRect(-30, -30, 110, 130);
