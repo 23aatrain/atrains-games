@@ -128,10 +128,24 @@
     var vw = view[2] - view[0], vh = view[3] - view[1], s = Math.max(rect[2] / vw, rect[3] / vh);
     return { s: s, ox: rect[0] + rect[2] / 2 - (view[0] + vw / 2) * s, oy: rect[1] + rect[3] / 2 - (view[1] + vh / 2) * s };
   }
+  /* Yellow first-down line (NFL). play.fd: world y of the line to gain (false hides it). Otherwise read from
+     sit[2] like "3rd & 4 · Red 38" or "Red: 2nd & 6 · Blue 7" (offense, Blue unless named, attacks the top end); shown only when the ball starts at or just behind that spot. */
+  function firstDownY(play) {
+    if (play.sport !== "nfl" || play.fd === false) return null;
+    if (typeof play.fd === "number") return play.fd;
+    var s = play.sit && play.sit[2], m = s && /^(?:(Blue|Red):\s*)?\S+\s*&\s*(\d+)\s*·\s*(?:(Blue|Red)\s+)?(\d+)\s*$/i.exec(s);
+    if (!m || (!m[3] && +m[4] !== 50)) return null;
+    var off = (m[1] || "Blue").toLowerCase(), dist = +m[2], yl = +m[4];
+    var los = 10 + (m[3] && m[3].toLowerCase() === off ? 100 - yl : yl);
+    var b = play.ball && play.ball[0]; if (!b || b[2] < los - 1.5 || b[2] > los + 8) return null;
+    var y = los - dist; return y > 10 ? y : null;
+  }
   function draw(c, play, t, rect, opt) {
     last = [c, play, t, rect, opt]; opt = opt || {}; var f = fit(play.view, rect), PR = rect[2] * 0.029, X = function (x) { return f.ox + x * f.s; }, Y = function (y) { return f.oy + y * f.s; };
     c.save(); c.beginPath(); c.rect(rect[0], rect[1], rect[2], rect[3]); c.clip();
-    c.save(); c.translate(f.ox, f.oy); c.scale(f.s, f.s); SURF[play.sport](c, play); c.restore();
+    c.save(); c.translate(f.ox, f.oy); c.scale(f.s, f.s); SURF[play.sport](c, play);
+    var fdY = firstDownY(play); if (fdY !== null) { c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 0.75; c.beginPath(); c.moveTo(0, fdY); c.lineTo(53.33, fdY); c.stroke(); c.strokeStyle = "#ffd60a"; c.lineWidth = 0.45; c.stroke(); }
+    c.restore();
     var b = at(play.ball, t), bs = rect[2] / 720, lift = b[2] * f.s * (play.sport === "pga" ? 0 : 0.28);
     if (opt.trail) { c.setLineDash([10 * bs, 9 * bs]); c.strokeStyle = "rgba(244,196,48,.9)"; c.lineWidth = 4 * bs; c.beginPath();
       for (var j = 0; j <= 60; j++) { var q = at(play.ball, t * j / 60); j ? c.lineTo(X(q[0]), Y(q[1])) : c.moveTo(X(q[0]), Y(q[1])); } c.stroke(); c.setLineDash([]); }
@@ -175,5 +189,5 @@
   function capAt(play, t) { for (var i = 0; i < play.caps.length; i++) if (t >= play.caps[i][0] && t < play.caps[i][1]) return play.caps[i][2]; return ""; }
 
   root.YTR_SLATES = root.YTR_SLATES || {};
-  root.YTR = { draw: draw, chip: chip, rr: rr, capAt: capAt, COL: COL, at: at, cl: cl, sm: sm };
+  root.YTR = { draw: draw, firstDownY: firstDownY, chip: chip, rr: rr, capAt: capAt, COL: COL, at: at, cl: cl, sm: sm };
 })(window);

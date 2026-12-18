@@ -43,6 +43,7 @@ Rules for every play:
   twist: "One sentence: how a small change flips the call." }
 ```
 Pro lacrosse: a lax play set in the PLL gets `arc: "pll"`, which draws the PLL two-point arc (2024 PLL Rulebook, Section II.G: 13 yards from the centre of the goal line at goal line extended, straight up the field until 15 yards out, then a 15-yard arc across, with straight lines back to the end line). A Championship Series play (13-yard semicircle) gets `arc: 13`. College and high school plays get no arc. Keep a two-point shooter's spot on the correct side of the line.
+First-down line (since 17 Dec 2026, Aidan's request): NFL plays draw a yellow line to gain across the field. Call the Play reads it from `sit[2]` ("3rd & 4 · Red 38", or "Red: 2nd & 6 · Blue 7" when Red has the ball; the offense always attacks the top) and shows it only when the ball starts at or up to 8 yards behind that spot; goal-to-go, kicks and coin tosses get none. Any NFL play can set `fd: <world y>` to draw it (You're the Ref plays have no down and distance, so add `fd` when the play is a scrimmage down) or `fd: false` to hide it.
 Optional actor objects: `{ shape: "stick" | "glove" | "ball", from: t, k: [...] }` (a thrown hockey stick, a thrown glove, a second golf ball). `sunkAt: t` on a golf play makes the ball drop into the hole at that time. A `{type:"timer"}` mark exists for golf (see day 1).
 
 Length limits (enforced by check.js): option 34 characters, stamp 16, law 60, why 260, twist 120.
