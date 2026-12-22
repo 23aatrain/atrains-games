@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Days | Atrain's Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#0d1712;--panel:#14221a;--line:#2a4234;--chalk:#f3f5ef;--muted:#9fb0a5;--yellow:#f4c430;--display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:Barlow,system-ui,Arial,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--night);color:var(--chalk);font-family:var(--body);font-size:16px;line-height:1.45}
+  .wrap{max-width:560px;margin:0 auto;padding:22px 14px 40px}
+  .logo{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;text-transform:uppercase;color:var(--yellow);margin:0}
+  .sub{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:4px 0 16px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .tabs button{font-family:var(--display);font-weight:800;font-size:21px;text-transform:uppercase;padding:11px 8px;border-radius:12px;background:var(--panel);border:2px solid var(--line);color:var(--muted);cursor:pointer}
+  .tabs button[aria-pressed=true]{border-color:var(--yellow);color:var(--yellow)}
+  .tabs button:focus-visible,.days a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+  .note{color:var(--muted);font-size:15px;margin:0 2px 12px}
+  .days{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .days a{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none}
+  .days a:hover{border-color:var(--yellow)}
+  .days b{display:block;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1;text-transform:uppercase}
+  .days small{color:var(--muted);font-size:14px}
+  .score{font-family:var(--display);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+  .go{font-family:var(--display);text-transform:uppercase;background:var(--yellow);color:#1a1606;border-radius:9px;padding:5px 12px;font-weight:800;font-size:18px;min-width:76px;text-align:center}
+  .done .go{background:none;color:var(--chalk);box-shadow:inset 0 0 0 1px var(--line)}
+  .more{text-align:center;margin:18px 0 0;font-size:14px} .more a{color:var(--yellow);font-weight:600}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="logo">Past Days</h1>
+  <p class="sub">Play any earlier game</p>
+  <div class="tabs"><button type="button" id="t-youre-the-ref">You're the Ref</button><button type="button" id="t-call-the-play">Call the Play</button></div>
+  <p class="note" id="note"></p>
+  <ul class="days" id="days"></ul>
+  <p class="more"><a href="../">All games</a></p>
+</div>
+<script>
+(function(){
+  /* Lists every day up to yesterday (US Eastern). Nothing to update when a day is added: it reads each game's slates/latest.js.
+     First scores are kept in this browser under <key>_history = {day: score}; <key>_daily holds only the last day played. */
+  var G={"youre-the-ref":{key:"ytr",latest:"YTR_LATEST",day0:2,utc:Date.UTC(2026,10,19)},"call-the-play":{key:"ctp",latest:"CTP_LATEST",day0:1,utc:Date.UTC(2026,10,20)}};
+  var $=function(i){return document.getElementById(i)},cur;
+  function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+  function today(g){var s=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");
+    return g.day0+Math.round((Date.UTC(+s[0],+s[1]-1,+s[2])-g.utc)/864e5)}
+  function show(id){cur=id;var g=G[id],t=today(g),live=Math.max(1,Math.min(t,window[g.latest]||t)),h=read(g.key+"_history"),d=read(g.key+"_daily"),L=$("days"),played=0;
+    if(d.last&&d.first!==undefined&&h[d.last]===undefined)h[d.last]=d.first;
+    Object.keys(G).forEach(function(k){$("t-"+k).setAttribute("aria-pressed",String(k===id))});L.textContent="";
+    for(var n=live-1;n>=1;n--){var s=h[n],has=s!==undefined;if(has)played++;
+      var li=document.createElement("li"),a=document.createElement("a"),w=document.createElement("span"),b=document.createElement("b"),m=document.createElement("small"),sc=document.createElement("span"),go=document.createElement("span");
+      a.href="../"+id+"/?day="+n;if(has)a.className="done";
+      b.textContent=new Date(g.utc+(n-g.day0)*864e5).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"});m.textContent="Day "+n;w.appendChild(b);w.appendChild(m);
+      sc.className="score";sc.textContent=has?s+"/6":"";go.className="go";go.textContent=has?"Replay":"Play";
+      a.appendChild(w);a.appendChild(sc);a.appendChild(go);li.appendChild(a);L.appendChild(li)}
+    $("note").textContent="You've played "+played+" of "+(live-1)+" past days on this browser. Past games don't change your streak or the leaderboard."}
+  function pick(){var id=location.hash.slice(1);show(G[id]?id:"youre-the-ref")}
+  Object.keys(G).forEach(function(id){$("t-"+id).onclick=function(){history.replaceState(null,"","#"+id);show(id)};
+    var l=document.createElement("script");l.src="../"+id+"/slates/latest.js?v="+Math.floor(Date.now()/6e5);l.onload=function(){if(cur===id)show(id)};document.head.appendChild(l)});
+  addEventListener("hashchange",pick);addEventListener("pageshow",function(){show(cur)});pick();
+})();
+</script>
+</body>
+</html>

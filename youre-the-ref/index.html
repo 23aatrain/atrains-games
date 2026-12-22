@@ -56,6 +56,8 @@
   .lbl{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
   .lbl li{display:grid;grid-template-columns:30px 1fr auto auto;gap:10px;padding:7px 4px;border-top:1px solid var(--line);font-size:15px}
   .lbl li.me{color:var(--yellow);font-weight:700} .lbl .t{color:var(--muted)}
+  .past{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--yellow);font-size:15px} .past a{color:var(--yellow);font-weight:600}
+  a.call{display:block;width:100%;margin-top:8px;text-align:center;text-decoration:none;color:inherit}
   [hidden]{display:none!important}
   @media (prefers-reduced-motion:reduce){.call{transition:none}}
 </style>
@@ -69,6 +71,7 @@
     <div><div class="logo">You're the Ref</div><div class="sub" id="sub">Today's calls</div></div>
     <div class="dots" id="dots" aria-label="Progress"></div>
   </header>
+  <p class="past" id="past" hidden></p>
   <main id="play">
     <div class="stage"><canvas id="cv" width="720" height="820" role="img" aria-label="Animated diagram of the play"></canvas><button class="ghost" id="again" hidden>Watch again</button></div>
     <p class="cap" id="cap" aria-live="polite"></p>
@@ -88,6 +91,7 @@
       <ul class="rows" id="rows"></ul>
       <button class="primary" id="copy">Copy my score</button>
       <button class="call" id="review" style="width:100%;margin-top:8px;text-align:center">Play these again</button>
+      <a class="call" href="../history/#youre-the-ref">Play a past day</a>
       <p class="muted" style="margin:12px 0 0">Every ruling is checked against the league's official rulebook. Plays are illustrations, not real games. Not affiliated with any league.</p>
     </div>
     <section class="lb" id="lb" aria-labelledby="lbh">
@@ -97,12 +101,12 @@
       <ol class="lbl" id="lblist"></ol><p class="muted" id="lbmsg" style="margin:8px 0 0"></p>
     </section>
   </main>
-  <p class="more"><a href="../">All games</a> · <a href="../call-the-play/">Call the Play</a></p>
+  <p class="more"><a href="../">All games</a> · <a href="../history/#youre-the-ref">Past days</a> · <a href="../call-the-play/">Call the Play</a></p>
 </div>
 <script src="../golf-holes.js"></script>
 <script src="../engine.js"></script>
 <script>
-function startGame(DAY,P){
+function startGame(DAY,P,past){ // past: an earlier day opened from the history page. It never touches the streak or the leaderboard.
   "use strict";
   var  $=function(i){return document.getElementById(i)};
   var cv=$("cv"), c=cv.getContext("2d"), RECT=[0,0,720,820];
@@ -137,15 +141,17 @@ function startGame(DAY,P){
     var n=res.filter(Boolean).length,ranks=["Fan in the cheap seats","Replay booth intern","Line judge","Line judge","Crew chief","Crew chief","Head of officiating"];
     $("play").hidden=true;$("done").hidden=false;$("sub").textContent="Day "+DAY+"  ·  Final";$("score").textContent=n;$("outof").textContent="/"+P.length;$("rank").textContent=ranks[n];$("grid").textContent=grid();
     $("rows").innerHTML=P.map(function(p,j){return "<li><span><b>"+p.league+"</b> · "+p.title+"</span><span>"+p.stamp+" "+(res[j]?"✓":"✗")+"</span></li>"}).join("");
-    var s=store("ytr_daily")||{};if(s.last!==DAY){s.streak=(s.last===DAY-1?(s.streak||0):0)+1;s.last=DAY;s.first=n}s.best=Math.max(s.best||0,n);store("ytr_daily",s);
-    lbInit(n,s);$("streak").textContent=s.streak?"Streak: "+s.streak+" day"+(s.streak>1?"s":"")+"  ·  Best: "+s.best+"/"+P.length:"";dots()}
+    var h=store("ytr_history")||{};if(h[DAY]===undefined){h[DAY]=n;store("ytr_history",h)}
+    var s=store("ytr_daily")||{};if(!past){if(s.last!==DAY){s.streak=(s.last===DAY-1?(s.streak||0):0)+1;s.last=DAY;s.first=n}s.best=Math.max(s.best||0,n);store("ytr_daily",s)}
+    lbInit(n,s);$("streak").textContent=s.streak&&!past?"Streak: "+s.streak+" day"+(s.streak>1?"s":"")+"  ·  Best: "+s.best+"/"+P.length:"";dots()}
   $("again").onclick=function(){run(true)};
   $("next").onclick=function(){if(i===P.length-1){finish();return}i++;load();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})};
   $("review").onclick=function(){i=0;res=[];secs=0;practice=true;$("done").hidden=true;$("play").hidden=false;load()};
   $("copy").onclick=function(){var t="You're the Ref · Day "+DAY+"\n"+P.map(function(p){return p.league}).join(" ")+"\n"+grid()+"  "+res.filter(Boolean).length+"/"+P.length,b=this;
     function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy my score"},1600)}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){b.textContent=t});else b.textContent=t};
-  var practice=false, board=null, tab="day";
+  var PRACTICE=past?"Past days are for fun, so scores aren't posted.":"Replays are practice. Only your first run counts.";
+  var practice=!!past, board=null, tab="day";
   function lbShow(){var rows=board?(tab==="day"?board.day:board.all)||[]:[],me=(store("ytr_name")||"").toLowerCase(),L=$("lblist");L.textContent="";
     rows.forEach(function(r,k){var li=document.createElement("li");if(r.name.toLowerCase()===me)li.className="me";
       [String(k+1),r.name,tab==="day"?r.score+"/"+r.total:r.score+" right",tab==="day"?Math.round(r.secs)+"s":r.days+" day"+(r.days>1?"s":"")].forEach(function(x,m){var s=document.createElement("span");if(m===3)s.className="t";s.textContent=x;li.appendChild(s)});L.appendChild(li)});
@@ -154,8 +160,8 @@ function startGame(DAY,P){
   function lbInit(n,s){
     if(!LB_URL){$("lbform").hidden=true;$("lbmsg").textContent="The leaderboard isn't switched on yet.";return}
     var posted=s.posted===DAY;$("lbform").hidden=posted||practice;$("lbname").value=store("ytr_name")||"";
-    $("lbmsg").textContent=practice&&!posted?"Replays are practice. Only your first run counts.":"Loading scores...";
-    lbCall().then(function(b){board=b;$("lbmsg").textContent=practice&&!posted?"Replays are practice. Only your first run counts.":"";lbShow()},function(){$("lbmsg").textContent="Couldn't load the leaderboard. Try again later."});
+    $("lbmsg").textContent=practice&&!posted?PRACTICE:"Loading scores...";
+    lbCall().then(function(b){board=b;$("lbmsg").textContent=practice&&!posted?PRACTICE:"";lbShow()},function(){$("lbmsg").textContent="Couldn't load the leaderboard. Try again later."});
     $("lbform").onsubmit=function(e){e.preventDefault();var name=$("lbname").value.replace(/[^A-Za-z0-9 _-]/g,"").trim().slice(0,16);
       if(name.length<2){$("lbmsg").textContent="Pick a name with at least 2 letters or numbers.";return}
       $("lbmsg").textContent="Posting...";lbCall({day:DAY,name:name,score:n,total:P.length,secs:Math.round(secs*10)/10}).then(function(b){
@@ -163,15 +169,18 @@ function startGame(DAY,P){
   $("lbday").onclick=function(){tab="day";this.setAttribute("aria-pressed","true");$("lball").setAttribute("aria-pressed","false");lbShow()};
   $("lball").onclick=function(){tab="all";this.setAttribute("aria-pressed","true");$("lbday").setAttribute("aria-pressed","false");lbShow()};
   window.__ytr={answer:answer,state:function(){return {i:i,res:res,answered:answered}},skip:function(){cancelAnimationFrame(raf);paint(P[i].dur,true);ask()}};
+  if(past){$("past").textContent="Past game: "+past+". It won't change your streak"+(LB_URL?" or the leaderboard":"")+". ";var back=document.createElement("a");back.href="./";back.textContent="Play today's";$("past").appendChild(back);$("past").hidden=false;$("lbday").textContent="That day"}
   load();
 }
 (function(){
   /* Day 2 was 19 Nov 2026 (US Eastern). A new slate goes live at midnight Eastern if slates/day-N.js exists; otherwise the latest one stays up. */
   function todayN(){try{var s=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");
     return 2+Math.round((Date.UTC(+s[0],+s[1]-1,+s[2])-Date.UTC(2026,10,19))/864e5)}catch(e){return 2}}
+  function live(){var t=todayN();return Math.max(1,Math.min(t,window.YTR_LATEST||t))}
+  function dateOf(n){return new Date(Date.UTC(2026,10,19)+(n-2)*864e5).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"})}
   function tryDay(n,left){if(n<1||left<0){document.getElementById("cap").textContent="Couldn't load today's calls. Refresh to try again.";return}
     var s=document.createElement("script");s.src="slates/day-"+n+".js?v="+n;
-    s.onload=function(){var P=(window.YTR_SLATES||{})[n];if(P&&P.length)startGame(n,P);else tryDay(n-1,left-1)};
+    s.onload=function(){var P=(window.YTR_SLATES||{})[n];if(P&&P.length)startGame(n,P,q>0&&n!==live()?dateOf(n):"");else tryDay(n-1,left-1)};
     s.onerror=function(){tryDay(n-1,left-1)};document.head.appendChild(s)}
   var qs=new URLSearchParams(location.search),q=+qs.get("day"),l=document.createElement("script");
   function go(){var latest=window.YTR_LATEST||todayN();tryDay(q>0?Math.min(q,latest):Math.max(1,Math.min(todayN(),latest)),30)}
