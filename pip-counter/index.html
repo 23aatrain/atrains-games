@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domino Pip Counter</title>
+<meta name="description" content="Snap your leftover dominoes and get the pip total. Free, no account, photos stay on your phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f1ea;--felt:#22262b;--ink:#1b1c1e;--mute:#5d5f63;--line:#d9d3c4;--ivory:#f7f2e4;--acc:#c9281f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17181a;--felt:#0d0e10;--ink:#f1efe8;--mute:#a4a29b;--line:#2c2e31}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+main{padding:20px 16px 48px;max-width:760px;margin:0 auto}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.05;margin:0 0 6px;font-weight:800}
+h2{font-size:20px;margin:28px 0 6px;font-weight:800}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:14px}
+.felt{background:var(--felt);color:#f1efe8;border-radius:18px;padding:16px;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;font-weight:800;min-height:48px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;background:var(--acc);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.ghost{background:transparent;color:inherit;border:2px solid #85888c}
+button:focus-visible,input:focus-visible+.btn,select:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.total{display:flex;align-items:baseline;gap:12px;margin:14px 0 4px}
+.total b{font-size:clamp(64px,20vw,112px);line-height:1;font-weight:800;color:var(--ivory);font-variant-numeric:tabular-nums}
+.total span{color:#b9b6ad}
+#status{min-height:24px;color:#d9d5cb;margin-top:10px}
+#view{display:none;margin-top:12px}
+#scroll{overflow:auto;max-height:70vh;border-radius:12px;background:#000}
+#cv{display:block;width:100%;cursor:crosshair}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:12px 0}
+.tile{background:var(--ivory);color:#1b1c1e;border-radius:12px;padding:4px 8px;display:grid;grid-template-columns:1fr 2px 1fr 40px;align-items:center;box-shadow:0 3px 0 #bdb5a0}
+.tile i{background:#1b1c1e;height:28px}
+.tile select{font:inherit;font-size:20px;font-weight:800;border:0;background:var(--ivory);color:inherit;text-align:center;text-align-last:center;min-height:44px;width:100%;appearance:none;-webkit-appearance:none}
+.tile button{background:transparent;color:#6b6555;min-height:44px;padding:0;font-size:22px}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px}
+.tabs button{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[hidden]{display:none!important}
+#give{margin-top:16px;padding-top:14px;border-top:1px solid #4a4e53}
+.small{min-height:44px;padding:0 14px}
+.pl{display:grid;grid-template-columns:1fr 96px 52px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #3a3e43}
+.pl.set{grid-template-columns:1fr 48px}
+.pl b{text-align:right;font-variant-numeric:tabular-nums}
+.pl span{overflow-wrap:anywhere}
+.felt input:not([type=file]),.felt .pick{font:inherit;font-size:18px;min-height:48px;width:100%;padding:0 12px;border-radius:10px;border:2px solid #85888c;background:#fff;color:#1b1c1e}
+.felt .pick{width:auto}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+thead th{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
+.edit{background:transparent;color:var(--ink);text-decoration:underline;padding:0 8px 0 0;min-height:44px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<nav class="tabs"><button type="button" id="tabC" aria-pressed="true">Count pips</button><button type="button" id="tabS" aria-pressed="false">Scorecard</button></nav>
+<div id="pageC">
+<h1>Domino pip counter</h1>
+<p class="mute">Lay your leftover tiles flat with a little space between them, then take a photo from straight above. Your photo never leaves your device.</p>
+<section class="felt">
+  <div class="row">
+    <input id="cam" type="file" accept="image/*"><label class="btn" for="cam">Take or choose photo</label>
+    <button id="add" class="ghost" type="button">Add tile by hand</button>
+    <button id="clear" class="ghost" type="button">Clear</button>
+  </div>
+  <div id="status" role="status"></div>
+  <div class="total"><b id="total">0</b><span id="sub">pips</span></div>
+  <div id="view">
+    <p style="font-size:14px;color:#d9d5cb">Each counted pip has a ring. Tap a missed pip to add it, or tap a ring to remove it.</p>
+    <div id="scroll"><canvas id="cv" aria-label="Your photo with counted pips ringed"></canvas></div>
+    <div class="row" style="margin-top:10px"><button id="zoom" class="ghost" type="button">Zoom in</button><button id="undo" class="ghost" type="button">Undo tap</button></div>
+  </div>
+  <div id="tiles" class="tiles"></div>
+  <button id="save" class="ghost" type="button">Save this count</button>
+  <div id="give" hidden><p id="giveT"></p><div id="giveB" class="row"></div></div>
+</section>
+<h2>Recent counts</h2>
+<p id="empty" class="mute">Saved counts show here, on this device only.</p>
+<ul id="hist"></ul>
+</div>
+<div id="pageS" hidden>
+<h1>Scorecard</h1>
+<p class="mute">Lowest total wins. Scores are saved on this device.</p>
+<section class="felt" id="setup">
+  <h2 style="margin-top:0">Who's playing?</h2>
+  <div id="names"></div>
+  <div class="row" style="margin:12px 0"><button type="button" id="addP" class="ghost">Add player</button></div>
+  <label class="row" style="margin-bottom:16px">First round <select id="start" class="pick"><option value="15">Double 15</option><option value="12" selected>Double 12</option><option value="9">Double 9</option><option value="6">Double 6</option></select></label>
+  <button type="button" id="go">Start game</button>
+</section>
+<div id="game" hidden>
+  <section class="felt">
+    <h2 id="rt" style="margin-top:0"></h2>
+    <p id="lead" role="status"></p>
+    <div class="pl" style="font-size:14px;color:#b9b6ad"><span>Player</span><span>This round</span><b>Total</b></div>
+    <div id="round"></div>
+    <div class="row" style="margin-top:14px"><button type="button" id="next">Next round</button></div>
+    <p id="msg" role="status" style="margin:10px 0 0"></p>
+  </section>
+  <h2>All rounds</h2>
+  <p class="mute">Tap a round to change its scores.</p>
+  <div class="wrap"><table id="tbl"></table></div>
+  <div class="row" style="margin-top:20px"><button type="button" id="newG" class="ghost">New game</button></div>
+</div>
+</div>
+</main>
+<script>
+/* Finds pips: small round blobs that contrast with an even, tile-coloured surround. */
+function findPips(data,W,H){
+  const N=W*H,ints=[0,1,2].map(()=>new Float64Array((W+1)*(H+1)));
+  for(let c=0;c<3;c++){const S=ints[c];for(let y=0;y<H;y++){let r=0;for(let x=0;x<W;x++){r+=data[(y*W+x)*4+c];S[(y+1)*(W+1)+x+1]=S[y*(W+1)+x+1]+r}}}
+  const cand=[],stack=new Int32Array(N),L=Math.max(W,H);
+  for(const rad of [.009,.016,.028,.05].map(f=>Math.round(L*f))){
+    const m=new Uint8Array(N);
+    for(let y=0;y<H;y++){const y0=Math.max(0,y-rad),y1=Math.min(H,y+rad+1);
+      for(let x=0;x<W;x++){const x0=Math.max(0,x-rad),x1=Math.min(W,x+rad+1),A=(x1-x0)*(y1-y0),p=(y*W+x)*4;
+        for(let c=0;c<3;c++){const S=ints[c],mu=(S[y1*(W+1)+x1]-S[y0*(W+1)+x1]-S[y1*(W+1)+x0]+S[y0*(W+1)+x0])/A;
+          if(data[p+c]<mu*.9-4){m[y*W+x]=1;break}}}}
+    for(let s=0;s<N;s++){if(m[s]!==1)continue;
+      let sp=0,n=0,sx=0,sy=0,sxx=0,syy=0,sxy=0,edge=false;const col=[0,0,0];stack[sp++]=s;m[s]=2;
+      while(sp){const q=stack[--sp],x=q%W,y=(q-x)/W;n++;sx+=x;sy+=y;sxx+=x*x;syy+=y*y;sxy+=x*y;
+        for(let c=0;c<3;c++)col[c]+=data[q*4+c];
+        if(!x||!y||x===W-1||y===H-1)edge=true;
+        if(x&&m[q-1]===1){m[q-1]=2;stack[sp++]=q-1}if(x<W-1&&m[q+1]===1){m[q+1]=2;stack[sp++]=q+1}
+        if(y&&m[q-W]===1){m[q-W]=2;stack[sp++]=q-W}if(y<H-1&&m[q+W]===1){m[q+W]=2;stack[sp++]=q+W}}
+      if(edge||n<14)continue;
+      const cx=sx/n,cy=sy/n,a=sxx/n-cx*cx+1/12,b=syy/n-cy*cy+1/12,d=sxy/n-cx*cy,t=Math.sqrt((a-b)**2/4+d*d),l1=(a+b)/2+t,l2=(a+b)/2-t;
+      if(l2<=0)continue;
+      const maj=2*Math.sqrt(l1),min=2*Math.sqrt(l2),fill=n/(Math.PI*maj*min),r=Math.sqrt(n/Math.PI);
+      if(r>L*.03||maj/min>1.9||fill<.86)continue;
+      const ring=[[],[],[]];
+      for(let k=0;k<32;k++)for(const e of [1.3,1.5]){const an=k*Math.PI/16,x=Math.round(cx+Math.cos(an)*(r*e+1.5)),y=Math.round(cy+Math.sin(an)*(r*e+1.5));
+        if(x<0||y<0||x>=W||y>=H)continue;for(let c=0;c<3;c++)ring[c].push(data[(y*W+x)*4+c])}
+      if(ring[0].length<50)continue;
+      const med=ring.map(v=>[...v].sort((p,q)=>p-q)[v.length*.6|0]);
+      let ok=0;for(let k=0;k<ring[0].length;k++)if([0,1,2].every(c=>Math.abs(ring[c][k]-med[c])<30))ok++;
+      const con=Math.max(...[0,1,2].map(c=>med[c]-col[c]/n));
+      if(ok/ring[0].length<.6||con<26||Math.max(...med)<70)continue;
+      cand.push({x:cx,y:cy,r,med,q:fill*ok/ring[0].length*min/maj});
+    }
+  }
+  cand.sort((p,q)=>q.q-p.q);
+  let out=[];for(const c of cand)if(!out.some(o=>Math.hypot(o.x-c.x,o.y-c.y)<Math.max(o.r,c.r)))out.push(c);
+  if(out.length<2)return out;
+  /* Keep the largest group that agrees on both size and surround colour. */
+  const same=(a,b)=>{const s=a.med[0]+a.med[1]+a.med[2],t=b.med[0]+b.med[1]+b.med[2];
+    return Math.abs(Math.log(a.r/b.r))<.42&&[0,1,2].every(c=>Math.abs(a.med[c]/s-b.med[c]/t)<.045)&&s/t<1.75&&t/s<1.75};
+  let best=[];for(const a of out){const g=out.filter(b=>same(a,b));if(g.length>best.length)best=g}
+  return best;
+}
+{
+const $=id=>document.getElementById(id),MAX=15,cv=$("cv"),cx=cv.getContext("2d",{willReadFrequently:true});
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let pips=[],tiles=[],hist=store.get("pip-hist"),base=null,undo=[],zoomed=false;
+const status=t=>$("status").textContent=t;
+const total=()=>pips.length+tiles.reduce((s,t)=>s+t.a+t.b,0);
+const rad=()=>{const r=pips.map(p=>p.r).sort((a,b)=>a-b);return r[r.length>>1]||cv.width*.01};
+function draw(){
+  if(base){cx.drawImage(base,0,0);const w=Math.max(2,cv.width/450);
+    for(const p of pips)for(const [c,l] of [["#000",w*2.2],["#00e5ff",w]]){cx.beginPath();cx.arc(p.x,p.y,p.r*1.35+w,0,7);cx.strokeStyle=c;cx.lineWidth=l;cx.stroke()}}
+  $("total").textContent=total();
+  drawGive();
+  $("sub").textContent=pips.length&&tiles.length?`pips (${pips.length} in photo, ${total()-pips.length} by hand)`:"pips";
+}
+const opts=n=>Array.from({length:MAX+1},(_,i)=>`<option${i===n?" selected":""}>${i}</option>`).join("");
+function drawTiles(){$("tiles").innerHTML=tiles.map((t,i)=>`<div class="tile"><select data-i="${i}" data-h="a" aria-label="Tile ${i+1} first half">${opts(t.a)}</select><i></i><select data-i="${i}" data-h="b" aria-label="Tile ${i+1} second half">${opts(t.b)}</select><button type="button" data-del="${i}" aria-label="Remove tile ${i+1}">×</button></div>`).join("");draw()}
+$("tiles").onchange=e=>{const d=e.target.dataset;tiles[d.i][d.h]=+e.target.value;draw()};
+$("tiles").onclick=e=>{const d=e.target.dataset.del;if(d!=null){tiles.splice(+d,1);drawTiles()}};
+$("add").onclick=()=>{tiles.push({a:0,b:0});drawTiles();status("Tap each half of the tile to set its number.")};
+$("clear").onclick=()=>{pips=[];tiles=[];undo=[];base=null;$("view").style.display="none";status("");drawTiles()};
+const setZoom=z=>{zoomed=z;cv.style.width=z?"250%":"100%";$("zoom").textContent=z?"Zoom out":"Zoom in"};
+$("zoom").onclick=()=>setZoom(!zoomed);
+$("undo").onclick=()=>{if(undo.length){pips=undo.pop();draw()}};
+cv.onclick=e=>{if(!base)return;const b=cv.getBoundingClientRect(),s=cv.width/b.width,x=(e.clientX-b.left)*s,y=(e.clientY-b.top)*s;
+  undo.push([...pips]);let k=-1,bd=Infinity;pips.forEach((p,i)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;k=i}});
+  if(k>=0&&bd<pips[k].r*1.35)pips.splice(k,1);else pips.push({x,y,r:rad()});draw()};
+$("cam").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;status("Counting pips…");
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onerror=()=>{URL.revokeObjectURL(u);status("That photo couldn't be opened. Try another one.")};
+  img.onload=()=>setTimeout(()=>{
+    const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));base=document.createElement("canvas");
+    base.width=cv.width=Math.round(img.naturalWidth*s);base.height=cv.height=Math.round(img.naturalHeight*s);
+    base.getContext("2d").drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cx.drawImage(base,0,0);
+    pips=findPips(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);undo=[];
+    $("view").style.display="block";setZoom(false);draw();
+    status(pips.length?"Check the rings before you trust the total.":"No pips found. Try a closer, brighter photo, or tap each pip.");
+  },30);img.src=u};
+function drawHist(){$("hist").replaceChildren(...hist.slice(0,15).map(h=>{const l=document.createElement("li"),a=document.createElement("span"),b=document.createElement("b");a.textContent=h.when;b.textContent=h.total+" pips";l.append(a,b);return l}));$("empty").style.display=hist.length?"none":"block"}
+$("save").onclick=()=>{if(!base&&!tiles.length)return status("Nothing to save yet.");hist.unshift({when:new Date().toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),total:total()});hist=hist.slice(0,30);store.set("pip-hist",hist);drawHist();status("Saved.")};
+
+/* Scorecard */
+let names=["",""],G=store.get("pip-game");if(!G||!G.players)G=null;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const keep=()=>store.set("pip-game",G);
+const sum=i=>G.scores.reduce((s,r)=>s+(r[i]??0),0);
+const full=r=>G.scores[r].every(v=>v!=null);
+const dbl=r=>G.start-r?"Double "+(G.start-r):"Double blank";
+function tab(s){$("pageC").hidden=s;$("pageS").hidden=!s;$("tabC").setAttribute("aria-pressed",!s);$("tabS").setAttribute("aria-pressed",s);scrollTo(0,0)}
+$("tabC").onclick=()=>{draw();tab(false)};$("tabS").onclick=()=>{drawGame();tab(true)};
+function drawNames(){$("names").replaceChildren(...names.map((n,i)=>{const d=el("div",null,"pl set"),a=el("input"),x=el("button","×","ghost small");
+  a.value=n;a.maxLength=20;a.placeholder="Player "+(i+1);a.setAttribute("aria-label","Name of player "+(i+1));a.oninput=()=>names[i]=a.value;
+  x.type="button";x.setAttribute("aria-label","Remove player "+(i+1));x.disabled=names.length<3;x.onclick=()=>{names.splice(i,1);drawNames()};d.append(a,x);return d}));$("addP").hidden=names.length>=10}
+$("addP").onclick=()=>{names.push("");drawNames();$("names").lastChild.firstChild.focus()};
+$("go").onclick=()=>{const p=names.map((n,i)=>n.trim()||"Player "+(i+1)),st=+$("start").value;
+  G={players:p,start:st,cur:0,scores:Array.from({length:st+1},()=>p.map(()=>null))};keep();drawGame()};
+function drawGive(){const t=total();$("give").hidden=!G||(!base&&!tiles.length);if($("give").hidden)return;
+  $("giveT").textContent=`Give ${t} to a player for ${dbl(G.cur)}:`;
+  $("giveB").replaceChildren(...G.players.map((p,i)=>{const o=G.scores[G.cur][i],b=el("button",p+(o!=null?` (has ${o})`:""),"ghost small");b.type="button";
+    b.onclick=()=>{G.scores[G.cur][i]=t;keep();$("clear").onclick();status(`${p} gets ${t} for ${dbl(G.cur)}.`+(full(G.cur)?" Everyone's score is in.":""))};return b}))}
+function drawTotals(){
+  const T=G.players.map((_,i)=>sum(i)),low=Math.min(...T),w=G.players.filter((_,i)=>T[i]===low).join(" and "),any=G.scores.some(r=>r.some(v=>v!=null)),done=G.scores.every((_,r)=>full(r));
+  [...$("round").children].forEach((d,i)=>d.lastChild.textContent=T[i]);
+  const tie=T.filter(v=>v===low).length>1;
+  $("lead").textContent=done?`Game over. ${w} ${tie?"tie":"wins"} with ${low}.`:any?`${w} ${tie?"are tied for the lead":"leads"} with ${low}.`:"Enter each player's leftover pips. Whoever went out gets 0.";
+  $("next").hidden=G.cur===G.start;
+  const h=el("thead"),b=el("tbody"),f=el("tfoot"),row=(p,c,first,vals,tag)=>{const r=el("tr"),t=el("th");t.append(first);r.append(t,...vals.map(v=>el(tag,v)));p.append(r)};
+  row(h,0,"Round",G.players,"th");
+  G.scores.forEach((s,r)=>{if(r>G.cur&&s.every(v=>v==null))return;const e=el("button",dbl(r),"edit");e.type="button";e.onclick=()=>{G.cur=r;keep();drawGame();$("rt").scrollIntoView({block:"center"})};row(b,0,e,s.map(v=>v??"–"),"td")});
+  row(f,0,"Total",T,"td");$("tbl").replaceChildren(h,b,f);
+}
+function drawGame(){
+  $("setup").hidden=!!G;$("game").hidden=!G;if(!G)return drawNames();
+  $("rt").textContent=`Round ${G.cur+1} of ${G.start+1}: ${dbl(G.cur)}`;$("msg").textContent="";
+  $("round").replaceChildren(...G.players.map((p,i)=>{const d=el("div",null,"pl"),a=el("input");a.inputMode="numeric";a.maxLength=4;a.value=G.scores[G.cur][i]??"";a.setAttribute("aria-label",p+" score this round");
+    a.oninput=()=>{a.value=a.value.replace(/\D/g,"");G.scores[G.cur][i]=a.value===""?null:+a.value;keep();$("msg").textContent="";drawTotals()};d.append(el("span",p),a,el("b"));return d}));
+  drawTotals();
+}
+$("next").onclick=()=>{if(!full(G.cur)){$("msg").textContent="Still need a score for "+G.players.filter((_,i)=>G.scores[G.cur][i]==null).join(", ")+".";return}G.cur++;keep();drawGame()};
+let arm=0;$("newG").onclick=()=>{if(Date.now()-arm>4000){arm=Date.now();$("newG").textContent="Tap again to erase this game";setTimeout(()=>$("newG").textContent="New game",4000);return}
+  arm=0;$("newG").textContent="New game";names=[...G.players];G=null;keep();drawGame();scrollTo(0,0)};
+drawHist();draw();drawGame();
+}
+</script>
+</body>
+</html>
