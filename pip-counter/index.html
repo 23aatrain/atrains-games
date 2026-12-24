@@ -74,8 +74,8 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
 </head>
 <body>
 <main>
-<nav class="tabs"><button type="button" id="tabC" aria-pressed="true">Count pips</button><button type="button" id="tabT" aria-pressed="false">Best train</button><button type="button" id="tabS" aria-pressed="false">Scorecard</button></nav>
-<div id="pageC">
+<nav class="tabs"><button type="button" id="tabT" aria-pressed="true">Best train</button><button type="button" id="tabC" aria-pressed="false">Count pips</button><button type="button" id="tabS" aria-pressed="false">Scorecard</button></nav>
+<div id="pageC" hidden>
 <h1>Domino pip counter</h1>
 <p class="mute">Lay your leftover tiles flat with a little space between them, then take a photo from straight above. Your photo never leaves your device.</p>
 <section class="felt">
@@ -99,7 +99,7 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
 <p id="empty" class="mute">Saved counts show here, on this device only.</p>
 <ul id="hist"></ul>
 </div>
-<div id="pageT" hidden>
+<div id="pageT">
 <h1>Best train</h1>
 <p class="mute">Enter your starting hand to get the best train you can lay from it.</p>
 <section class="felt">
@@ -345,7 +345,7 @@ function drawGame(){
 $("next").onclick=()=>{if(!full(G.cur)){$("msg").textContent="Still need a score for "+G.players.filter((_,i)=>G.scores[G.cur][i]==null).join(", ")+".";return}G.cur++;keep();drawGame()};
 let arm=0;$("newG").onclick=()=>{if(Date.now()-arm>4000){arm=Date.now();$("newG").textContent="Tap again to erase this game";setTimeout(()=>$("newG").textContent="New game",4000);return}
   arm=0;$("newG").textContent="New game";names=[...G.players];G=null;keep();drawGame();scrollTo(0,0)};
-drawHist();draw();drawGame();
+drawHist();draw();drawGame();$("tabT").onclick();
 }
 </script>
 </body>
