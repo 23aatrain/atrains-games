@@ -31,6 +31,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 #cv{display:block;width:100%;cursor:crosshair}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:12px 0}
 .tile{background:var(--ivory);color:#1b1c1e;border-radius:12px;padding:4px 8px;display:grid;grid-template-columns:1fr 2px 1fr 40px;align-items:center;box-shadow:0 3px 0 #bdb5a0}
+.tile.bad{outline:4px solid #ff5a4f;background:#ffd9d4}.tile.bad select{background:#ffd9d4}
 .tile i{background:#1b1c1e;height:28px}
 .tile select{font:inherit;font-size:20px;font-weight:800;border:0;background:var(--ivory);color:inherit;text-align:center;text-align-last:center;min-height:44px;width:100%;appearance:none;-webkit-appearance:none}
 .tile button{background:transparent;color:#6b6555;min-height:44px;padding:0;font-size:22px}
@@ -288,16 +289,20 @@ $("from").onchange=()=>drawHand();
 const tmsg=t=>$("tmsg").textContent=t;
 function drawPad(){const top=Math.max(12,+$("from").value,G?G.start:0);$("pad").replaceChildren(...Array.from({length:top+1},(_,i)=>{const b=el("button",i);b.type="button";if(i===0)b.setAttribute("aria-label","Blank");b.setAttribute("aria-pressed",half===i);
   b.onclick=()=>{if(half==null){half=i;tmsg(`First half: ${num(i)}. Now tap the other half.`);return drawPad()}
-    if(hand.length>=LIMIT)tmsg(`That's the ${LIMIT}-tile limit.`);else{hand.push({a:half,b:i});tmsg(`Added ${num(half)}-${num(i)}.`)}half=null;drawHand()};return b}))}
+    if(hand.length>=LIMIT)tmsg(`That's the ${LIMIT}-tile limit.`);else if(half===i&&i===+$("from").value)tmsg(`${num(i)}-${num(i)} is the center tile, so it can't be in your hand.`);
+    else if(hand.some(t=>key(t)===key({a:half,b:i})))tmsg(`You already have ${num(half)}-${num(i)}. A set only has one.`);
+    else{hand.push({a:half,b:i});tmsg(`Added ${num(half)}-${num(i)}.`)}half=null;drawHand()};return b}))}
 function chips(id,L){$(id).replaceChildren(...L.map(t=>{const l=el("li",null,t.a===t.b?"dbl":"");l.append(el("span",t.a),el("i"),el("span",t.b));return l}))}
+const key=t=>Math.min(t.a,t.b)+"-"+Math.max(t.a,t.b);
+/* Every domino is unique, so repeats (and the center double) are marked and never used. */
 function drawHand(){drawPad();
-  $("hand").innerHTML=hand.map((t,i)=>`<div class="tile"><select data-i="${i}" data-h="a" aria-label="Hand tile ${i+1} first half">${opts(t.a)}</select><i></i><select data-i="${i}" data-h="b" aria-label="Hand tile ${i+1} second half">${opts(t.b)}</select><button type="button" data-del="${i}" aria-label="Remove hand tile ${i+1}">×</button></div>`).join("");
+  const from=+$("from").value,seen=new Set([from+"-"+from]),bad=hand.map(t=>{const k=key(t),d=seen.has(k);seen.add(k);return d}),use=hand.filter((_,i)=>!bad[i]),nbad=hand.length-use.length;
+  $("hand").innerHTML=hand.map((t,i)=>`<div class="tile${bad[i]?" bad":""}"><select data-i="${i}" data-h="a" aria-label="Hand tile ${i+1} first half">${opts(t.a)}</select><i></i><select data-i="${i}" data-h="b" aria-label="Hand tile ${i+1} second half">${opts(t.b)}</select><button type="button" data-del="${i}" aria-label="Remove hand tile ${i+1}">×</button></div>`).join("");
   $("plan").hidden=!hand.length;if(!hand.length)return;
-  const keys=hand.map(t=>Math.min(t.a,t.b)+"-"+Math.max(t.a,t.b)),dup=keys.find((k,i)=>keys.indexOf(k)!==i);
-  const from=+$("from").value,{train,spare}=bestTrain(hand,from,bySum),pts=L=>L.reduce((s,t)=>s+t.a+t.b,0),last=train[train.length-1];
+  const {train,spare}=bestTrain(use,from,bySum),pts=L=>L.reduce((s,t)=>s+t.a+t.b,0),last=train[train.length-1];
   $("mLen").setAttribute("aria-pressed",!bySum);$("mSum").setAttribute("aria-pressed",bySum);
-  $("pt").textContent=train.length?`Your train: ${train.length} of ${hand.length} tiles, ${pts(train)} pips`:`No tile matches ${num(from)}`;
-  $("pn").textContent=(dup?`Check your tiles: ${dup} is in there twice, and a set only has one. `:"")+(!train.length?"You'd have to draw before you can start your train.":last.a===last.b?"This ends on a double, which most rules make you cover with another tile.":"Lay these in order from the center.");
+  $("pt").textContent=train.length?`Your train: ${train.length} of ${use.length} tiles, ${pts(train)} pips`:`No tile matches ${num(from)}`;
+  $("pn").textContent=(nbad?`${nbad} tile${nbad>1?"s":""} marked in red ${nbad>1?"are repeats":"is a repeat"} of another tile or the center double, so ${nbad>1?"they're":"it's"} not used. Fix or remove ${nbad>1?"them":"it"} above. `:"")+(!train.length?"You'd have to draw before you can start your train.":last.a===last.b?"This ends on a double, which most rules make you cover with another tile.":"Lay these in order from the center.");
   chips("ptrain",train);
   $("st").textContent=spare.length?`Left over: ${spare.length} tile${spare.length>1?"s":""}, ${pts(spare)} pips`:"Nothing left over";
   $("sn").textContent=spare.length?(train.length?"Play these on the Mexican Train or open trains when you can, heaviest first, and save your own train.":""):"Every tile fits in your train.";
