@@ -33,6 +33,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .tile{background:var(--ivory);color:#1b1c1e;border-radius:12px;padding:4px 8px;display:grid;grid-template-columns:1fr 2px 1fr 40px;align-items:center;box-shadow:0 3px 0 #bdb5a0}
 .tile.look{outline:4px solid #ffb800}.tile small{grid-column:1/-1;font-size:13px;line-height:1.3;color:#6b4a00;text-align:center;padding:0 2px 4px}
 .tile canvas{grid-column:1/-1;width:100%;border-radius:8px;margin-top:4px}
+.fld{display:block;font-size:14px;color:#d9d5cb;margin:0 0 12px}.fld input,.felt .fld .pick{display:block;margin-top:4px;width:100%}.use{margin:0 0 12px}
 #sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:10px 0}#sw span{display:flex;align-items:center;gap:8px;font-weight:800}#sw i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line)}
 .tile.bad{outline:4px solid #ff5a4f;background:#ffd9d4}.tile.bad select{background:#ffd9d4}
 .tile i{background:#1b1c1e;height:28px}
@@ -83,6 +84,7 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
 <h1>Domino pip counter</h1>
 <p class="mute">Lay your leftover tiles flat with a little space between them, then take a photo from straight above. Your photo never leaves your device.</p>
 <section class="felt">
+  <label class="fld use" hidden>Tiles and surface<select class="pick"></select></label>
   <div class="row">
     <input id="cam" type="file" accept="image/*"><label class="btn" for="cam">Take or choose photo</label>
     <button id="add" class="ghost" type="button">Add tile by hand</button>
@@ -105,8 +107,11 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
 </div>
 <div id="pageK" hidden>
 <h1>Calibrate</h1>
-<p class="mute">Teach the counter your own tiles and colors. Lay out tiles that show every number (the doubles work best) on a dark or colored surface with gaps between them, in the light you play in. The photo never leaves your device.</p>
+<p class="mute">Teach the counter your tiles and your table. Save one setup for each tile set and surface you play on. Lay out tiles that show every number (the doubles work best) with gaps between them, in the light you play in. The photo never leaves your device.</p>
 <section class="felt">
+  <label class="fld">Setup<select id="kset" class="pick"></select></label>
+  <label class="fld">Tile set<input id="kn" maxlength="24" placeholder="Like: Double 12s"></label>
+  <label class="fld">Surface<input id="ks" maxlength="24" placeholder="Like: Kitchen table"></label>
   <div class="row"><input id="kcam" type="file" accept="image/*"><label class="btn" for="kcam">Take or choose photo</label></div>
   <p id="kmsg" role="status" style="margin:12px 0 0"></p>
   <div id="ktiles" class="tiles"></div>
@@ -115,15 +120,16 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
 <h2>Your colors</h2>
 <p id="kinfo" class="mute"></p>
 <div id="sw"></div>
-<button id="kreset" class="ghost" type="button" hidden>Reset calibration</button>
+<button id="kreset" class="ghost" type="button" hidden>Delete this setup</button>
 </div>
 <div id="pageT">
 <h1>Best train</h1>
 <p class="mute">Enter your starting hand to get the best train you can lay from it.</p>
 <section class="felt">
   <label class="row" style="margin-bottom:14px">Train starts from <select id="from" class="pick"></select></label>
+  <label class="fld use" hidden>Tiles and surface<select class="pick"></select></label>
   <div class="row"><input id="tcam" type="file" accept="image/*"><label class="btn" for="tcam">Read tiles from photo</label><button id="tclear" class="ghost" type="button">Clear</button></div>
-  <p style="font-size:14px;color:#d9d5cb;margin:12px 0 0">For photos, use a dark or colored surface and leave a gap between tiles. Or tap a tile's two numbers:</p>
+  <p style="font-size:14px;color:#d9d5cb;margin:12px 0 0">For photos, leave a gap between tiles. Or tap a tile's two numbers:</p>
   <div id="pad" class="pad"></div>
   <p id="tmsg" role="status" style="margin:0"></p>
   <div id="hand" class="tiles"></div>
@@ -181,12 +187,16 @@ function bestTrain(hand,start,bySum){
   return{train:out,spare:hand.filter((_,i)=>!used.has(i))};
 }
 /* Reads whole tiles: tile-coloured 2:1 rectangles, with the pips counted in each half. */
-function readTiles(data,W,H,sens,found){
-  const pips=found||findPips(data,W,H,sens);if(pips.length<3)return{tiles:[],lost:pips.length};
+/* How strictly a pixel must match the tile color: [least brightness, most brightness, color tolerance]. Calibration picks one per surface. */
+const MASK=[[.55,9,.035],[.8,9,.02],[.88,1.1,.012],[.45,9,.055],[.8,1.04,.03]];
+/* Dark tiles with light pips are read as a negative. */
+function negative(d){const o=new Uint8ClampedArray(d.length);for(let i=0;i<d.length;i+=4){o[i]=255-d[i];o[i+1]=255-d[i+1];o[i+2]=255-d[i+2];o[i+3]=255}return o}
+function readTiles(data,W,H,set,found){
+  const pips=found||findPips(data,W,H,set.s),[lo,hi,tol]=MASK[set.m||0];if(pips.length<3)return{tiles:[],lost:pips.length};
   const mid=a=>[...a].sort((p,q)=>p-q)[a.length>>1],N=W*H;
   const sums=pips.map(p=>p.med[0]+p.med[1]+p.med[2]),ref=mid(sums),ch=[0,1].map(c=>mid(pips.map((p,i)=>p.med[c]/sums[i]))),R=mid(pips.map(p=>p.r));
   let m=new Uint8Array(N);
-  for(let i=0,p=0;i<N;i++,p+=4){const s=data[p]+data[p+1]+data[p+2];if(s>ref*.55&&Math.abs(data[p]/s-ch[0])<.035&&Math.abs(data[p+1]/s-ch[1])<.035)m[i]=1}
+  for(let i=0,p=0;i<N;i++,p+=4){const s=data[p]+data[p+1]+data[p+2];if(s>ref*lo&&s<ref*hi&&Math.abs(data[p]/s-ch[0])<tol&&Math.abs(data[p+1]/s-ch[1])<tol)m[i]=1}
   for(const p of pips){const q=p.r*1.3+1;for(let y=Math.max(0,p.y-q|0);y<=Math.min(H-1,p.y+q);y++)for(let x=Math.max(0,p.x-q|0);x<=Math.min(W-1,p.x+q);x++)if((x-p.x)**2+(y-p.y)**2<=q*q)m[y*W+x]=1}
   const k=Math.max(2,Math.round(R*.45));
   /* Close thin gaps such as the divider line: grow, then shrink. */
@@ -205,6 +215,12 @@ function readTiles(data,W,H,sens,found){
   let lost=0;for(const p of pips){const c=C[lab[Math.round(p.y)*W+Math.round(p.x)]-1];if(!c||!c.ok){lost++;continue}const t=((p.x-c.cx)*c.ux+(p.y-c.cy)*c.uy)/c.L;if(Math.abs(t)>.035){c.h[t<0?0:1]++;c.p[t<0?0:1].push(p)}}
   const tint=L=>L.length?[0,1,2].map(c=>mid(L.map(p=>p.f[c]))):null;
   return{lost,tiles:C.filter(c=>c.ok).sort((p,q)=>p.cy-q.cy).map(c=>({a:Math.min(15,c.h[0]),b:Math.min(15,c.h[1]),ca:tint(c.p[0]),cb:tint(c.p[1]),g:{x:c.cx,y:c.cy,L:c.L,w:c.l2,an:c.an}}))};
+}
+/* Uses the chosen setup; if pips are left over that sit on no tile, tries the other surface settings and keeps the one that explains the most pips. */
+function readBest(data,W,H,set,found){
+  const pips=found||findPips(data,W,H,set.s);let best=readTiles(data,W,H,set,pips);
+  for(let m=0;m<MASK.length&&best.lost>pips.length*.05;m++){if(m===(set.m||0))continue;const o=readTiles(data,W,H,{s:set.s,m},pips);if(o.lost<best.lost)best=o}
+  return best;
 }
 /* Finds pips: small round blobs that contrast with an even, tile-coloured surround. */
 /* Sensitivity levels calibration can choose from: [share of local average, offset, least contrast]. */
@@ -286,8 +302,8 @@ $("cam").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;s
     const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));base=document.createElement("canvas");
     base.width=cv.width=Math.round(img.naturalWidth*s);base.height=cv.height=Math.round(img.naturalHeight*s);
     base.getContext("2d").drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cx.drawImage(base,0,0);
-    const px=cx.getImageData(0,0,cv.width,cv.height).data;pips=findPips(px,cv.width,cv.height,cal.s);undo=[];flags=[];
-    if(Object.keys(cal.c).length&&pips.length)for(const t of readTiles(px,cv.width,cv.height,cal.s,pips).tiles)for(const [h,n,f] of [[0,t.a,t.ca],[1,t.b,t.cb]]){const j=judge(n,f);if(j.why)flags.push({g:t.g,h,why:j.why})}
+    let px=cx.getImageData(0,0,cv.width,cv.height).data;if(cal.inv)px=negative(px);pips=findPips(px,cv.width,cv.height,cal.s);undo=[];flags=[];
+    if(Object.keys(cal.c).length&&pips.length)for(const t of readBest(px,cv.width,cv.height,cal,pips).tiles)for(const [h,n,f] of [[0,t.a,t.ca],[1,t.b,t.cb]]){const j=judge(n,f);if(j.why)flags.push({g:t.g,h,why:j.why})}
     $("view").style.display="block";setZoom(false);draw();
     status(flags.length?`Check the ${flags.length===1?"half":flags.length+" halves"} outlined in yellow: ${flags.map(f=>f.why).join("; ")}. Tap to add or remove pips.`:pips.length?"Check the rings before you trust the total.":"No pips found. Try a closer, brighter photo, or tap each pip.");
   },30);img.src=u};
@@ -295,10 +311,25 @@ function drawHist(){$("hist").replaceChildren(...hist.slice(0,15).map(h=>{const 
 $("save").onclick=()=>{if(!base&&!tiles.length)return status("Nothing to save yet.");hist.unshift({when:new Date().toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),total:total()});hist=hist.slice(0,30);store.set("pip-hist",hist);drawHist();status("Saved.")};
 
 /* Calibration: each number's pip color (relative to its tile, so lighting matters less) and the best sensitivity. */
-let cal=store.get("pip-cal");if(!cal||!cal.c)cal={s:0,c:{}};
+const PLAIN={s:0,m:0,c:{}};
+let sets=store.get("pip-sets").filter(x=>x&&x.c),cal=PLAIN;
+{const old=store.get("pip-cal");if(!sets.length&&old.c&&Object.keys(old.c).length)sets=[{m:0,...old,tiles:"My tiles",on:"My table"}];let at=0;try{at=localStorage.getItem("pip-set")??0}catch(e){}cal=+at<0?PLAIN:sets[at]||sets[0]||PLAIN}
+const label=x=>x.tiles+" on "+x.on;
+function keepSets(){store.set("pip-sets",sets);try{localStorage.setItem("pip-set",sets.indexOf(cal));localStorage.removeItem("pip-cal")}catch(e){}}
+function drawSets(){
+  const fill=(q,none)=>{q.replaceChildren(...sets.map((x,i)=>new Option(label(x),i)),new Option(none,-1));q.value=sets.indexOf(cal)};
+  for(const l of document.querySelectorAll(".use")){l.hidden=!sets.length;fill(l.querySelector("select"),"Something else (not calibrated)")}
+  fill($("kset"),"New setup");$("kn").value=cal===PLAIN?"":cal.tiles;$("ks").value=cal===PLAIN?"":cal.on;
+}
+const pick=v=>{cal=sets[v]||PLAIN;keepSets();drawSets();drawCal()};
+for(const q of document.querySelectorAll(".use select"))q.onchange=()=>pick(+q.value);
+$("kset").onchange=()=>{kt=[];kd=null;drawK();kmsg("");pick(+$("kset").value)};
 const gap=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 function judge(n,f){
   if(!n||!f)return{n};
+  /* Sets where every number is the same color can't be checked by color. */
+  const all=Object.values(cal.c);if(!all.some(a=>all.some(b=>gap(a,b)>.25)))return{n};
+  if(cal.c[n]&&gap(cal.c[n],f)<.1)return{n};
   const L=Object.entries(cal.c).map(([k,c])=>[+k,gap(c,f)]).sort((p,q)=>p[1]-q[1]);if(!L.length||L[0][1]>.14)return{n};
   const near=L.filter(x=>x[1]<L[0][1]+.06).map(x=>x[0]);if(near.includes(n))return{n};
   if(near.length===1&&Math.abs(near[0]-n)<=2)return{n:near[0],why:`counted ${n}, color says ${near[0]}`};
@@ -306,12 +337,14 @@ function judge(n,f){
 }
 function checked(t){const a=judge(t.a,t.ca),b=judge(t.b,t.cb);return{a:a.n,b:b.n,look:[a.why,b.why].filter(Boolean).join("; ")}}
 let kt=[],kd=null;
+/* Every sensitivity and surface setting on the calibration photo. */
+function* tries(inv){const d=inv?kd.neg:kd.data;for(let i=0;i<SENS.length;i++){const f=kd.pips[inv+"-"+i]??=findPips(d,kd.W,kd.H,i);for(let m=0;m<MASK.length;m++)yield{s:i,m,tiles:readTiles(d,kd.W,kd.H,{s:i,m},f).tiles}}}
 const kmsg=t=>$("kmsg").textContent=t;
 function drawCal(){
   const ks=Object.keys(cal.c).map(Number).sort((a,b)=>a-b),miss=Array.from({length:12},(_,i)=>i+1).filter(n=>!cal.c[n]);
-  $("kinfo").textContent=ks.length?(miss.length?`Still no color for ${miss.join(", ")}. Add another photo to fill them in.`:"Every number from 1 to 12 has a color."):"Not calibrated yet. Counting works without it, using dots alone.";
-  $("sw").replaceChildren(...ks.map(k=>{const s=document.createElement("span"),i=document.createElement("i");i.style.background=`rgb(${cal.c[k].map(v=>Math.round(Math.min(1,v)*245)).join()})`;s.append(i,k);return s}));
-  $("kreset").hidden=!ks.length;
+  $("kinfo").textContent=ks.length?(miss.length?`Still no color for ${miss.join(", ")}. Add another photo to fill them in.`:"Every number from 1 to 12 has a color."):sets.length?"Take a photo to add this setup. Use the same tile set name to carry its colors over to a new surface.":"Not calibrated yet. Counting works without it, using dots alone.";
+  $("sw").replaceChildren(...ks.map(k=>{const s=document.createElement("span"),i=document.createElement("i");i.style.background=`rgb(${cal.c[k].map(v=>Math.round(cal.inv?255-Math.min(1,v)*225:Math.min(1,v)*245)).join()})`;s.append(i,k);return s}));
+  $("kreset").hidden=cal===PLAIN;
 }
 function drawK(){
   $("ktiles").innerHTML=kt.map((t,i)=>`<div class="tile"><canvas width="280" height="140"></canvas><select data-i="${i}" data-h="a" aria-label="Tile ${i+1} left half">${opts(t.a)}</select><i></i><select data-i="${i}" data-h="b" aria-label="Tile ${i+1} right half">${opts(t.b)}</select><button type="button" data-del="${i}" aria-label="Remove tile ${i+1}">×</button></div>`).join("");
@@ -324,19 +357,28 @@ $("kcam").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   img.onerror=()=>{URL.revokeObjectURL(u);kmsg("That photo couldn't be opened. Try another one.")};
   img.onload=()=>setTimeout(()=>{const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas"),W=c.width=Math.round(img.naturalWidth*s),H=c.height=Math.round(img.naturalHeight*s),x=c.getContext("2d");
     x.drawImage(img,0,0,W,H);URL.revokeObjectURL(u);kd={c,W,H,data:x.getImageData(0,0,W,H).data};
-    kt=[];for(let i=0;i<SENS.length;i++){const o=readTiles(kd.data,W,H,i).tiles;if(o.length>kt.length)kt=o}
-    drawK();kmsg(kt.length?`Read ${kt.length} tiles. Match each number to its picture, fix any that are wrong, then save.`:"Couldn't pick out the tiles. Try a darker surface with gaps between tiles.")},30);img.src=u};
+    kt=[];kd.pips={};
+    for(const inv of [false,true]){if(kt.length>1)break;if(inv)kd.neg=negative(kd.data);
+      for(const o of tries(inv))if(o.tiles.length>kt.length){kt=o.tiles;kd.inv=inv}}
+    drawK();kmsg(kt.length?`Read ${kt.length} tiles. Match each number to its picture, fix any that are wrong, then save.`:"Couldn't pick out the tiles. Leave gaps between tiles, avoid glare, and use a surface that isn't the same color as the tiles.")},30);img.src=u};
 $("ksave").onclick=()=>{kmsg("Learning your set…");$("ksave").hidden=true;setTimeout(()=>{
   let best=null;
-  for(let i=0;i<SENS.length;i++){const got=readTiles(kd.data,kd.W,kd.H,i).tiles;let miss=0;const pair=[];
+  for(const o of tries(kd.inv)){const got=o.tiles;let miss=Math.max(0,got.length-kt.length)*3;const pair=[];
     for(const t of kt){const m=got.find(o=>Math.hypot(o.g.x-t.g.x,o.g.y-t.g.y)<t.g.w/2);if(!m){miss+=t.a+t.b+5;continue}
       const flip=Math.cos(m.g.an-t.g.an)<0,[a,b,ca,cb]=flip?[m.b,m.a,m.cb,m.ca]:[m.a,m.b,m.ca,m.cb];miss+=Math.abs(a-t.a)+Math.abs(b-t.b);pair.push([t.a,a,ca],[t.b,b,cb])}
-    if(!best||miss<best.miss)best={i,miss,pair}}
+    if(!best||miss<best.miss)best={o,miss,pair}}
   const by={};for(const [n,got,f] of best.pair)if(n&&f&&Math.abs(got-n)<=Math.max(1,n*.34))(by[n]??=[]).push(f);
+  const tiles=$("kn").value.trim()||"My tiles",on=$("ks").value.trim()||"My table",twin=sets.find(x=>x.tiles.toLowerCase()===tiles.toLowerCase()&&!!x.inv===!!kd.inv);
+  const same=sets.find(x=>x.tiles.toLowerCase()===tiles.toLowerCase()&&x.on.toLowerCase()===on.toLowerCase());
+  if(same)cal=same;else if(cal===PLAIN)sets.push(cal={c:twin?{...twin.c}:{}});
+  if(!!cal.inv!==!!kd.inv)cal.c={};
+  Object.assign(cal,{tiles,on,inv:kd.inv});
   for(const n in by)cal.c[n]=[0,1,2].map(c=>+(by[n].reduce((s,f)=>s+f[c],0)/by[n].length).toFixed(3));
-  cal.s=best.i;store.set("pip-cal",cal);kt=[];kd=null;drawK();drawCal();
-  kmsg("Calibration saved on this device."+(best.miss?` It still misses about ${best.miss} pip${best.miss>1?"s":""} in that photo, so brighter light or a closer photo should help.`:" It now reads every tile in that photo correctly."))},30)};
-$("kreset").onclick=()=>{cal={s:0,c:{}};store.set("pip-cal",cal);drawCal();kmsg("Calibration reset.")};
+  cal.s=best.o.s;cal.m=best.o.m;keepSets();kt=[];kd=null;drawK();drawSets();drawCal();
+  kmsg(`Saved "${label(cal)}" on this device.`+(best.miss?` It still misses about ${best.miss} pip${best.miss>1?"s":""} in that photo, so brighter light or a closer photo should help.`:" It now reads every tile in that photo correctly."))},30)};
+let sure=0;$("kreset").onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();$("kreset").textContent="Tap again to delete it";setTimeout(()=>$("kreset").textContent="Delete this setup",4000);return}
+  sure=0;$("kreset").textContent="Delete this setup";const n=label(cal);sets.splice(sets.indexOf(cal),1);cal=sets[0]||PLAIN;keepSets();drawSets();drawCal();kmsg(`Deleted "${n}".`)};
+drawSets();
 
 /* Scorecard */
 let names=["",""],G=store.get("pip-game");if(!G||!G.players)G=null;
@@ -382,8 +424,8 @@ $("mLen").onclick=()=>{bySum=false;drawHand()};$("mSum").onclick=()=>{bySum=true
 $("tcam").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;tmsg("Reading tiles…");const img=new Image(),u=URL.createObjectURL(f);
   img.onerror=()=>{URL.revokeObjectURL(u);tmsg("That photo couldn't be opened. Try another one.")};
   img.onload=()=>setTimeout(()=>{const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas"),W=c.width=Math.round(img.naturalWidth*s),H=c.height=Math.round(img.naturalHeight*s),x=c.getContext("2d");
-    x.drawImage(img,0,0,W,H);URL.revokeObjectURL(u);const o=readTiles(x.getImageData(0,0,W,H).data,W,H,cal.s);
-    if(!o.tiles.length)return tmsg("Couldn't pick out the tiles. Try a darker surface with gaps between tiles, or tap them in.");
+    x.drawImage(img,0,0,W,H);URL.revokeObjectURL(u);let px=x.getImageData(0,0,W,H).data;if(cal.inv)px=negative(px);const o=readBest(px,W,H,cal);
+    if(!o.tiles.length)return tmsg("Couldn't pick out the tiles. Calibrate for this surface, leave gaps between tiles, or tap them in.");
     hand=o.tiles.slice(0,LIMIT).map(checked);const nl=hand.filter(t=>t.look).length;half=null;drawHand();
     tmsg(`Read ${o.tiles.length} tiles. Check each one against your hand.`+(nl?` ${nl} outlined in yellow didn't match your calibrated colors.`:"")+(o.lost?" Some pips weren't on a tile it could read, so one may be missing.":"")+(o.tiles.length>LIMIT?` Only the first ${LIMIT} are used.`:""))},30);img.src=u};
 function drawNames(){$("names").replaceChildren(...names.map((n,i)=>{const d=el("div",null,"pl set"),a=el("input"),x=el("button","×","ghost small");
