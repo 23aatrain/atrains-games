@@ -144,7 +144,8 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
 </div>
 <div id="pageS" hidden>
 <h1>Scorecard</h1>
-<p class="mute">Lowest total wins. Scores are saved on this device.</p>
+<p class="mute">Lowest total wins. Scores and wins save on this device as you go.</p>
+<section class="felt" id="shared" hidden style="margin-bottom:14px"><h2 style="margin-top:0">Load this scoreboard?</h2><p id="sharedT"></p><div class="row"><button type="button" id="sharedY">Load it</button><button type="button" id="sharedN" class="ghost">Keep mine</button></div></section>
 <section class="felt" id="setup">
   <h2 style="margin-top:0">Who's playing?</h2>
   <div id="names"></div>
@@ -158,7 +159,7 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
     <p id="lead" role="status"></p>
     <div class="pl" style="font-size:14px;color:#b9b6ad"><span>Player</span><span>This round</span><b>Total</b></div>
     <div id="round"></div>
-    <div class="row" style="margin-top:14px"><button type="button" id="next">Next round</button></div>
+    <div class="row" style="margin-top:14px"><button type="button" id="next">Next round</button><button type="button" id="end" class="ghost">End game now</button></div>
     <p id="msg" role="status" style="margin:10px 0 0"></p>
   </section>
   <h2>All rounds</h2>
@@ -166,6 +167,15 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
   <div class="wrap"><table id="tbl"></table></div>
   <div class="row" style="margin-top:20px"><button type="button" id="newG" class="ghost">New game</button></div>
 </div>
+<h2>Wins</h2>
+<p id="noW" class="mute">Finish a game and the winner is added here. If a game stops early, tap End game now.</p>
+<div id="hasW"><div class="wrap"><table id="wins"></table></div>
+<p class="mute" style="margin-top:8px">A tie counts as a win for each player who tied.</p>
+<details><summary style="min-height:44px;cursor:pointer;font-weight:800">Past games</summary><ul id="log"></ul></details></div>
+<h2>Move or share the scoreboard</h2>
+<p class="mute">The link holds the current game and all wins. Open it on another phone to load them there. It's a copy, so later scores don't sync. Anyone with the link can see the names and scores.</p>
+<div class="row"><button type="button" id="copyS" class="ghost">Copy scoreboard link</button><button type="button" id="wipeW" class="ghost">Reset wins</button></div>
+<p id="shareM" role="status" class="mute" style="margin-top:8px"></p>
 </div>
 </main>
 <script>
@@ -383,7 +393,25 @@ drawSets();
 /* Scorecard */
 let names=["",""],G=store.get("pip-game");if(!G||!G.players)G=null;
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-const keep=()=>store.set("pip-game",G);
+/* Wins: one entry per finished game, kept in step with later score fixes. */
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let log=store.get("pip-wins").filter(g=>g&&g.p&&g.t);if(G&&!G.id)G.id=newId();
+const over=()=>G.ended||G.scores.every((_,r)=>full(r));
+function settle(){if(!G||G.skip)return;const at=log.findIndex(g=>g.id===G.id);
+  if(over()){const e={id:G.id,d:log[at]?.d||Date.now(),p:G.players,t:G.players.map((_,i)=>sum(i))};if(at<0)log.unshift(e);else log[at]=e}else if(at>=0)log.splice(at,1);else return;
+  store.set("pip-wins",log);drawWins()}
+const keep=()=>{store.set("pip-game",G);settle()};
+const winners=g=>{const m=Math.min(...g.t);return g.p.filter((_,i)=>g.t[i]===m)};
+function drawWins(){
+  const T=new Map();for(const g of [...log].reverse()){const w=winners(g).map(n=>n.toLowerCase());for(const n of new Set(g.p.map(n=>n.toLowerCase()))){const x=T.get(n)||{w:0,g:0};x.n=g.p.find(q=>q.toLowerCase()===n);x.g++;if(w.includes(n))x.w++;T.set(n,x)}}
+  $("noW").hidden=!!log.length;$("hasW").hidden=$("wipeW").hidden=!log.length;
+  const h=el("thead"),b=el("tbody"),row=(q,v,tag)=>{const t=el("tr");t.append(el("th",v[0]),...v.slice(1).map(x=>el(tag,x)));q.append(t)};
+  row(h,["Player","Wins","Games","Win %"],"th");for(const x of [...T.values()].sort((p,q)=>q.w-p.w||p.g-q.g))row(b,[x.n,x.w,x.g,Math.round(100*x.w/x.g)+"%"],"td");
+  $("wins").replaceChildren(h,b);
+  $("log").replaceChildren(...log.map(g=>{const l=el("li"),x=el("button","×","ghost small"),t=new Date(g.d).toLocaleDateString([],{month:"short",day:"numeric"});x.type="button";x.setAttribute("aria-label","Remove the game from "+t);
+    x.onclick=()=>{log=log.filter(q=>q!==g);if(G&&G.id===g.id){G.skip=true;store.set("pip-game",G)}store.set("pip-wins",log);drawWins()};
+    l.append(el("span",`${t}: ${winners(g).join(" and ")} won. ${g.p.map((n,i)=>n+" "+g.t[i]).join(", ")}`),x);return l}));
+}
 const sum=i=>G.scores.reduce((s,r)=>s+(r[i]??0),0);
 const full=r=>G.scores[r].every(v=>v!=null);
 const dbl=r=>G.start-r?"Double "+(G.start-r):"Double blank";
@@ -433,17 +461,17 @@ function drawNames(){$("names").replaceChildren(...names.map((n,i)=>{const d=el(
   x.type="button";x.setAttribute("aria-label","Remove player "+(i+1));x.disabled=names.length<3;x.onclick=()=>{names.splice(i,1);drawNames()};d.append(a,x);return d}));$("addP").hidden=names.length>=10}
 $("addP").onclick=()=>{names.push("");drawNames();$("names").lastChild.firstChild.focus()};
 $("go").onclick=()=>{const p=names.map((n,i)=>n.trim()||"Player "+(i+1)),st=+$("start").value;
-  G={players:p,start:st,cur:0,scores:Array.from({length:st+1},()=>p.map(()=>null))};keep();drawGame()};
+  G={id:newId(),players:p,start:st,cur:0,scores:Array.from({length:st+1},()=>p.map(()=>null))};keep();drawGame()};
 function drawGive(){const t=total();$("give").hidden=!G||(!base&&!tiles.length);if($("give").hidden)return;
   $("giveT").textContent=`Give ${t} to a player for ${dbl(G.cur)}:`;
   $("giveB").replaceChildren(...G.players.map((p,i)=>{const o=G.scores[G.cur][i],b=el("button",p+(o!=null?` (has ${o})`:""),"ghost small");b.type="button";
     b.onclick=()=>{G.scores[G.cur][i]=t;keep();$("clear").onclick();status(`${p} gets ${t} for ${dbl(G.cur)}.`+(full(G.cur)?" Everyone's score is in.":""))};return b}))}
 function drawTotals(){
-  const T=G.players.map((_,i)=>sum(i)),low=Math.min(...T),w=G.players.filter((_,i)=>T[i]===low).join(" and "),any=G.scores.some(r=>r.some(v=>v!=null)),done=G.scores.every((_,r)=>full(r));
+  const T=G.players.map((_,i)=>sum(i)),low=Math.min(...T),w=G.players.filter((_,i)=>T[i]===low).join(" and "),any=G.scores.some(r=>r.some(v=>v!=null)),done=over();
   [...$("round").children].forEach((d,i)=>d.lastChild.textContent=T[i]);
   const tie=T.filter(v=>v===low).length>1;
   $("lead").textContent=done?`Game over. ${w} ${tie?"tie":"wins"} with ${low}.`:any?`${w} ${tie?"are tied for the lead":"leads"} with ${low}.`:"Enter each player's leftover pips. Whoever went out gets 0.";
-  $("next").hidden=G.cur===G.start;
+  $("next").hidden=G.ended||G.cur===G.start;$("end").hidden=!G.ended&&(done||!any);$("end").textContent=G.ended?"Keep playing":"End game now";
   const h=el("thead"),b=el("tbody"),f=el("tfoot"),row=(p,c,first,vals,tag)=>{const r=el("tr"),t=el("th");t.append(first);r.append(t,...vals.map(v=>el(tag,v)));p.append(r)};
   row(h,0,"Round",G.players,"th");
   G.scores.forEach((s,r)=>{if(r>G.cur&&s.every(v=>v==null))return;const e=el("button",dbl(r),"edit");e.type="button";e.onclick=()=>{G.cur=r;keep();drawGame();$("rt").scrollIntoView({block:"center"})};row(b,0,e,s.map(v=>v??"–"),"td")});
@@ -457,9 +485,30 @@ function drawGame(){
   drawTotals();
 }
 $("next").onclick=()=>{if(!full(G.cur)){$("msg").textContent="Still need a score for "+G.players.filter((_,i)=>G.scores[G.cur][i]==null).join(", ")+".";return}G.cur++;keep();drawGame()};
-let arm=0;$("newG").onclick=()=>{if(Date.now()-arm>4000){arm=Date.now();$("newG").textContent="Tap again to erase this game";setTimeout(()=>$("newG").textContent="New game",4000);return}
+$("end").onclick=()=>{if(!G.ended){const r=G.scores.findIndex(s=>s.some(v=>v!=null)&&s.some(v=>v==null));if(r>=0){$("msg").textContent=`Finish or clear the scores for ${dbl(r)} first.`;return}}G.ended=!G.ended;delete G.skip;keep();drawGame()};
+const twice=(b,ask,fn)=>{let at=0;const was=b.textContent;b.onclick=()=>{if(Date.now()-at>4000){at=Date.now();b.textContent=ask;setTimeout(()=>b.textContent=was,4000);return}at=0;b.textContent=was;fn()}};
+twice($("wipeW"),"Tap again to erase all wins",()=>{log=[];if(G&&over())G.skip=true;store.set("pip-game",G);store.set("pip-wins",log);drawWins();$("shareM").textContent="Wins reset."});
+/* Scoreboard link: everything sits after the #, which browsers never send to a server. */
+$("copyS").onclick=async()=>{const j=new TextEncoder().encode(JSON.stringify({G,log})),u=location.href.split("#")[0]+"#score="+btoa(Array.from(j,c=>String.fromCharCode(c)).join("")).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  try{await navigator.clipboard.writeText(u);$("shareM").textContent="Link copied. Send it to yourself or the table."}catch(e){const i=el("input");i.readOnly=true;i.value=u;i.style.width="100%";i.setAttribute("aria-label","Scoreboard link");$("shareM").replaceChildren("Copy this link:",i);i.select()}};
+const okN=v=>v==null?null:Math.max(0,Math.min(9999,Math.round(+v)||0)),okP=p=>Array.isArray(p)&&p.length>1&&p.length<=10?p.map(n=>String(n).slice(0,20)):null;
+function readLink(){
+  const m=location.hash.match(/^#score=([\w-]+)/);if(!m)return;let d;
+  try{d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))))}catch(e){d=null}
+  history.replaceState(null,"",location.pathname+location.search);tab("S");
+  let g=null;const q=d?.G,P=okP(q?.players);
+  if(P&&[6,9,12,15].includes(q.start)&&Array.isArray(q.scores)&&q.scores.length===q.start+1)g={id:String(q.id||newId()).slice(0,20),players:P,start:q.start,cur:Math.max(0,Math.min(q.start,q.cur|0)),ended:!!q.ended,...(q.skip?{skip:true}:{}),scores:q.scores.map(r=>P.map((_,i)=>okN(r?.[i])))};
+  const L=(Array.isArray(d?.log)?d.log:[]).slice(0,500).map(x=>{const p=okP(x?.p);return p&&Array.isArray(x.t)?{id:String(x.id).slice(0,20),d:+x.d||Date.now(),p,t:p.map((_,i)=>okN(x.t[i])??0)}:null}).filter(Boolean);
+  if(!g&&!L.length){$("shareM").textContent="That scoreboard link is empty or incomplete. Copy it again.";return}
+  $("sharedT").textContent=(g?`Game: ${g.players.join(", ")}. `:"")+`${L.length} finished game${L.length===1?"":"s"}.`+(g&&G?" This replaces the game on this device. Your past wins stay.":"");$("shared").hidden=false;
+  $("sharedN").onclick=()=>$("shared").hidden=true;
+  $("sharedY").onclick=()=>{const ids=new Set(L.map(x=>x.id));log=[...L,...log.filter(x=>!ids.has(x.id))].sort((a,b)=>b.d-a.d);if(g)G=g;store.set("pip-wins",log);keep();$("shared").hidden=true;drawGame();drawWins()};
+}
+addEventListener("hashchange",readLink);
+let arm=0;$("newG").onclick=()=>{if(Date.now()-arm>4000){arm=Date.now();$("newG").textContent=over()&&!G.skip?"Tap again (this win is saved)":"Tap again to erase this game";setTimeout(()=>$("newG").textContent="New game",4000);return}
   arm=0;$("newG").textContent="New game";names=[...G.players];G=null;keep();drawGame();scrollTo(0,0)};
-drawHist();draw();drawGame();$("tabT").onclick();
+if(!G&&log.length)names=[...log[0].p];if(G)keep();
+drawHist();draw();drawGame();drawWins();$("tabT").onclick();readLink();
 }
 </script>
 </body>
