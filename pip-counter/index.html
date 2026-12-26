@@ -165,8 +165,10 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
   <h2>All rounds</h2>
   <p class="mute">Tap a round to change its scores.</p>
   <div class="wrap"><table id="tbl"></table></div>
-  <div class="row" style="margin-top:20px"><button type="button" id="newG" class="ghost">New game</button></div>
+  <div class="row" style="margin-top:20px"><button type="button" id="newG" class="ghost">New game</button><button type="button" id="later" class="ghost">Save for later</button></div>
 </div>
+<p id="laterM" role="status" class="mute" style="margin:12px 0 0"></p>
+<div id="hasL" hidden><h2>Saved for later</h2><ul id="savedL"></ul></div>
 <h2>Wins</h2>
 <p id="noW" class="mute">Finish a game and the winner is added here. If a game stops early, tap End game now.</p>
 <div id="hasW"><div class="wrap"><table id="wins"></table></div>
@@ -401,6 +403,17 @@ function settle(){if(!G||G.skip)return;const at=log.findIndex(g=>g.id===G.id);
   if(over()){const e={id:G.id,d:log[at]?.d||Date.now(),p:G.players,t:G.players.map((_,i)=>sum(i))};if(at<0)log.unshift(e);else log[at]=e}else if(at>=0)log.splice(at,1);else return;
   store.set("pip-wins",log);drawWins()}
 const keep=()=>{store.set("pip-game",G);settle()};
+/* Unfinished games set aside. Opening one sets the current one aside, so nothing is lost. */
+let saved=store.get("pip-saved").filter(g=>g&&g.players&&g.scores);
+const started=()=>G&&!over()&&G.scores.some(q=>q.some(v=>v!=null));
+function park(){saved=[{...G,at:Date.now()},...saved.filter(g=>g.id!==G.id)];store.set("pip-saved",saved)}
+function drawSaved(){$("hasL").hidden=!saved.length;$("savedL").replaceChildren(...saved.map(g=>{
+  const l=el("li"),t=el("span"),b=el("div",null,"row"),o=el("button","Resume","small"),x=el("button","×","ghost small"),who=g.players.join(", ");l.style.alignItems="center";b.style.flexWrap="nowrap";
+  t.append(el("b",who),el("br"),`${g.start-g.cur?"Double "+(g.start-g.cur):"Double blank"}, ${g.players.map((_,i)=>g.scores.reduce((q,r)=>q+(r[i]??0),0)).join(" to ")}. Saved ${new Date(g.at).toLocaleDateString([],{month:"short",day:"numeric"})}`);
+  o.type=x.type="button";o.setAttribute("aria-label","Resume the game with "+who);x.setAttribute("aria-label","Delete the saved game with "+who);
+  o.onclick=()=>{const swap=started();if(swap)park();saved=saved.filter(q=>q.id!==g.id);store.set("pip-saved",saved);G={...g};delete G.at;keep();drawGame();drawSaved();$("laterM").textContent=swap?"Your other game was saved for later.":"";scrollTo(0,0)};
+  let sure=0;x.onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();x.textContent="Delete?";setTimeout(()=>x.textContent="×",4000);return}saved=saved.filter(q=>q!==g);store.set("pip-saved",saved);drawSaved()};
+  b.append(o,x);l.append(t,b);return l}))}
 const winners=g=>{const m=Math.min(...g.t);return g.p.filter((_,i)=>g.t[i]===m)};
 function drawWins(){
   const T=new Map();for(const g of [...log].reverse()){const w=winners(g).map(n=>n.toLowerCase());for(const n of new Set(g.p.map(n=>n.toLowerCase()))){const x=T.get(n)||{w:0,g:0};x.n=g.p.find(q=>q.toLowerCase()===n);x.g++;if(w.includes(n))x.w++;T.set(n,x)}}
@@ -471,7 +484,7 @@ function drawTotals(){
   [...$("round").children].forEach((d,i)=>d.lastChild.textContent=T[i]);
   const tie=T.filter(v=>v===low).length>1;
   $("lead").textContent=done?`Game over. ${w} ${tie?"tie":"wins"} with ${low}.`:any?`${w} ${tie?"are tied for the lead":"leads"} with ${low}.`:"Enter each player's leftover pips. Whoever went out gets 0.";
-  $("next").hidden=G.ended||G.cur===G.start;$("end").hidden=!G.ended&&(done||!any);$("end").textContent=G.ended?"Keep playing":"End game now";
+  $("next").hidden=G.ended||G.cur===G.start;$("end").hidden=!G.ended&&(done||!any);$("later").hidden=done||!any;$("end").textContent=G.ended?"Keep playing":"End game now";
   const h=el("thead"),b=el("tbody"),f=el("tfoot"),row=(p,c,first,vals,tag)=>{const r=el("tr"),t=el("th");t.append(first);r.append(t,...vals.map(v=>el(tag,v)));p.append(r)};
   row(h,0,"Round",G.players,"th");
   G.scores.forEach((s,r)=>{if(r>G.cur&&s.every(v=>v==null))return;const e=el("button",dbl(r),"edit");e.type="button";e.onclick=()=>{G.cur=r;keep();drawGame();$("rt").scrollIntoView({block:"center"})};row(b,0,e,s.map(v=>v??"–"),"td")});
@@ -485,6 +498,7 @@ function drawGame(){
   drawTotals();
 }
 $("next").onclick=()=>{if(!full(G.cur)){$("msg").textContent="Still need a score for "+G.players.filter((_,i)=>G.scores[G.cur][i]==null).join(", ")+".";return}G.cur++;keep();drawGame()};
+$("later").onclick=()=>{park();names=[...G.players];G=null;keep();drawGame();drawSaved();$("laterM").textContent="Game saved. Resume it below any time.";scrollTo(0,0)};
 $("end").onclick=()=>{if(!G.ended){const r=G.scores.findIndex(s=>s.some(v=>v!=null)&&s.some(v=>v==null));if(r>=0){$("msg").textContent=`Finish or clear the scores for ${dbl(r)} first.`;return}}G.ended=!G.ended;delete G.skip;keep();drawGame()};
 const twice=(b,ask,fn)=>{let at=0;const was=b.textContent;b.onclick=()=>{if(Date.now()-at>4000){at=Date.now();b.textContent=ask;setTimeout(()=>b.textContent=was,4000);return}at=0;b.textContent=was;fn()}};
 twice($("wipeW"),"Tap again to erase all wins",()=>{log=[];if(G&&over())G.skip=true;store.set("pip-game",G);store.set("pip-wins",log);drawWins();$("shareM").textContent="Wins reset."});
@@ -500,15 +514,15 @@ function readLink(){
   if(P&&[6,9,12,15].includes(q.start)&&Array.isArray(q.scores)&&q.scores.length===q.start+1)g={id:String(q.id||newId()).slice(0,20),players:P,start:q.start,cur:Math.max(0,Math.min(q.start,q.cur|0)),ended:!!q.ended,...(q.skip?{skip:true}:{}),scores:q.scores.map(r=>P.map((_,i)=>okN(r?.[i])))};
   const L=(Array.isArray(d?.log)?d.log:[]).slice(0,500).map(x=>{const p=okP(x?.p);return p&&Array.isArray(x.t)?{id:String(x.id).slice(0,20),d:+x.d||Date.now(),p,t:p.map((_,i)=>okN(x.t[i])??0)}:null}).filter(Boolean);
   if(!g&&!L.length){$("shareM").textContent="That scoreboard link is empty or incomplete. Copy it again.";return}
-  $("sharedT").textContent=(g?`Game: ${g.players.join(", ")}. `:"")+`${L.length} finished game${L.length===1?"":"s"}.`+(g&&G?" This replaces the game on this device. Your past wins stay.":"");$("shared").hidden=false;
+  $("sharedT").textContent=(g?`Game: ${g.players.join(", ")}. `:"")+`${L.length} finished game${L.length===1?"":"s"}.`+(g&&G?(started()&&G.id!==g.id?" Your current game will be saved for later.":" This replaces the game on this device.")+" Your past wins stay.":"");$("shared").hidden=false;
   $("sharedN").onclick=()=>$("shared").hidden=true;
-  $("sharedY").onclick=()=>{const ids=new Set(L.map(x=>x.id));log=[...L,...log.filter(x=>!ids.has(x.id))].sort((a,b)=>b.d-a.d);if(g)G=g;store.set("pip-wins",log);keep();$("shared").hidden=true;drawGame();drawWins()};
+  $("sharedY").onclick=()=>{const ids=new Set(L.map(x=>x.id));log=[...L,...log.filter(x=>!ids.has(x.id))].sort((a,b)=>b.d-a.d);if(g){if(started()&&G.id!==g.id)park();saved=saved.filter(q=>q.id!==g.id);store.set("pip-saved",saved);G=g;drawSaved()}store.set("pip-wins",log);keep();$("shared").hidden=true;drawGame();drawWins()};
 }
 addEventListener("hashchange",readLink);
 let arm=0;$("newG").onclick=()=>{if(Date.now()-arm>4000){arm=Date.now();$("newG").textContent=over()&&!G.skip?"Tap again (this win is saved)":"Tap again to erase this game";setTimeout(()=>$("newG").textContent="New game",4000);return}
   arm=0;$("newG").textContent="New game";names=[...G.players];G=null;keep();drawGame();scrollTo(0,0)};
 if(!G&&log.length)names=[...log[0].p];if(G)keep();
-drawHist();draw();drawGame();drawWins();$("tabT").onclick();readLink();
+drawHist();draw();drawGame();drawWins();drawSaved();$("tabT").onclick();readLink();
 }
 </script>
 </body>
