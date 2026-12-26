@@ -31,14 +31,17 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 #cv{display:block;width:100%;cursor:crosshair}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:12px 0}
 .tile{background:var(--ivory);color:#1b1c1e;border-radius:12px;padding:4px 8px;display:grid;grid-template-columns:1fr 2px 1fr 40px;align-items:center;box-shadow:0 3px 0 #bdb5a0}
+.tile.look{outline:4px solid #ffb800}.tile small{grid-column:1/-1;font-size:13px;line-height:1.3;color:#6b4a00;text-align:center;padding:0 2px 4px}
+.tile canvas{grid-column:1/-1;width:100%;border-radius:8px;margin-top:4px}
+#sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:10px 0}#sw span{display:flex;align-items:center;gap:8px;font-weight:800}#sw i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line)}
 .tile.bad{outline:4px solid #ff5a4f;background:#ffd9d4}.tile.bad select{background:#ffd9d4}
 .tile i{background:#1b1c1e;height:28px}
 .tile select{font:inherit;font-size:20px;font-weight:800;border:0;background:var(--ivory);color:inherit;text-align:center;text-align-last:center;min-height:44px;width:100%;appearance:none;-webkit-appearance:none}
 .tile button{background:transparent;color:#6b6555;min-height:44px;padding:0;font-size:22px}
 ul{list-style:none;padding:0;margin:0}
 li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.tabs button{padding:0 6px;font-size:15px}
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 20px}
+.tabs button{padding:0 3px;font-size:clamp(13px,3.6vw,15px)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 20px}
 .tabs button{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 [hidden]{display:none!important}
@@ -75,7 +78,7 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
 </head>
 <body>
 <main>
-<nav class="tabs"><button type="button" id="tabT" aria-pressed="true">Best train</button><button type="button" id="tabC" aria-pressed="false">Count pips</button><button type="button" id="tabS" aria-pressed="false">Scorecard</button></nav>
+<nav class="tabs"><button type="button" id="tabT" aria-pressed="true">Best train</button><button type="button" id="tabC" aria-pressed="false">Count pips</button><button type="button" id="tabS" aria-pressed="false">Scorecard</button><button type="button" id="tabK" aria-pressed="false">Calibrate</button></nav>
 <div id="pageC" hidden>
 <h1>Domino pip counter</h1>
 <p class="mute">Lay your leftover tiles flat with a little space between them, then take a photo from straight above. Your photo never leaves your device.</p>
@@ -99,6 +102,20 @@ tfoot th,tfoot td{font-weight:800;font-size:18px;border-bottom:0}
 <h2>Recent counts</h2>
 <p id="empty" class="mute">Saved counts show here, on this device only.</p>
 <ul id="hist"></ul>
+</div>
+<div id="pageK" hidden>
+<h1>Calibrate</h1>
+<p class="mute">Teach the counter your own tiles and colors. Lay out tiles that show every number (the doubles work best) on a dark or colored surface with gaps between them, in the light you play in. The photo never leaves your device.</p>
+<section class="felt">
+  <div class="row"><input id="kcam" type="file" accept="image/*"><label class="btn" for="kcam">Take or choose photo</label></div>
+  <p id="kmsg" role="status" style="margin:12px 0 0"></p>
+  <div id="ktiles" class="tiles"></div>
+  <button id="ksave" type="button" hidden>Save calibration</button>
+</section>
+<h2>Your colors</h2>
+<p id="kinfo" class="mute"></p>
+<div id="sw"></div>
+<button id="kreset" class="ghost" type="button" hidden>Reset calibration</button>
 </div>
 <div id="pageT">
 <h1>Best train</h1>
@@ -164,8 +181,8 @@ function bestTrain(hand,start,bySum){
   return{train:out,spare:hand.filter((_,i)=>!used.has(i))};
 }
 /* Reads whole tiles: tile-coloured 2:1 rectangles, with the pips counted in each half. */
-function readTiles(data,W,H){
-  const pips=findPips(data,W,H);if(pips.length<3)return{tiles:[],lost:pips.length};
+function readTiles(data,W,H,sens,found){
+  const pips=found||findPips(data,W,H,sens);if(pips.length<3)return{tiles:[],lost:pips.length};
   const mid=a=>[...a].sort((p,q)=>p-q)[a.length>>1],N=W*H;
   const sums=pips.map(p=>p.med[0]+p.med[1]+p.med[2]),ref=mid(sums),ch=[0,1].map(c=>mid(pips.map((p,i)=>p.med[c]/sums[i]))),R=mid(pips.map(p=>p.r));
   let m=new Uint8Array(N);
@@ -182,14 +199,18 @@ function readTiles(data,W,H){
       if(x&&m[q-1]&&!lab[q-1]){lab[q-1]=id;st[sp++]=q-1}if(x<W-1&&m[q+1]&&!lab[q+1]){lab[q+1]=id;st[sp++]=q+1}
       if(y&&m[q-W]&&!lab[q-W]){lab[q-W]=id;st[sp++]=q-W}if(y<H-1&&m[q+W]&&!lab[q+W]){lab[q+W]=id;st[sp++]=q+W}}
     const cx=sx/n,cy=sy/n,a=xx/n-cx*cx,b=yy/n-cy*cy,d=xy/n-cx*cy,t=Math.sqrt((a-b)**2/4+d*d),l1=Math.sqrt(12*((a+b)/2+t)),l2=Math.sqrt(12*Math.max(.01,(a+b)/2-t)),an=.5*Math.atan2(2*d,a-b),u=n/(Math.PI*R*R);
-    C.push({cx,cy,n,L:l1,ux:Math.cos(an),uy:Math.sin(an),ok:u>35&&u<600&&l1/l2>1.55&&l1/l2<2.7&&n/(l1*l2)>.86,h:[0,0]})}
+    C.push({cx,cy,n,L:l1,ux:Math.cos(an),uy:Math.sin(an),l2,an,p:[[],[]],ok:u>35&&u<600&&l1/l2>1.55&&l1/l2<2.7&&n/(l1*l2)>.86,h:[0,0]})}
   const good=C.filter(c=>c.ok);if(!good.length)return{tiles:[],lost:pips.length};
   const A=mid(good.map(c=>c.n));for(const c of good)if(c.n<A*.5||c.n>A*1.8)c.ok=false;
-  let lost=0;for(const p of pips){const c=C[lab[Math.round(p.y)*W+Math.round(p.x)]-1];if(!c||!c.ok){lost++;continue}const t=((p.x-c.cx)*c.ux+(p.y-c.cy)*c.uy)/c.L;if(Math.abs(t)>.035)c.h[t<0?0:1]++}
-  return{lost,tiles:C.filter(c=>c.ok).sort((p,q)=>p.cy-q.cy).map(c=>({a:Math.min(15,c.h[0]),b:Math.min(15,c.h[1])}))};
+  let lost=0;for(const p of pips){const c=C[lab[Math.round(p.y)*W+Math.round(p.x)]-1];if(!c||!c.ok){lost++;continue}const t=((p.x-c.cx)*c.ux+(p.y-c.cy)*c.uy)/c.L;if(Math.abs(t)>.035){c.h[t<0?0:1]++;c.p[t<0?0:1].push(p)}}
+  const tint=L=>L.length?[0,1,2].map(c=>mid(L.map(p=>p.f[c]))):null;
+  return{lost,tiles:C.filter(c=>c.ok).sort((p,q)=>p.cy-q.cy).map(c=>({a:Math.min(15,c.h[0]),b:Math.min(15,c.h[1]),ca:tint(c.p[0]),cb:tint(c.p[1]),g:{x:c.cx,y:c.cy,L:c.L,w:c.l2,an:c.an}}))};
 }
 /* Finds pips: small round blobs that contrast with an even, tile-coloured surround. */
-function findPips(data,W,H){
+/* Sensitivity levels calibration can choose from: [share of local average, offset, least contrast]. */
+const SENS=[[.9,4,26],[.93,3,18],[.955,2,12],[.85,6,36]];
+function findPips(data,W,H,sens){
+  const [SK,SO,SC]=SENS[sens||0];
   const N=W*H,ints=[0,1,2].map(()=>new Float64Array((W+1)*(H+1)));
   for(let c=0;c<3;c++){const S=ints[c];for(let y=0;y<H;y++){let r=0;for(let x=0;x<W;x++){r+=data[(y*W+x)*4+c];S[(y+1)*(W+1)+x+1]=S[y*(W+1)+x+1]+r}}}
   const cand=[],stack=new Int32Array(N),L=Math.max(W,H);
@@ -198,7 +219,7 @@ function findPips(data,W,H){
     for(let y=0;y<H;y++){const y0=Math.max(0,y-rad),y1=Math.min(H,y+rad+1);
       for(let x=0;x<W;x++){const x0=Math.max(0,x-rad),x1=Math.min(W,x+rad+1),A=(x1-x0)*(y1-y0),p=(y*W+x)*4;
         for(let c=0;c<3;c++){const S=ints[c],mu=(S[y1*(W+1)+x1]-S[y0*(W+1)+x1]-S[y1*(W+1)+x0]+S[y0*(W+1)+x0])/A;
-          if(data[p+c]<mu*.9-4){m[y*W+x]=1;break}}}}
+          if(data[p+c]<mu*SK-SO){m[y*W+x]=1;break}}}}
     for(let s=0;s<N;s++){if(m[s]!==1)continue;
       let sp=0,n=0,sx=0,sy=0,sxx=0,syy=0,sxy=0,edge=false;const col=[0,0,0];stack[sp++]=s;m[s]=2;
       while(sp){const q=stack[--sp],x=q%W,y=(q-x)/W;n++;sx+=x;sy+=y;sxx+=x*x;syy+=y*y;sxy+=x*y;
@@ -218,8 +239,8 @@ function findPips(data,W,H){
       const med=ring.map(v=>[...v].sort((p,q)=>p-q)[v.length*.6|0]);
       let ok=0;for(let k=0;k<ring[0].length;k++)if([0,1,2].every(c=>Math.abs(ring[c][k]-med[c])<30))ok++;
       const con=Math.max(...[0,1,2].map(c=>med[c]-col[c]/n));
-      if(ok/ring[0].length<.6||con<26||Math.max(...med)<70)continue;
-      cand.push({x:cx,y:cy,r,med,q:fill*ok/ring[0].length*min/maj});
+      if(ok/ring[0].length<.6||con<SC||Math.max(...med)<70)continue;
+      cand.push({x:cx,y:cy,r,med,f:[0,1,2].map(c=>Math.min(1.2,col[c]/n/Math.max(1,med[c]))),q:fill*ok/ring[0].length*min/maj});
     }
   }
   cand.sort((p,q)=>q.q-p.q);
@@ -234,13 +255,14 @@ function findPips(data,W,H){
 {
 const $=id=>document.getElementById(id),MAX=15,cv=$("cv"),cx=cv.getContext("2d",{willReadFrequently:true});
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let pips=[],tiles=[],hist=store.get("pip-hist"),base=null,undo=[],zoomed=false;
+let pips=[],flags=[],tiles=[],hist=store.get("pip-hist"),base=null,undo=[],zoomed=false;
 const status=t=>$("status").textContent=t;
 const total=()=>pips.length+tiles.reduce((s,t)=>s+t.a+t.b,0);
 const rad=()=>{const r=pips.map(p=>p.r).sort((a,b)=>a-b);return r[r.length>>1]||cv.width*.01};
 function draw(){
   if(base){cx.drawImage(base,0,0);const w=Math.max(2,cv.width/450);
     for(const p of pips)for(const [c,l] of [["#000",w*2.2],["#00e5ff",w]]){cx.beginPath();cx.arc(p.x,p.y,p.r*1.35+w,0,7);cx.strokeStyle=c;cx.lineWidth=l;cx.stroke()}}
+  if(base)for(const f of flags){cx.save();cx.translate(f.g.x,f.g.y);cx.rotate(f.g.an);cx.strokeStyle="#ffb800";cx.lineWidth=Math.max(4,cv.width/220);cx.strokeRect(f.h?0:-f.g.L/2,-f.g.w/2,f.g.L/2,f.g.w);cx.restore()}
   $("total").textContent=total();
   drawGive();
   $("sub").textContent=pips.length&&tiles.length?`pips (${pips.length} in photo, ${total()-pips.length} by hand)`:"pips";
@@ -250,7 +272,7 @@ function drawTiles(){$("tiles").innerHTML=tiles.map((t,i)=>`<div class="tile"><s
 $("tiles").onchange=e=>{const d=e.target.dataset;tiles[d.i][d.h]=+e.target.value;draw()};
 $("tiles").onclick=e=>{const d=e.target.dataset.del;if(d!=null){tiles.splice(+d,1);drawTiles()}};
 $("add").onclick=()=>{tiles.push({a:0,b:0});drawTiles();status("Tap each half of the tile to set its number.")};
-$("clear").onclick=()=>{pips=[];tiles=[];undo=[];base=null;$("view").style.display="none";status("");drawTiles()};
+$("clear").onclick=()=>{pips=[];flags=[];tiles=[];undo=[];base=null;$("view").style.display="none";status("");drawTiles()};
 const setZoom=z=>{zoomed=z;cv.style.width=z?"250%":"100%";$("zoom").textContent=z?"Zoom out":"Zoom in"};
 $("zoom").onclick=()=>setZoom(!zoomed);
 $("undo").onclick=()=>{if(undo.length){pips=undo.pop();draw()}};
@@ -264,12 +286,57 @@ $("cam").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;s
     const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));base=document.createElement("canvas");
     base.width=cv.width=Math.round(img.naturalWidth*s);base.height=cv.height=Math.round(img.naturalHeight*s);
     base.getContext("2d").drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cx.drawImage(base,0,0);
-    pips=findPips(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);undo=[];
+    const px=cx.getImageData(0,0,cv.width,cv.height).data;pips=findPips(px,cv.width,cv.height,cal.s);undo=[];flags=[];
+    if(Object.keys(cal.c).length&&pips.length)for(const t of readTiles(px,cv.width,cv.height,cal.s,pips).tiles)for(const [h,n,f] of [[0,t.a,t.ca],[1,t.b,t.cb]]){const j=judge(n,f);if(j.why)flags.push({g:t.g,h,why:j.why})}
     $("view").style.display="block";setZoom(false);draw();
-    status(pips.length?"Check the rings before you trust the total.":"No pips found. Try a closer, brighter photo, or tap each pip.");
+    status(flags.length?`Check the ${flags.length===1?"half":flags.length+" halves"} outlined in yellow: ${flags.map(f=>f.why).join("; ")}. Tap to add or remove pips.`:pips.length?"Check the rings before you trust the total.":"No pips found. Try a closer, brighter photo, or tap each pip.");
   },30);img.src=u};
 function drawHist(){$("hist").replaceChildren(...hist.slice(0,15).map(h=>{const l=document.createElement("li"),a=document.createElement("span"),b=document.createElement("b");a.textContent=h.when;b.textContent=h.total+" pips";l.append(a,b);return l}));$("empty").style.display=hist.length?"none":"block"}
 $("save").onclick=()=>{if(!base&&!tiles.length)return status("Nothing to save yet.");hist.unshift({when:new Date().toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}),total:total()});hist=hist.slice(0,30);store.set("pip-hist",hist);drawHist();status("Saved.")};
+
+/* Calibration: each number's pip color (relative to its tile, so lighting matters less) and the best sensitivity. */
+let cal=store.get("pip-cal");if(!cal||!cal.c)cal={s:0,c:{}};
+const gap=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+function judge(n,f){
+  if(!n||!f)return{n};
+  const L=Object.entries(cal.c).map(([k,c])=>[+k,gap(c,f)]).sort((p,q)=>p[1]-q[1]);if(!L.length||L[0][1]>.14)return{n};
+  const near=L.filter(x=>x[1]<L[0][1]+.06).map(x=>x[0]);if(near.includes(n))return{n};
+  if(near.length===1&&Math.abs(near[0]-n)<=2)return{n:near[0],why:`counted ${n}, color says ${near[0]}`};
+  return cal.c[n]?{n,why:`counted ${n}, color looks like ${near.join(" or ")}`}:{n};
+}
+function checked(t){const a=judge(t.a,t.ca),b=judge(t.b,t.cb);return{a:a.n,b:b.n,look:[a.why,b.why].filter(Boolean).join("; ")}}
+let kt=[],kd=null;
+const kmsg=t=>$("kmsg").textContent=t;
+function drawCal(){
+  const ks=Object.keys(cal.c).map(Number).sort((a,b)=>a-b),miss=Array.from({length:12},(_,i)=>i+1).filter(n=>!cal.c[n]);
+  $("kinfo").textContent=ks.length?(miss.length?`Still no color for ${miss.join(", ")}. Add another photo to fill them in.`:"Every number from 1 to 12 has a color."):"Not calibrated yet. Counting works without it, using dots alone.";
+  $("sw").replaceChildren(...ks.map(k=>{const s=document.createElement("span"),i=document.createElement("i");i.style.background=`rgb(${cal.c[k].map(v=>Math.round(Math.min(1,v)*245)).join()})`;s.append(i,k);return s}));
+  $("kreset").hidden=!ks.length;
+}
+function drawK(){
+  $("ktiles").innerHTML=kt.map((t,i)=>`<div class="tile"><canvas width="280" height="140"></canvas><select data-i="${i}" data-h="a" aria-label="Tile ${i+1} left half">${opts(t.a)}</select><i></i><select data-i="${i}" data-h="b" aria-label="Tile ${i+1} right half">${opts(t.b)}</select><button type="button" data-del="${i}" aria-label="Remove tile ${i+1}">×</button></div>`).join("");
+  [...$("ktiles").querySelectorAll("canvas")].forEach((c,i)=>{const g=kt[i].g,x=c.getContext("2d"),z=270/g.L;x.translate(140,70);x.scale(z,z);x.rotate(-g.an);x.drawImage(kd.c,-g.x,-g.y)});
+  $("ksave").hidden=!kt.length;
+}
+$("ktiles").onchange=e=>{const d=e.target.dataset;kt[d.i][d.h]=+e.target.value};
+$("ktiles").onclick=e=>{const d=e.target.dataset.del;if(d!=null){kt.splice(+d,1);drawK()}};
+$("kcam").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;kmsg("Reading tiles…");kt=[];drawK();const img=new Image(),u=URL.createObjectURL(f);
+  img.onerror=()=>{URL.revokeObjectURL(u);kmsg("That photo couldn't be opened. Try another one.")};
+  img.onload=()=>setTimeout(()=>{const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas"),W=c.width=Math.round(img.naturalWidth*s),H=c.height=Math.round(img.naturalHeight*s),x=c.getContext("2d");
+    x.drawImage(img,0,0,W,H);URL.revokeObjectURL(u);kd={c,W,H,data:x.getImageData(0,0,W,H).data};
+    kt=[];for(let i=0;i<SENS.length;i++){const o=readTiles(kd.data,W,H,i).tiles;if(o.length>kt.length)kt=o}
+    drawK();kmsg(kt.length?`Read ${kt.length} tiles. Match each number to its picture, fix any that are wrong, then save.`:"Couldn't pick out the tiles. Try a darker surface with gaps between tiles.")},30);img.src=u};
+$("ksave").onclick=()=>{kmsg("Learning your set…");$("ksave").hidden=true;setTimeout(()=>{
+  let best=null;
+  for(let i=0;i<SENS.length;i++){const got=readTiles(kd.data,kd.W,kd.H,i).tiles;let miss=0;const pair=[];
+    for(const t of kt){const m=got.find(o=>Math.hypot(o.g.x-t.g.x,o.g.y-t.g.y)<t.g.w/2);if(!m){miss+=t.a+t.b+5;continue}
+      const flip=Math.cos(m.g.an-t.g.an)<0,[a,b,ca,cb]=flip?[m.b,m.a,m.cb,m.ca]:[m.a,m.b,m.ca,m.cb];miss+=Math.abs(a-t.a)+Math.abs(b-t.b);pair.push([t.a,a,ca],[t.b,b,cb])}
+    if(!best||miss<best.miss)best={i,miss,pair}}
+  const by={};for(const [n,got,f] of best.pair)if(n&&f&&Math.abs(got-n)<=Math.max(1,n*.34))(by[n]??=[]).push(f);
+  for(const n in by)cal.c[n]=[0,1,2].map(c=>+(by[n].reduce((s,f)=>s+f[c],0)/by[n].length).toFixed(3));
+  cal.s=best.i;store.set("pip-cal",cal);kt=[];kd=null;drawK();drawCal();
+  kmsg("Calibration saved on this device."+(best.miss?` It still misses about ${best.miss} pip${best.miss>1?"s":""} in that photo, so brighter light or a closer photo should help.`:" It now reads every tile in that photo correctly."))},30)};
+$("kreset").onclick=()=>{cal={s:0,c:{}};store.set("pip-cal",cal);drawCal();kmsg("Calibration reset.")};
 
 /* Scorecard */
 let names=["",""],G=store.get("pip-game");if(!G||!G.players)G=null;
@@ -278,8 +345,8 @@ const keep=()=>store.set("pip-game",G);
 const sum=i=>G.scores.reduce((s,r)=>s+(r[i]??0),0);
 const full=r=>G.scores[r].every(v=>v!=null);
 const dbl=r=>G.start-r?"Double "+(G.start-r):"Double blank";
-function tab(s){for(const k of "CTS"){$("page"+k).hidden=k!==s;$("tab"+k).setAttribute("aria-pressed",k===s)}scrollTo(0,0)}
-$("tabC").onclick=()=>{draw();tab("C")};$("tabS").onclick=()=>{drawGame();tab("S")};
+function tab(s){for(const k of "CTSK"){$("page"+k).hidden=k!==s;$("tab"+k).setAttribute("aria-pressed",k===s)}scrollTo(0,0)}
+$("tabK").onclick=()=>{drawCal();tab("K")};$("tabC").onclick=()=>{draw();tab("C")};$("tabS").onclick=()=>{drawGame();tab("S")};
 $("tabT").onclick=()=>{if(G&&!hand.length)$("from").value=G.start-G.cur;drawHand();tab("T")};
 /* Best train tab */
 let hand=[],half=null,bySum=false;const LIMIT=24;
@@ -297,7 +364,7 @@ const key=t=>Math.min(t.a,t.b)+"-"+Math.max(t.a,t.b);
 /* Every domino is unique, so repeats (and the center double) are marked and never used. */
 function drawHand(){drawPad();
   const from=+$("from").value,seen=new Set([from+"-"+from]),bad=hand.map(t=>{const k=key(t),d=seen.has(k);seen.add(k);return d}),use=hand.filter((_,i)=>!bad[i]),nbad=hand.length-use.length;
-  $("hand").innerHTML=hand.map((t,i)=>`<div class="tile${bad[i]?" bad":""}"><select data-i="${i}" data-h="a" aria-label="Hand tile ${i+1} first half">${opts(t.a)}</select><i></i><select data-i="${i}" data-h="b" aria-label="Hand tile ${i+1} second half">${opts(t.b)}</select><button type="button" data-del="${i}" aria-label="Remove hand tile ${i+1}">×</button></div>`).join("");
+  $("hand").innerHTML=hand.map((t,i)=>`<div class="tile${bad[i]?" bad":t.look?" look":""}"><select data-i="${i}" data-h="a" aria-label="Hand tile ${i+1} first half">${opts(t.a)}</select><i></i><select data-i="${i}" data-h="b" aria-label="Hand tile ${i+1} second half">${opts(t.b)}</select><button type="button" data-del="${i}" aria-label="Remove hand tile ${i+1}">×</button>${t.look?`<small>${t.look}</small>`:""}</div>`).join("");
   $("plan").hidden=!hand.length;if(!hand.length)return;
   const {train,spare}=bestTrain(use,from,bySum),pts=L=>L.reduce((s,t)=>s+t.a+t.b,0),last=train[train.length-1];
   $("mLen").setAttribute("aria-pressed",!bySum);$("mSum").setAttribute("aria-pressed",bySum);
@@ -308,17 +375,17 @@ function drawHand(){drawPad();
   $("sn").textContent=spare.length?(train.length?"Play these on the Mexican Train or open trains when you can, heaviest first, and save your own train.":""):"Every tile fits in your train.";
   chips("spare",spare.sort((p,q)=>q.a+q.b-p.a-p.b));
 }
-$("hand").onchange=e=>{const d=e.target.dataset;hand[d.i][d.h]=+e.target.value;drawHand()};
+$("hand").onchange=e=>{const d=e.target.dataset;hand[d.i][d.h]=+e.target.value;hand[d.i].look="";drawHand()};
 $("hand").onclick=e=>{const d=e.target.dataset.del;if(d!=null){hand.splice(+d,1);tmsg("");drawHand()}};
 $("tclear").onclick=()=>{hand=[];half=null;tmsg("");drawHand()};
 $("mLen").onclick=()=>{bySum=false;drawHand()};$("mSum").onclick=()=>{bySum=true;drawHand()};
 $("tcam").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;tmsg("Reading tiles…");const img=new Image(),u=URL.createObjectURL(f);
   img.onerror=()=>{URL.revokeObjectURL(u);tmsg("That photo couldn't be opened. Try another one.")};
   img.onload=()=>setTimeout(()=>{const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas"),W=c.width=Math.round(img.naturalWidth*s),H=c.height=Math.round(img.naturalHeight*s),x=c.getContext("2d");
-    x.drawImage(img,0,0,W,H);URL.revokeObjectURL(u);const o=readTiles(x.getImageData(0,0,W,H).data,W,H);
+    x.drawImage(img,0,0,W,H);URL.revokeObjectURL(u);const o=readTiles(x.getImageData(0,0,W,H).data,W,H,cal.s);
     if(!o.tiles.length)return tmsg("Couldn't pick out the tiles. Try a darker surface with gaps between tiles, or tap them in.");
-    hand=o.tiles.slice(0,LIMIT);half=null;drawHand();
-    tmsg(`Read ${o.tiles.length} tiles. Check each one against your hand.`+(o.lost?" Some pips weren't on a tile it could read, so one may be missing.":"")+(o.tiles.length>LIMIT?` Only the first ${LIMIT} are used.`:""))},30);img.src=u};
+    hand=o.tiles.slice(0,LIMIT).map(checked);const nl=hand.filter(t=>t.look).length;half=null;drawHand();
+    tmsg(`Read ${o.tiles.length} tiles. Check each one against your hand.`+(nl?` ${nl} outlined in yellow didn't match your calibrated colors.`:"")+(o.lost?" Some pips weren't on a tile it could read, so one may be missing.":"")+(o.tiles.length>LIMIT?` Only the first ${LIMIT} are used.`:""))},30);img.src=u};
 function drawNames(){$("names").replaceChildren(...names.map((n,i)=>{const d=el("div",null,"pl set"),a=el("input"),x=el("button","×","ghost small");
   a.value=n;a.maxLength=20;a.placeholder="Player "+(i+1);a.setAttribute("aria-label","Name of player "+(i+1));a.oninput=()=>names[i]=a.value;
   x.type="button";x.setAttribute("aria-label","Remove player "+(i+1));x.disabled=names.length<3;x.onclick=()=>{names.splice(i,1);drawNames()};d.append(a,x);return d}));$("addP").hidden=names.length>=10}
